@@ -32,6 +32,7 @@ struct QuickAccessCard<Destination: View>: View {
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundColor(.white)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                     Text(subtitle)
                         .font(.system(size: 10, weight: .medium))
                         .foregroundColor(Theme.silverDim)
