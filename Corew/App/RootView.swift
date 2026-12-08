@@ -35,13 +35,38 @@ final class AppRouter: ObservableObject {
     @Published var libraryFilter: LibraryFilter = .songs
     @Published var showImport = false
     @Published var showNowPlaying = false
+    @Published var initialSearch = ""
+
+    init() {
+        guard DemoMode.isActive else { return }
+
+        switch DemoMode.screen {
+        case "library":
+            selectedTab = .library
+        case "search":
+            selectedTab = .search
+        case "results":
+            selectedTab = .search
+            initialSearch = "gece"
+        case "import":
+            showImport = true
+        default:
+            selectedTab = .home
+        }
+    }
 }
 
 struct RootView: View {
-    @StateObject private var store = LibraryStore()
+    @StateObject private var store: LibraryStore
     @StateObject private var player = PlayerEngine()
     @StateObject private var importer = ImportService()
     @StateObject private var router = AppRouter()
+
+    init() {
+        let store = LibraryStore(snapshotURL: DemoMode.snapshotURL)
+        DemoMode.seed(into: store)
+        _store = StateObject(wrappedValue: store)
+    }
 
     var body: some View {
         ZStack {
@@ -74,6 +99,13 @@ struct RootView: View {
             NowPlayingView()
                 .environmentObject(store)
                 .environmentObject(player)
+        }
+        .onAppear {
+            DemoMode.preparePlayerIfNeeded(
+                player: player,
+                store: store,
+                router: router
+            )
         }
     }
 

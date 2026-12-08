@@ -51,27 +51,38 @@ struct NowPlayingView: View {
     }
 
     private func content(_ track: Track) -> some View {
-        VStack(spacing: 0) {
-            topBar(track)
+        GeometryReader { geometry in
+            VStack(spacing: 0) {
+                topBar(track)
 
-            Spacer(minLength: 8)
+                Spacer(minLength: 8)
 
-            ArtworkView(url: track.artworkURL, size: 300, cornerRadius: 26)
+                ArtworkView(
+                    url: track.artworkURL,
+                    size: artworkSize(in: geometry),
+                    cornerRadius: 26
+                )
                 .shadow(color: Color.black.opacity(0.6), radius: 30, x: 0, y: 18)
 
-            Spacer(minLength: 18)
+                Spacer(minLength: 18)
 
-            titleBlock(track)
-            sliderBlock
+                titleBlock(track)
+                sliderBlock
 
-            controls
-                .padding(.top, 20)
+                controls
+                    .padding(.top, 20)
 
-            bottomBar(track)
-                .padding(.top, 22)
+                bottomBar(track)
+                    .padding(.top, 22)
+            }
+            .padding(.horizontal, 26)
+            .padding(.bottom, 18)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .padding(.horizontal, 26)
-        .padding(.bottom, 18)
+    }
+
+    private func artworkSize(in geometry: GeometryProxy) -> CGFloat {
+        max(160, min(300, geometry.size.width - 52, geometry.size.height * 0.42))
     }
 
     private func topBar(_ track: Track) -> some View {

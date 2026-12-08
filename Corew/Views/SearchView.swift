@@ -4,6 +4,7 @@ struct SearchView: View {
     @EnvironmentObject private var store: LibraryStore
     @EnvironmentObject private var router: AppRouter
     @State private var query = ""
+    @State private var didApplyInitialQuery = false
     @FocusState private var focused: Bool
 
     private var results: [Track] {
@@ -36,6 +37,11 @@ struct SearchView: View {
             .navigationBarHidden(true)
         }
         .navigationViewStyle(.stack)
+        .onAppear {
+            guard !didApplyInitialQuery else { return }
+            didApplyInitialQuery = true
+            query = router.initialSearch
+        }
     }
 
     private var searchBar: some View {

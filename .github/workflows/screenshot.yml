@@ -28,18 +28,31 @@ jobs:
 
       - name: Launch and capture
         run: |
-          UDID=$(xcrun simctl list devices available | grep -m1 -E 'iPhone 16( \(|$)' | grep -oE '[0-9A-F-]{36}')
-          echo "Using simulator $UDID"
+          if xcrun simctl list devices available | grep -qF 'iPhone SE (3rd generation) ('; then
+            DEVICE='iPhone SE (3rd generation)'
+          else
+            DEVICE='iPhone 16'
+          fi
+
+          UDID=$(xcrun simctl list devices available | grep -F "$DEVICE (" | head -1 | grep -oE '[0-9A-F-]{36}')
+          echo "Using $DEVICE ($UDID)"
+
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/Corew.app
-          xcrun simctl launch "$UDID" app.styx.corew
-          sleep 6
-          xcrun simctl io "$UDID" screenshot home.png
 
-      - name: Upload screenshot
+          for screen in home library search results player import; do
+            xcrun simctl terminate "$UDID" app.styx.corew || true
+            xcrun simctl launch "$UDID" app.styx.corew -CorewDemo -CorewScreen "$screen"
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "$screen.png"
+          done
+
+          ls -lh *.png
+
+      - name: Upload screenshots
         uses: actions/upload-artifact@v4
         with:
-          name: corew-home-screenshot
-          path: home.png
+          name: corew-screenshots
+          path: "*.png"
           if-no-files-found: error
