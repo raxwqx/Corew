@@ -1,0 +1,102 @@
+import Foundation
+
+struct Track: Identifiable, Codable, Hashable, Sendable {
+    let id: UUID
+    var title: String
+    var artist: String
+    var album: String
+    var duration: Double
+    var fileName: String
+    var artworkFileName: String?
+    var addedAt: Date
+    var isFavorite: Bool
+    var playCount: Int
+    var lastPlayedAt: Date?
+
+    init(
+        id: UUID = UUID(),
+        title: String,
+        artist: String = "Bilinmeyen Sanatçı",
+        album: String = "Bilinmeyen Albüm",
+        duration: Double = 0,
+        fileName: String,
+        artworkFileName: String? = nil,
+        addedAt: Date = Date(),
+        isFavorite: Bool = false,
+        playCount: Int = 0,
+        lastPlayedAt: Date? = nil
+    ) {
+        self.id = id
+        self.title = title
+        self.artist = artist
+        self.album = album
+        self.duration = duration
+        self.fileName = fileName
+        self.artworkFileName = artworkFileName
+        self.addedAt = addedAt
+        self.isFavorite = isFavorite
+        self.playCount = playCount
+        self.lastPlayedAt = lastPlayedAt
+    }
+
+    var fileURL: URL {
+        LibraryPaths.musicDirectory.appendingPathComponent(fileName)
+    }
+
+    var artworkURL: URL? {
+        artworkFileName.map { LibraryPaths.artworkDirectory.appendingPathComponent($0) }
+    }
+}
+
+struct Playlist: Identifiable, Codable, Hashable, Sendable {
+    let id: UUID
+    var name: String
+    var trackIDs: [UUID]
+    var createdAt: Date
+    var updatedAt: Date
+
+    init(
+        id: UUID = UUID(),
+        name: String,
+        trackIDs: [UUID] = [],
+        createdAt: Date = Date(),
+        updatedAt: Date = Date()
+    ) {
+        self.id = id
+        self.name = name
+        self.trackIDs = trackIDs
+        self.createdAt = createdAt
+        self.updatedAt = updatedAt
+    }
+}
+
+struct LibrarySnapshot: Codable, Sendable {
+    var version: Int
+    var tracks: [Track]
+    var playlists: [Playlist]
+
+    init(version: Int = 1, tracks: [Track] = [], playlists: [Playlist] = []) {
+        self.version = version
+        self.tracks = tracks
+        self.playlists = playlists
+    }
+}
+
+struct AlbumGroup: Identifiable, Hashable {
+    let id: String
+    let title: String
+    let artist: String
+    let tracks: [Track]
+
+    var artworkURL: URL? { tracks.first?.artworkURL }
+    var duration: Double { tracks.reduce(0) { $0 + $1.duration } }
+    var newest: Date { tracks.map(\.addedAt).max() ?? .distantPast }
+}
+
+struct ArtistGroup: Identifiable, Hashable {
+    let id: String
+    let name: String
+    let tracks: [Track]
+
+    var artworkURL: URL? { tracks.first?.artworkURL }
+}

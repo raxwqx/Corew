@@ -1,0 +1,49 @@
+name: STYXTONE
+options:
+  bundleIdPrefix: app.styx
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+targets:
+  STYXTONE:
+    type: application
+    platform: iOS
+    sources:
+      - path: STYXTONE
+        excludes:
+          - "Resources/Info.plist"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.styx.tone
+        PRODUCT_NAME: STYXTONE
+        INFOPLIST_FILE: STYXTONE/Resources/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: NO
+    scheme:
+      testTargets:
+        - STYXTONETests
+      gatherCoverageData: false
+  STYXTONETests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: STYXTONETests
+    dependencies:
+      - target: STYXTONE
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.styx.tone.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/STYXTONE.app/STYXTONE"
+        BUNDLE_LOADER: "$(TEST_HOST)"

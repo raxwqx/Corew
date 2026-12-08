@@ -1,0 +1,224 @@
+import SwiftUI
+
+struct HomeView: View {
+    @EnvironmentObject private var store: LibraryStore
+    @EnvironmentObject private var router: AppRouter
+
+    private var greeting: String {
+        let hour = Calendar.current.component(.hour, from: Date())
+        switch hour {
+        case 5..<12:
+            return "Günaydın"
+        case 12..<18:
+            return "İyi günler"
+        default:
+            return "İyi akşamlar"
+        }
+    }
+
+    var body: some View {
+        NavigationView {
+            ScrollView(showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 26) {
+                    header
+
+                    if store.tracks.isEmpty {
+                        EmptyLibraryView {
+                            router.showImport = true
+                        }
+                    } else {
+                        content
+                    }
+                }
+                .padding(.horizontal, 18)
+                .padding(.top, 12)
+                .padding(.bottom, 28)
+            }
+            .background(MetallicBackground())
+            .navigationBarHidden(true)
+        }
+        .navigationViewStyle(.stack)
+    }
+
+    private var header: some View {
+        HStack(alignment: .center) {
+            VStack(alignment: .leading, spacing: 0) {
+                Text("S T Y X")
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundColor(Theme.silverDim)
+                Text("TONE")
+                    .font(.system(size: 34, weight: .black))
+                    .foregroundStyle(Theme.metallic)
+            }
+
+            Spacer()
+
+            HStack(spacing: 10) {
+                Button {
+                    router.showImport = true
+                } label: {
+                    Image(systemName: "plus")
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundColor(Theme.silverBright)
+                        .frame(width: 40, height: 40)
+                        .background(Circle().fill(Theme.surface))
+                        .overlay(Circle().stroke(Theme.stroke, lineWidth: 1))
+                }
+                .buttonStyle(PressableButtonStyle())
+
+                NavigationLink(destination: SettingsView()) {
+                    Image(systemName: "gearshape.fill")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundColor(Theme.silver)
+                        .frame(width: 40, height: 40)
+                        .background(Circle().fill(Theme.surface))
+                        .overlay(Circle().stroke(Theme.stroke, lineWidth: 1))
+                }
+                .buttonStyle(PressableButtonStyle())
+            }
+        }
+    }
+
+    private var content: some View {
+        VStack(alignment: .leading, spacing: 26) {
+            Text(greeting)
+                .font(.system(size: 24, weight: .bold))
+                .foregroundColor(.white)
+
+            quickAccess
+
+            if !store.recentlyAdded.isEmpty {
+                recentSection
+            }
+
+            if !store.playlists.isEmpty {
+                playlistSection
+            }
+
+            albumSection
+        }
+    }
+
+    private var quickAccess: some View {
+        LazyVGrid(
+            columns: [
+                GridItem(.flexible(), spacing: 10),
+                GridItem(.flexible(), spacing: 10),
+            ],
+            spacing: 10
+        ) {
+            QuickAccessCard(
+                title: "Favoriler",
+                subtitle: "\(store.favoriteTracks.count) şarkı",
+                icon: "heart.fill"
+            ) {
+                TrackCollectionView(
+                    title: "Favoriler",
+                    subtitle: "\(store.favoriteTracks.count) şarkı",
+                    tracks: store.favoriteTracks
+                )
+            }
+
+            QuickAccessCard(
+                title: "Son eklenenler",
+                subtitle: "\(store.recentlyAdded.count) şarkı",
+                icon: "clock.fill"
+            ) {
+                TrackCollectionView(
+                    title: "Son Eklenenler",
+                    subtitle: "\(store.recentlyAdded.count) şarkı",
+                    tracks: store.recentlyAdded
+                )
+            }
+
+            QuickAccessCard(
+                title: "Tüm şarkılar",
+                subtitle: "\(store.tracks.count) şarkı",
+                icon: "music.note"
+            ) {
+                TrackCollectionView(
+                    title: "Tüm Şarkılar",
+                    subtitle: "\(store.tracks.count) şarkı",
+                    tracks: store.tracks
+                )
+            }
+
+            QuickAccessCard(
+                title: "Albümler",
+                subtitle: "\(store.albums.count) albüm",
+                icon: "square.stack.3d.up.fill"
+            ) {
+                TrackCollectionView(
+                    title: "Albümler",
+                    subtitle: "\(store.albums.count) albüm",
+                    tracks: store.albums.flatMap(\.tracks)
+                )
+            }
+        }
+    }
+
+    private var recentSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle(title: "Son eklenenler")
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .top, spacing: 12) {
+                    ForEach(store.recentlyAdded.prefix(10)) { track in
+                        RecentTrackCard(
+                            track: track,
+                            context: store.recentlyAdded
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    private var playlistSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle(
+                title: "Çalma listeleri",
+                actionTitle: "Tümü"
+            ) {
+                router.libraryFilter = .playlists
+                router.selectedTab = .library
+            }
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 12) {
+                    ForEach(store.playlists) { playlist in
+                        PlaylistCard(
+                            playlist: playlist,
+                            tracks: store.tracks(in: playlist)
+                        )
+                        .frame(width: 150)
+                    }
+                }
+            }
+        }
+    }
+
+    private var albumSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle(
+                title: "Albümler",
+                actionTitle: "Tümü"
+            ) {
+                router.libraryFilter = .albums
+                router.selectedTab = .library
+            }
+
+            LazyVGrid(
+                columns: [
+                    GridItem(.flexible(), spacing: 14),
+                    GridItem(.flexible(), spacing: 14),
+                ],
+                spacing: 18
+            ) {
+                ForEach(store.albums) { album in
+                    AlbumCard(album: album)
+                }
+            }
+        }
+    }
+}
