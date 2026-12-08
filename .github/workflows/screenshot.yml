@@ -1,0 +1,45 @@
+name: Screenshot
+
+on:
+  workflow_dispatch:
+
+jobs:
+  screenshot:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build for simulator
+        run: |
+          xcodebuild \
+            -project STYXTONE.xcodeproj \
+            -scheme STYXTONE \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Launch and capture
+        run: |
+          UDID=$(xcrun simctl list devices available | grep -m1 -E 'iPhone 16( \(|$)' | grep -oE '[0-9A-F-]{36}')
+          echo "Using simulator $UDID"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/STYXTONE.app
+          xcrun simctl launch "$UDID" app.styx.tone
+          sleep 6
+          xcrun simctl io "$UDID" screenshot home.png
+
+      - name: Upload screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: styx-tone-home-screenshot
+          path: home.png
+          if-no-files-found: error
