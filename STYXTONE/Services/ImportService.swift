@@ -27,7 +27,7 @@ final class ImportService: ObservableObject {
 
             do {
                 let track = try await Task.detached(priority: .userInitiated) {
-                    try await prepare(url: url)
+                    try await Self.prepare(url: url)
                 }.value
 
                 await MainActor.run {
