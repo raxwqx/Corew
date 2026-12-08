@@ -1,5 +1,5 @@
 import XCTest
-@testable import STYXTONE
+@testable import Corew
 
 final class LibraryStoreTests: XCTestCase {
     private var directory: URL!
@@ -8,7 +8,7 @@ final class LibraryStoreTests: XCTestCase {
 
     override func setUpWithError() throws {
         directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("styxtone-tests-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("corew-tests-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         snapshotURL = directory.appendingPathComponent("library.json")
         store = LibraryStore(snapshotURL: snapshotURL)
@@ -22,7 +22,7 @@ final class LibraryStoreTests: XCTestCase {
 
     private func makeTrack(
         title: String = "Gece",
-        artist: String = "Styx",
+        artist: String = "Corew",
         album: String = "Karanlık"
     ) -> Track {
         Track(
@@ -47,7 +47,7 @@ final class LibraryStoreTests: XCTestCase {
 
         XCTAssertEqual(reloaded.tracks.count, 1)
         XCTAssertEqual(reloaded.tracks.first?.title, "Gece")
-        XCTAssertEqual(reloaded.tracks.first?.artist, "Styx")
+        XCTAssertEqual(reloaded.tracks.first?.artist, "Corew")
     }
 
     func testToggleFavorite() {
@@ -109,23 +109,23 @@ final class LibraryStoreTests: XCTestCase {
     }
 
     func testSearchMatchesTitleArtistAndAlbum() {
-        store.addTrack(makeTrack(title: "Karanlık Gece", artist: "Styx", album: "Tone"))
+        store.addTrack(makeTrack(title: "Karanlık Gece", artist: "Corew", album: "Neon"))
         store.addTrack(makeTrack(title: "Sabah", artist: "Başka", album: "Ayrı"))
 
         XCTAssertEqual(store.search("karanlık").count, 1)
-        XCTAssertEqual(store.search("styx").count, 1)
+        XCTAssertEqual(store.search("corew").count, 1)
         XCTAssertEqual(store.search("ayrı").count, 1)
         XCTAssertTrue(store.search("   ").isEmpty)
     }
 
     func testAlbumGrouping() {
-        store.addTrack(makeTrack(title: "A", artist: "Styx", album: "Tone"))
-        store.addTrack(makeTrack(title: "B", artist: "Styx", album: "Tone"))
+        store.addTrack(makeTrack(title: "A", artist: "Corew", album: "Neon"))
+        store.addTrack(makeTrack(title: "B", artist: "Corew", album: "Neon"))
         store.addTrack(makeTrack(title: "C", artist: "Başka", album: "Ayrı"))
 
         XCTAssertEqual(store.albums.count, 2)
-        let tone = store.albums.first { $0.title == "Tone" }
-        XCTAssertEqual(tone?.tracks.count, 2)
+        let neon = store.albums.first { $0.title == "Neon" }
+        XCTAssertEqual(neon?.tracks.count, 2)
     }
 
     func testTimeFormatting() {

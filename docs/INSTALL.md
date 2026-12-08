@@ -1,4 +1,4 @@
-# STYX-TONE — Install & Import Guide / Kurulum ve İçe Aktarma
+# Corew — Install & Import Guide / Kurulum ve İçe Aktarma
 
 This guide covers building the unsigned IPA, signing it with a free Apple ID, and
 importing your own YouTube uploads. No Mac is required if you use GitHub Actions.
@@ -15,7 +15,7 @@ yüklemelerini içe aktarmayı anlatır. GitHub Actions kullanırsan Mac gerekme
 1. Push the project to GitHub.
 2. Open **Actions → iOS → Run workflow**.
 3. Wait for the green check.
-4. Download the **STYX-TONE-unsigned-ipa** artifact and unzip it.
+4. Download the **Corew-unsigned-ipa** artifact and unzip it.
 
 ### Local macOS / Yerel macOS
 
@@ -23,8 +23,8 @@ yüklemelerini içe aktarmayı anlatır. GitHub Actions kullanırsan Mac gerekme
 brew install xcodegen
 xcodegen generate
 xcodebuild \
-  -project STYXTONE.xcodeproj \
-  -scheme STYXTONE \
+  -project Corew.xcodeproj \
+  -scheme Corew \
   -configuration Release \
   -sdk iphoneos \
   -derivedDataPath build \
@@ -32,8 +32,8 @@ xcodebuild \
   CODE_SIGNING_REQUIRED=NO \
   build
 mkdir -p Payload
-cp -R build/Build/Products/Release-iphoneos/STYXTONE.app Payload/
-zip -qry STYX-TONE-unsigned.ipa Payload
+cp -R build/Build/Products/Release-iphoneos/Corew.app Payload/
+zip -qry Corew-unsigned.ipa Payload
 ```
 
 ---
@@ -70,7 +70,7 @@ Free Apple ID limits: **3 apps**, **10 App IDs per week**, signature valid **7 d
    your Apple ID when asked).
 5. On the iPhone: **Settings → General → VPN & Device Management → Developer App →
    Trust**.
-6. Open **AltStore → My Apps → +**, choose `STYX-TONE-unsigned.ipa`.
+6. Open **AltStore → My Apps → +**, choose `Corew-unsigned.ipa`.
 7. Keep AltServer running on the same Wi-Fi so AltStore can refresh the signature
    before it expires.
 
@@ -78,23 +78,23 @@ Free Apple ID limits: **3 apps**, **10 App IDs per week**, signature valid **7 d
 
 1. Install **Sideloadly** and iTunes (Windows) from <https://sideloadly.io>.
 2. Connect the iPhone, tap **Trust**.
-3. Drag `STYX-TONE-unsigned.ipa` into Sideloadly.
+3. Drag `Corew-unsigned.ipa` into Sideloadly.
 4. Enter your Apple ID, press **Start**, wait for the progress to finish.
 5. Trust the developer certificate on the device as described above.
 
 ### After installation / Kurulumdan sonra
 
-- The app appears as **STYX-TONE** on the home screen.
-- STYX-TONE also appears in **Files → On My iPhone**, so you can copy music directly
+- The app appears as **Corew** on the home screen.
+- Corew also appears in **Files → On My iPhone**, so you can copy music directly
   into its folder if you prefer.
 
 ---
 
 ## 3. Export your own uploads / Kendi yüklemelerini indir
 
-Only export content **you uploaded or own**. STYX-TONE does not download anything.
+Only export content **you uploaded or own**. Corew does not download anything.
 
-Yalnızca **kendi yüklediğin veya sahip olduğun** içeriği indir. STYX-TONE hiçbir şey
+Yalnızca **kendi yüklediğin veya sahip olduğun** içeriği indir. Corew hiçbir şey
 indirmez.
 
 1. Open <https://studio.youtube.com> and sign in.
@@ -112,9 +112,9 @@ Video dosyaları sorun değil: uygulama içe aktarma sırasında ses parçasın�
 
 ---
 
-## 4. Import into STYX-TONE / Uygulamaya aktar
+## 4. Import into Corew / Uygulamaya aktar
 
-1. Open STYX-TONE → tap **+** (top right) or **Müzik ekle**.
+1. Open Corew → tap **+** (top right) or **Müzik ekle**.
 2. Tap **Dosya seç / Choose files**.
 3. Select one or more files (audio or video).
 4. Wait for the progress bar; the song appears in **Kitaplık → Şarkılar**.
@@ -143,8 +143,8 @@ ve metalik bir yer tutucu gösterilir.
 
 ## 6. Privacy / Gizlilik
 
-STYX-TONE has no networking code, no analytics, no account and no ads. Your files and
+Corew has no networking code, no analytics, no account and no ads. Your files and
 library stay inside the app's Documents directory on the device.
 
-STYX-TONE'da ağ kodu, analiz, hesap ve reklam yoktur. Dosyaların ve kitaplığın cihazdaki
+Corew'de ağ kodu, analiz, hesap ve reklam yoktur. Dosyaların ve kitaplığın cihazdaki
 uygulama Belgeler klasöründe kalır.

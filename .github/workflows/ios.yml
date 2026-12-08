@@ -21,8 +21,8 @@ jobs:
       - name: Run tests
         run: |
           xcodebuild \
-            -project STYXTONE.xcodeproj \
-            -scheme STYXTONE \
+            -project Corew.xcodeproj \
+            -scheme Corew \
             -destination 'platform=iOS Simulator,name=iPhone 16' \
             CODE_SIGNING_ALLOWED=NO \
             test
@@ -30,8 +30,8 @@ jobs:
       - name: Build unsigned IPA
         run: |
           xcodebuild \
-            -project STYXTONE.xcodeproj \
-            -scheme STYXTONE \
+            -project Corew.xcodeproj \
+            -scheme Corew \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
@@ -39,12 +39,12 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             build
           mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/STYXTONE.app Payload/
-          zip -qry STYX-TONE-unsigned.ipa Payload
+          cp -R build/Build/Products/Release-iphoneos/Corew.app Payload/
+          zip -qry Corew-unsigned.ipa Payload
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: STYX-TONE-unsigned-ipa
-          path: STYX-TONE-unsigned.ipa
+          name: Corew-unsigned-ipa
+          path: Corew-unsigned.ipa
           if-no-files-found: error

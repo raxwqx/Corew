@@ -33,7 +33,7 @@ struct SettingsView: View {
                 }
 
                 section("Gizlilik") {
-                    Text("STYX-TONE hiçbir veri toplamaz, hesap istemez ve müziklerini hiçbir sunucuya göndermez. Her şey cihazında kalır.")
+                    Text("Corew hiçbir veri toplamaz, hesap istemez ve müziklerini hiçbir sunucuya göndermez. Her şey cihazında kalır.")
                         .font(.system(size: 12, weight: .medium))
                         .foregroundColor(Theme.silverDim)
                         .fixedSize(horizontal: false, vertical: true)
@@ -41,7 +41,7 @@ struct SettingsView: View {
 
                 section("Hakkında") {
                     row("Sürüm", version)
-                    Text("STYX-TONE · yerel, reklamsız, çevrimdışı müzik çalar.")
+                    Text("Corew · yerel, reklamsız, çevrimdışı müzik çalar.")
                         .font(.system(size: 11, weight: .medium))
                         .foregroundColor(Theme.silverDim)
                 }

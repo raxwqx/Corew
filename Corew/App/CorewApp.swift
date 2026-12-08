@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 
 @main
-struct STYXTONEApp: App {
+struct CorewApp: App {
     init() {
         let appearance = UINavigationBarAppearance()
         appearance.configureWithOpaqueBackground()

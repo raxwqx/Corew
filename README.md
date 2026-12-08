@@ -1,12 +1,10 @@
-# STYX-TONE
+# Corew
 
 A local-first, ad-free music player for iPhone with a black / silver metallic look.
 
-STYX-TONE plays **your own audio files** — songs you uploaded to YouTube, bought, or
+Corew plays **your own audio files** — songs you uploaded to YouTube, bought, or
 downloaded under a free licence. It never streams from YouTube, never shows ads, and
 never asks for an account.
-
-> **Working title.** STYX-TONE is the current name; it can be changed before release.
 
 ---
 
@@ -35,7 +33,7 @@ The project avoids iOS 16+ APIs on purpose: no `NavigationStack`, no SwiftData, 
 
 ## Legal note
 
-STYX-TONE is a **player**, not a downloader.
+Corew is a **player**, not a downloader.
 
 - ✅ Your own YouTube uploads (exported as originals from YouTube Studio)
 - ✅ Music you purchased and own
@@ -52,7 +50,7 @@ The Xcode project is generated, not committed.
 ```bash
 brew install xcodegen
 xcodegen generate
-open STYXTONE.xcodeproj
+open Corew.xcodeproj
 ```
 
 Or let GitHub Actions do it: every push to `main` runs the tests on an iOS simulator
@@ -60,8 +58,8 @@ and uploads an **unsigned IPA** as a workflow artifact.
 
 ```bash
 xcodebuild \
-  -project STYXTONE.xcodeproj \
-  -scheme STYXTONE \
+  -project Corew.xcodeproj \
+  -scheme Corew \
   -destination 'platform=iOS Simulator,name=iPhone 16' \
   CODE_SIGNING_ALLOWED=NO \
   test
@@ -69,7 +67,7 @@ xcodebuild \
 
 ## Install on iPhone (no Mac needed)
 
-1. Download `STYX-TONE-unsigned.ipa` from the latest GitHub Actions run.
+1. Download `Corew-unsigned.ipa` from the latest GitHub Actions run.
 2. Install **AltStore** (AltServer-Linux) or **Sideloadly** on your computer.
 3. Connect the iPhone, sign the IPA with your free Apple ID.
 4. On iOS 15.8.8 enable **Settings → General → VPN & Device Management → Trust**.
@@ -82,10 +80,10 @@ Detailed steps: [`docs/INSTALL.md`](docs/INSTALL.md).
 1. Open **YouTube Studio → Content** on the web.
 2. Pick one of your uploads → **⋮ → Download** to get the original file.
 3. Save it to **Files** or **iCloud Drive**.
-4. In STYX-TONE tap **+ → Dosya seç / Choose files** and select the audio.
+4. In Corew tap **+ → Dosya seç / Choose files** and select the audio.
 5. The file is copied into the app and plays offline, forever.
 
-Video files are accepted too: STYX-TONE extracts the audio track to a small `.m4a`
+Video files are accepted too: Corew extracts the audio track to a small `.m4a`
 so a downloaded video does not waste storage.
 
 Metadata (title, artist, album, artwork) is read from the file when present; otherwise
@@ -94,14 +92,14 @@ the filename is used.
 ## Project layout
 
 ```
-STYXTONE/
+Corew/
   App/          App entry point and root navigation
   Models/       Track, Playlist, AlbumGroup, snapshot
   Services/     Library store, import, metadata, player engine
   Theme/        Colours, metallic gradients, shared styles
   Views/        Home, Search, Library, player, import, settings
   Resources/    Info.plist, asset catalogue, app icon
-STYXTONETests/  Unit tests for the library store
+CorewTests/  Unit tests for the library store
 project.yml     XcodeGen definition
 scripts/        Icon generator
 ```

@@ -43,10 +43,10 @@ struct HomeView: View {
     private var header: some View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 0) {
-                Text("S T Y X")
+                Text("C O R E W")
                     .font(.system(size: 10, weight: .bold))
                     .foregroundColor(Theme.silverDim)
-                Text("TONE")
+                Text("MUSIC")
                     .font(.system(size: 34, weight: .black))
                     .foregroundStyle(Theme.metallic)
             }

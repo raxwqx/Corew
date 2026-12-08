@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the STYX-TONE app icon: black metal with a silver S and vein."""
+"""Generate the Corew app icon: black metal with a silver C and vein."""
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 SIZE = 1024
 OUT = (
     Path(__file__).resolve().parents[1]
-    / "STYXTONE/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
+    / "Corew/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
 )
 
 
@@ -42,7 +42,7 @@ def main() -> None:
     font = ImageFont.truetype(
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 560
     )
-    mask_draw.text((SIZE / 2, SIZE / 2 - 18), "S", font=font, fill=255, anchor="mm")
+    mask_draw.text((SIZE / 2, SIZE / 2 - 18), "C", font=font, fill=255, anchor="mm")
 
     gradient = Image.new("RGB", (SIZE, SIZE))
     gradient_pixels = gradient.load()

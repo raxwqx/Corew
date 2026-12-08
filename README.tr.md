@@ -1,12 +1,10 @@
-# STYX-TONE
+# Corew
 
 iPhone için yerel, reklamsız, siyah / gümüş metalik görünümlü müzik çalar.
 
-STYX-TONE **kendi ses dosyalarını** çalar — YouTube'a yüklediğin şarkılar, satın aldığın
+Corew **kendi ses dosyalarını** çalar — YouTube'a yüklediğin şarkılar, satın aldığın
 parçalar veya ücretsiz lisanslı müzikler. YouTube'dan akış yapmaz, reklam göstermez,
 hesap istemez.
-
-> **Çalışma adı.** STYX-TONE şu anki isim; yayından önce değiştirilebilir.
 
 ---
 
@@ -35,7 +33,7 @@ Proje bilinçli olarak iOS 16+ API'lerinden kaçınır: `NavigationStack` yok, S
 
 ## Yasal not
 
-STYX-TONE bir **çalardır**, indirici değildir.
+Corew bir **çalardır**, indirici değildir.
 
 - ✅ Kendi YouTube yüklemelerin (YouTube Studio'dan orijinal olarak indirilmiş)
 - ✅ Satın aldığın ve sahip olduğun müzikler
@@ -52,7 +50,7 @@ Xcode projesi üretilir, depoya eklenmez.
 ```bash
 brew install xcodegen
 xcodegen generate
-open STYXTONE.xcodeproj
+open Corew.xcodeproj
 ```
 
 Ya da GitHub Actions halletsin: `main` dalına her push'ta testler iOS simülatöründe
@@ -60,8 +58,8 @@ Ya da GitHub Actions halletsin: `main` dalına her push'ta testler iOS simülat�
 
 ```bash
 xcodebuild \
-  -project STYXTONE.xcodeproj \
-  -scheme STYXTONE \
+  -project Corew.xcodeproj \
+  -scheme Corew \
   -destination 'platform=iOS Simulator,name=iPhone 16' \
   CODE_SIGNING_ALLOWED=NO \
   test
@@ -69,7 +67,7 @@ xcodebuild \
 
 ## iPhone'a kurulum (Mac gerekmez)
 
-1. Son GitHub Actions çalışmasından `STYX-TONE-unsigned.ipa` dosyasını indir.
+1. Son GitHub Actions çalışmasından `Corew-unsigned.ipa` dosyasını indir.
 2. Bilgisayarına **AltStore** (AltServer-Linux) veya **Sideloadly** kur.
 3. iPhone'u bağla, IPA'yı ücretsiz Apple ID'nle imzala.
 4. iOS 15.8.8'de **Ayarlar → Genel → VPN ve Cihaz Yönetimi → Güven**.
@@ -82,10 +80,10 @@ Ayrıntılı adımlar: [`docs/INSTALL.md`](docs/INSTALL.md).
 1. Tarayıcıda **YouTube Studio → İçerikler** sayfasını aç.
 2. Kendi videolarından birini seç → **⋮ → İndir** ile orijinal dosyayı al.
 3. Dosyayı **Files** veya **iCloud Drive**'a kaydet.
-4. STYX-TONE'da **+ → Dosya seç** ile ses dosyasını seç.
+4. Corew'de **+ → Dosya seç** ile ses dosyasını seç.
 5. Dosya uygulamaya kopyalanır ve sonsuza kadar çevrimdışı çalar.
 
-Video dosyaları da kabul edilir: STYX-TONE ses parçasını küçük bir `.m4a` dosyasına
+Video dosyaları da kabul edilir: Corew ses parçasını küçük bir `.m4a` dosyasına
 çıkarır, böylece indirilen video depolamayı boşa harcamaz.
 
 Dosyada varsa başlık, sanatçı, albüm ve kapak görseli okunur; yoksa dosya adı kullanılır.
@@ -93,14 +91,14 @@ Dosyada varsa başlık, sanatçı, albüm ve kapak görseli okunur; yoksa dosya 
 ## Proje yapısı
 
 ```
-STYXTONE/
+Corew/
   App/          Uygulama girişi ve kök gezinme
   Models/       Track, Playlist, AlbumGroup, snapshot
   Services/     Kitaplık deposu, içe aktarma, metadata, çalar motoru
   Theme/        Renkler, metalik geçişler, ortak stiller
   Views/        Ana sayfa, arama, kitaplık, çalar, içe aktarma, ayarlar
   Resources/    Info.plist, varlık kataloğu, uygulama simgesi
-STYXTONETests/  Kitaplık deposu birim testleri
+CorewTests/  Kitaplık deposu birim testleri
 project.yml     XcodeGen tanımı
 scripts/        Simge üretici
 ```

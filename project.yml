@@ -1,4 +1,4 @@
-name: STYXTONE
+name: Corew
 options:
   bundleIdPrefix: app.styx
   deploymentTarget:
@@ -13,18 +13,18 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     ENABLE_USER_SCRIPT_SANDBOXING: NO
 targets:
-  STYXTONE:
+  Corew:
     type: application
     platform: iOS
     sources:
-      - path: STYXTONE
+      - path: Corew
         excludes:
           - "Resources/Info.plist"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.styx.tone
-        PRODUCT_NAME: STYXTONE
-        INFOPLIST_FILE: STYXTONE/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: app.styx.corew
+        PRODUCT_NAME: Corew
+        INFOPLIST_FILE: Corew/Resources/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1"
         SUPPORTS_MACCATALYST: NO
@@ -32,18 +32,18 @@ targets:
         GENERATE_INFOPLIST_FILE: NO
     scheme:
       testTargets:
-        - STYXTONETests
+        - CorewTests
       gatherCoverageData: false
-  STYXTONETests:
+  CorewTests:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - path: STYXTONETests
+      - path: CorewTests
     dependencies:
-      - target: STYXTONE
+      - target: Corew
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.styx.tone.tests
+        PRODUCT_BUNDLE_IDENTIFIER: app.styx.corew.tests
         GENERATE_INFOPLIST_FILE: YES
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/STYXTONE.app/STYXTONE"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Corew.app/Corew"
         BUNDLE_LOADER: "$(TEST_HOST)"
