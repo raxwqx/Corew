@@ -55,11 +55,18 @@ def main() -> None:
         for x in range(SIZE):
             gradient_pixels[x, y] = (value, value, min(255, value + 4))
 
-    image.paste(gradient, (0, 0), mask)
-    draw.line((250, 780, 780, 250), fill=(150, 156, 166, 120), width=6)
-    draw.ellipse((768, 238, 792, 262), fill=(235, 239, 245, 210))
+    vein = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    vein_draw = ImageDraw.Draw(vein)
+    vein_draw.line((250, 780, 780, 250), fill=(150, 156, 166, 120), width=6)
+    image = Image.alpha_composite(image, vein)
 
-    image = Image.alpha_composite(image, overlay).convert("RGB")
+    image.paste(gradient, (0, 0), mask)
+    image = Image.alpha_composite(image, overlay)
+
+    final_draw = ImageDraw.Draw(image)
+    final_draw.ellipse((768, 238, 792, 262), fill=(235, 239, 245, 210))
+
+    image = image.convert("RGB")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     image.save(OUT, "PNG")
     print(f"wrote {OUT}")
