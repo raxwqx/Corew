@@ -21,15 +21,15 @@
 
 <p align="center">
   <a href="https://github.com/raxwqx/Corew/actions/workflows/ios.yml">
-    <img src="https://github.com/raxwqx/Corew/actions/workflows/ios.yml/badge.svg" alt="iOS derleme">
+    <img src="https://img.shields.io/badge/build-Actions-C9CDD4?style=flat-square&labelColor=111114&logo=github&logoColor=050506" alt="GitHub Actions derlemesi">
   </a>
   <a href="https://github.com/raxwqx/Corew/actions/workflows/screenshot.yml">
-    <img src="https://github.com/raxwqx/Corew/actions/workflows/screenshot.yml/badge.svg" alt="Ekran görüntüleri">
+    <img src="https://img.shields.io/badge/ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC-otomatik-AEB4BD?style=flat-square&labelColor=111114&logo=github&logoColor=050506" alt="Otomatik ekran görüntüleri">
   </a>
-  <img src="https://img.shields.io/badge/iOS-15.0%2B-000000?logo=apple&logoColor=white" alt="iOS 15+">
-  <img src="https://img.shields.io/badge/Swift-5.0-F05138?logo=swift&logoColor=white" alt="Swift 5">
-  <img src="https://img.shields.io/badge/UI-SwiftUI-1575F9?logo=swift&logoColor=white" alt="SwiftUI">
-  <img src="https://img.shields.io/badge/Lisans-MIT-3DA639" alt="MIT">
+  <img src="https://img.shields.io/badge/iOS-15.0%2B-F2F4F7?style=flat-square&labelColor=111114&logo=apple&logoColor=050506" alt="iOS 15+">
+  <img src="https://img.shields.io/badge/Swift-5.0-C9CDD4?style=flat-square&labelColor=111114&logo=swift&logoColor=050506" alt="Swift 5">
+  <img src="https://img.shields.io/badge/UI-SwiftUI-AEB4BD?style=flat-square&labelColor=111114&logo=swift&logoColor=050506" alt="SwiftUI">
+  <img src="https://img.shields.io/badge/lisans-MIT-C9CDD4?style=flat-square&labelColor=111114" alt="MIT">
 </p>
 
 ---
