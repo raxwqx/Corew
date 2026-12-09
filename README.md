@@ -1,60 +1,388 @@
-# Corew
+<p align="center">
+  <img src="docs/assets/banner.png" alt="Corew — local-first music player" width="100%">
+</p>
 
-A local-first, ad-free music player for iPhone with a black / silver metallic look.
+<h3 align="center">Your music. Offline. Yours.</h3>
 
-Corew plays **your own audio files** — songs you uploaded to YouTube, bought, or
-downloaded under a free licence. It never streams from YouTube, never shows ads, and
-never asks for an account.
+<p align="center">
+  A black-and-silver, Spotify-style music player for iPhone that plays the files you own —
+  with no ads, no account, no tracking and no network code.
+</p>
+
+<p align="center">
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#design-language">Design</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#install-on-iphone">Install</a> ·
+  <a href="#import-your-own-music">Import</a> ·
+  <a href="README.tr.md">Türkçe</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/raxwqx/Corew/actions/workflows/ios.yml">
+    <img src="https://github.com/raxwqx/Corew/actions/workflows/ios.yml/badge.svg" alt="iOS build">
+  </a>
+  <a href="https://github.com/raxwqx/Corew/actions/workflows/screenshot.yml">
+    <img src="https://github.com/raxwqx/Corew/actions/workflows/screenshot.yml/badge.svg" alt="Screenshots">
+  </a>
+  <img src="https://img.shields.io/badge/iOS-15.0%2B-000000?logo=apple&logoColor=white" alt="iOS 15+">
+  <img src="https://img.shields.io/badge/Swift-5.0-F05138?logo=swift&logoColor=white" alt="Swift 5">
+  <img src="https://img.shields.io/badge/UI-SwiftUI-1575F9?logo=swift&logoColor=white" alt="SwiftUI">
+  <img src="https://img.shields.io/badge/License-MIT-3DA639" alt="MIT">
+</p>
 
 ---
 
-## Highlights
+Corew is a **local-first music player** for iPhone 7 and every iPhone running iOS 15 or
+newer. It imports audio you already own — your own YouTube uploads, purchased tracks or
+Creative Commons files — and plays them offline with a fast, tactile, Spotify-inspired
+interface.
 
-- **Offline by design** — files are copied into the app's Documents folder.
-- **No ads, no tracking, no account** — nothing leaves the device.
-- **Spotify-style layout** — home, search, library, mini player and full-screen player.
-- **Black / silver metallic theme** — glass panels, metallic gradients, dark UI.
-- **Background audio & lock-screen controls** — play, pause, next, previous, seek.
-- **Playlists & favourites** — create, rename, delete, add or remove songs.
-- **Local search** — title, artist and album.
-- **Import from Files** — multi-select audio files through the system document picker.
+There is no catalog, no login screen, no recommendation engine and no analytics. The app
+contains **zero networking code**. Your library lives in a JSON file inside the app's
+Documents folder and never leaves the device.
+
+> **Status:** `0.1.0` — feature-complete for daily offline listening, built and tested on
+> every push. Free-Apple-ID sideloading means the signature must be refreshed every
+> 7 days.
+
+## Contents
+
+- [Why Corew](#why-corew)
+- [Screenshots](#screenshots)
+- [Features](#features)
+- [Design language](#design-language)
+- [How it works](#how-it-works)
+- [Requirements](#requirements)
+- [Quick start](#quick-start)
+- [Build & test](#build--test)
+- [CI/CD and the unsigned IPA](#cicd-and-the-unsigned-ipa)
+- [Install on iPhone](#install-on-iphone)
+- [Import your own music](#import-your-own-music)
+- [Supported files](#supported-files)
+- [Data & privacy](#data--privacy)
+- [Project structure](#project-structure)
+- [Testing](#testing)
+- [Roadmap](#roadmap)
+- [FAQ](#faq)
+- [Legal](#legal)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Why Corew
+
+Most music apps are streaming services wearing a player costume. Corew takes the opposite
+approach: **the library is yours, the player is local, and nothing is rented**.
+
+- **You own the files.** Import an album once and it plays on a plane, in a tunnel, or
+  with the SIM card removed.
+- **You own the metadata.** Title, artist, album and artwork are read from the file itself,
+  not from a server.
+- **You own the experience.** No ads between tracks, no autoplay upsell, no account
+  deletion risk, no "this song is no longer available".
+- **You own the privacy.** No analytics SDK, no crash reporter, no network permissions in
+  the app's code path.
+
+Corew is intentionally small. The whole app is a handful of SwiftUI views, one JSON store,
+one AVPlayer wrapper and one import pipeline.
+
+## Screenshots
+
+> Captured on an iPhone SE (3rd generation) simulator — the same 750 × 1334 canvas as
+> iPhone 7 — using Corew's built-in demo mode.
+
+| Home | Search | Now Playing |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/home.png" width="230" alt="Home screen"> | <img src="docs/screenshots/search.png" width="230" alt="Search screen"> | <img src="docs/screenshots/player.png" width="230" alt="Now playing screen"> |
+| Greeting, quick access, recent tracks, playlists and albums. | Local search plus genre-style shortcuts into the library. | Blurred artwork glow, metallic controls and scrubbing. |
+
+| Library | Import | Search results |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/library.png" width="230" alt="Library screen"> | <img src="docs/screenshots/import.png" width="230" alt="Import screen"> | <img src="docs/screenshots/results.png" width="230" alt="Search results"> |
+| Songs, albums, artists and playlists in one segmented view. | Three-step guide from YouTube Studio to the device. | Instant results by title, artist or album. |
+
+## Features
+
+### Listening
+
+- **AVPlayer-based engine** with a real queue, next/previous, seek, shuffle and repeat
+  (off / all / one).
+- **Background audio** — playback continues when the app is backgrounded or the screen is
+  locked.
+- **Lock-screen and Control Center controls** — artwork, title, artist, elapsed time and
+  remote commands are published through `MPNowPlayingInfoCenter`.
+- **Mini player** that follows you across every tab, with a tap to open the full-screen
+  player.
+- **Scrubbing** with a live silver thumb and monospaced time labels.
+- **Video-aware playback** — a downloaded MP4/MOV plays after its audio track is extracted
+  to `.m4a` during import.
+
+### Library
+
+- **Import from Files** with multi-select support through the system document picker.
+- **Metadata and artwork extraction** from ID3/iTunes atoms using AVFoundation.
+- **Graceful fallback** — missing tags become the filename, missing artwork becomes a
+  generated metallic placeholder.
+- **Songs, albums, artists and playlists** grouped automatically.
+- **Favourites** with a heart that persists across launches.
+- **Playlists** — create, rename, delete, add and remove tracks.
+- **Local search** across title, artist and album, case-insensitive.
+- **Storage dashboard** in Settings: track count, playlist count, total duration and disk
+  usage.
+- **Library reset** that removes copied files, artwork and the JSON snapshot.
+
+### Engineering
+
+- **iOS 15 compatible by design** — no `NavigationStack`, no SwiftData, no
+  `ContentUnavailableView`, no `ShareLink`, no `Grid`.
+- **XcodeGen** — the `.xcodeproj` is generated from `project.yml`, so merges never fight
+  over `project.pbxproj`.
+- **GitHub Actions CI** — tests on an iPhone 16 simulator and an unsigned IPA on every
+  push.
+- **Screenshot automation** — a demo mode seeds fictional tracks and captures six app
+  screens without a Mac.
+- **11 unit tests** covering persistence, search, albums, favourites and playlists.
+- **No third-party dependencies** — SwiftUI, AVFoundation, MediaPlayer and UIKit only.
+
+## Design language
+
+<img src="docs/assets/icon.png" align="right" width="150" alt="Corew app icon">
+
+**Black metal, silver light.** Corew's interface is built from layered near-black
+surfaces, brushed-silver gradients, hairline strokes and a single bright accent: the
+music itself.
+
+The app icon is a silver **C** cut from brushed metal, framed by vinyl-like rings and a
+thin diagonal vein. It is generated from code by [`scripts/make_icon.py`](scripts/make_icon.py),
+so the 1024 × 1024 master can be rebuilt at any time.
+
+| Token | Hex | Role |
+| --- | --- | --- |
+| `background` | `#050506` | App canvas, deep black |
+| `surface` | `#111114` | Cards, pills, mini player |
+| `surfaceElevated` | `#1A1A1F` | Active rows and menus |
+| `silver` | `#C9CDD4` | Default icon and control tint |
+| `silverBright` | `#F2F4F7` | Active state, highlights |
+| `silverDim` | `#7A7F88` | Secondary text, inactive controls |
+| `stroke` | `#FFFFFF14` | 1 px glass borders |
+| `danger` | `#FF5A5A` | Destructive actions only |
+
+**Typography.** The UI uses Apple's system typeface (SF Pro) so it feels native on every
+iPhone. Large titles are bold and tight, metadata is small and quiet, and every duration
+uses monospaced digits so the numbers do not jitter during playback. Uppercase micro-labels
+such as `ŞİMDİ ÇALIYOR` use wide tracking for a precision-instrument feel.
+
+**Motion.** Buttons scale to `0.96` and fade slightly when pressed, light haptics accompany
+transport controls, and artwork casts a blurred, colour-matched glow behind the full-screen
+player. The metallic gradient is layered from four silver stops, never a flat grey.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Files / iCloud Drive] --> B[ImportService]
+    B --> C{Has video track?}
+    C -- yes --> D[AVAssetExportSession<br/>audio-only .m4a]
+    C -- no --> E[Copy original audio]
+    D --> F[MetadataReader<br/>title · artist · album · artwork]
+    E --> F
+    F --> G[LibraryStore<br/>library.json]
+    G --> H[SwiftUI views]
+    H --> I[PlayerEngine<br/>AVPlayer + queue]
+    I --> J[Lock screen<br/>Control Center]
+```
+
+| Layer | Responsibility |
+| --- | --- |
+| `ImportService` | Security-scoped file access, video → audio export, file copy, error reporting |
+| `MetadataReader` | Async AVAsset metadata and embedded artwork loading |
+| `LibraryStore` | In-memory library, search, groups, playlists, JSON persistence |
+| `PlayerEngine` | Queue, playback state, shuffle/repeat, remote commands, now-playing info |
+| `ArtworkCache` | Decoded artwork cache shared by rows, cards and the player |
+| `Theme` | Colours, metallic gradients, button style, time formatting |
+
+The library snapshot is plain JSON with ISO-8601 dates and sorted keys, which makes it
+easy to inspect, back up or migrate.
 
 ## Requirements
 
 | Item | Value |
 | --- | --- |
-| Device | iPhone 7 (or any iPhone on iOS 15+) |
-| iOS | 15.0 – 15.8.8 supported |
-| Build machine | macOS with Xcode **or** GitHub Actions (no Mac required) |
-| Signing | Free Apple ID via AltStore / Sideloadly |
+| Device | iPhone 7 or any iPhone |
+| iOS | **15.0 – 15.8.8** supported (newer iOS works too) |
+| Build machine | macOS + Xcode, **or** GitHub Actions (no Mac required) |
+| Project generator | [XcodeGen](https://github.com/yonaskolb/XcodeGen) |
+| Language | Swift 5 / SwiftUI |
+| Signing | Free Apple ID via AltStore or Sideloadly |
+| Dependencies | None |
 
-The project avoids iOS 16+ APIs on purpose: no `NavigationStack`, no SwiftData, no
-`ContentUnavailableView`, no `ShareLink`, no `Grid`.
-
-## Legal note
-
-Corew is a **player**, not a downloader.
-
-- ✅ Your own YouTube uploads (exported as originals from YouTube Studio)
-- ✅ Music you purchased and own
-- ✅ Creative Commons / public-domain audio
-- ❌ Ripping commercial streams from YouTube Music, Spotify or similar services
-- ❌ In-app search-and-download of copyrighted songs
-
-The app has no networking code at all. If you do not own a file, do not import it.
-
-## Build
-
-The Xcode project is generated, not committed.
+## Quick start
 
 ```bash
+git clone https://github.com/raxwqx/Corew.git
+cd Corew
+
 brew install xcodegen
 xcodegen generate
+
 open Corew.xcodeproj
 ```
 
-Or let GitHub Actions do it: every push to `main` runs the tests on an iOS simulator
-and uploads an **unsigned IPA** as a workflow artifact.
+In Xcode choose the **Corew** scheme, pick an iPhone simulator and press **Run**.
+
+> The generated `Corew.xcodeproj` is intentionally ignored by git. Run `xcodegen generate`
+> after pulling changes to `project.yml` or adding files.
+
+## Build & test
+
+```bash
+# Generate the project
+xcodegen generate
+
+# Run the unit tests on a simulator
+xcodebuild \
+  -project Corew.xcodeproj \
+  -scheme Corew \
+  -destination 'platform=iOS Simulator,name=iPhone 16' \
+  CODE_SIGNING_ALLOWED=NO \
+  test
+
+# Build for a real device (unsigned)
+xcodebuild \
+  -project Corew.xcodeproj \
+  -scheme Corew \
+  -configuration Release \
+  -sdk iphoneos \
+  -derivedDataPath build \
+  CODE_SIGNING_ALLOWED=NO \
+  CODE_SIGNING_REQUIRED=NO \
+  build
+```
+
+## CI/CD and the unsigned IPA
+
+Two GitHub Actions workflows keep the project honest without a local Mac:
+
+| Workflow | Trigger | Output |
+| --- | --- | --- |
+| [`ios.yml`](.github/workflows/ios.yml) | push, pull request, manual | Runs 11 tests on an iPhone 16 simulator, builds an unsigned IPA, uploads `Corew-unsigned-ipa` |
+| [`screenshot.yml`](.github/workflows/screenshot.yml) | manual | Builds the app, launches the demo library and captures six screens as `corew-screenshots` |
+
+To download the latest IPA:
+
+1. Open **Actions → iOS → latest run**.
+2. Scroll to **Artifacts** and download **Corew-unsigned-ipa**.
+3. Unzip it to get `Corew-unsigned.ipa`.
+
+The artifact is unsigned on purpose: signing happens on your machine with your own Apple
+ID. No certificates or secrets are stored in the repository.
+
+## Install on iPhone
+
+You need a Linux, Windows or macOS computer with a USB cable, plus a free Apple ID.
+Detailed instructions, including AltServer-Linux and Sideloadly, are in
+[`docs/INSTALL.md`](docs/INSTALL.md).
+
+**Short version:**
+
+1. Download `Corew-unsigned.ipa` from the latest CI run.
+2. Install **AltStore** (via AltServer-Linux) or **Sideloadly** on your computer.
+3. Connect the iPhone, trust the computer, sign the IPA with your Apple ID.
+4. On the iPhone open **Settings → General → VPN & Device Management** and trust the
+   developer certificate.
+5. Launch Corew and import your files.
+6. Re-sign every **7 days** — this is a free-Apple-ID limitation, not an app limitation.
+
+The app is also visible in **Files → On My iPhone → Corew**, so you can drop music
+directly into its folder without using the import sheet.
+
+## Import your own music
+
+Corew never downloads anything. Export your own uploads from YouTube Studio, then import
+the original file.
+
+1. Open <https://studio.youtube.com> and sign in.
+2. Go to **Content**.
+3. Hover one of **your own** uploads → **⋮ → Download**.
+4. Choose the original quality and save the file to **Files** or **iCloud Drive**
+   (AirDrop, iCloud, USB or a browser download all work).
+5. In Corew tap **+** (or **Müzik ekle**) → **Dosya seç**.
+6. Select one or more files and wait for the progress bar.
+7. The track appears in **Kitaplık → Şarkılar** and plays offline immediately.
+
+If the Download option is missing, request **Google Takeout → YouTube and YouTube Music**;
+your own uploads are included in the archive.
+
+Only import content **you uploaded or own**. See [Legal](#legal).
+
+## Supported files
+
+| Kind | Formats | What Corew does |
+| --- | --- | --- |
+| Audio | MP3, M4A/AAC, ALAC, WAV, AIFF, FLAC, CAF | Copies the file into the app and plays it with AVPlayer |
+| Video | MP4, MOV, M4V | Extracts the audio track to a small `.m4a`; falls back to copying the original |
+| Not supported | WebM/Opus, OGG/Vorbis, DRM-protected files | Convert to M4A or MP3 before importing |
+
+Embedded metadata is read when present. If the file has no title, artist, album or
+artwork, Corew falls back to the filename and a metallic placeholder.
+
+## Data & privacy
+
+Everything stays on the device:
+
+```
+Documents/
+  Music/           copied audio files
+  Artwork/         extracted cover images
+  library.json     tracks, playlists, favourites, timestamps
+```
+
+- **No networking code** — the app never creates a URL session.
+- **No analytics, ads, accounts or third-party SDKs.**
+- **No cloud sync** — backup is your choice via Finder, iCloud Backup or the Files app.
+- **Deleting a track** removes the copied audio file, its artwork and playlist references.
+- **Resetting the library** removes all of the above and the JSON snapshot.
+
+Because `UIFileSharingEnabled` is on, you can inspect and back up the folder from Finder or
+the Files app.
+
+## Project structure
+
+```
+Corew/
+  App/            Entry point, root tabs, router, mini player
+  Models/         Track, Playlist, AlbumGroup, ArtistGroup, snapshot
+  Services/       LibraryStore, ImportService, MetadataReader, PlayerEngine,
+                  ArtworkCache, LibraryPaths, DemoMode
+  Theme/          Colours, metallic gradients, shared button style, formatting
+  Views/          Home, Search, Library, collection and detail screens, player,
+                  import sheet, settings
+  Resources/      Info.plist, asset catalogue, app icon
+CorewTests/       XCTest suite for the library store
+docs/
+  INSTALL.md      Step-by-step sideloading and YouTube export guide
+  assets/         README banner and icon artwork
+  screenshots/    Demo-mode screenshots used in this README
+scripts/
+  make_icon.py    Generates the 1024 × 1024 app icon
+  make_banner.py  Generates the README banner
+.github/
+  workflows/      Build, test, IPA and screenshot automation
+project.yml       XcodeGen project definition
+```
+
+## Testing
+
+`CorewTests/LibraryStoreTests.swift` contains 11 tests that run on every push:
+
+- adding, persisting and reloading tracks;
+- favourite toggling and sorting;
+- playlist creation, validation, duplicate prevention, renaming, deletion and removal;
+- album grouping;
+- case-insensitive search across title, artist and album;
+- track removal cleaning up playlist references;
+- empty-library behaviour and time formatting.
 
 ```bash
 xcodebuild \
@@ -65,59 +393,111 @@ xcodebuild \
   test
 ```
 
-## Install on iPhone (no Mac needed)
-
-1. Download `Corew-unsigned.ipa` from the latest GitHub Actions run.
-2. Install **AltStore** (AltServer-Linux) or **Sideloadly** on your computer.
-3. Connect the iPhone, sign the IPA with your free Apple ID.
-4. On iOS 15.8.8 enable **Settings → General → VPN & Device Management → Trust**.
-5. Re-sign every 7 days (free Apple ID limitation).
-
-Detailed steps: [`docs/INSTALL.md`](docs/INSTALL.md).
-
-## Import your own uploads
-
-1. Open **YouTube Studio → Content** on the web.
-2. Pick one of your uploads → **⋮ → Download** to get the original file.
-3. Save it to **Files** or **iCloud Drive**.
-4. In Corew tap **+ → Dosya seç / Choose files** and select the audio.
-5. The file is copied into the app and plays offline, forever.
-
-Video files are accepted too: Corew extracts the audio track to a small `.m4a`
-so a downloaded video does not waste storage.
-
-Metadata (title, artist, album, artwork) is read from the file when present; otherwise
-the filename is used.
-
-## Project layout
-
-```
-Corew/
-  App/          App entry point and root navigation
-  Models/       Track, Playlist, AlbumGroup, snapshot
-  Services/     Library store, import, metadata, player engine
-  Theme/        Colours, metallic gradients, shared styles
-  Views/        Home, Search, Library, player, import, settings
-  Resources/    Info.plist, asset catalogue, app icon
-CorewTests/  Unit tests for the library store
-project.yml     XcodeGen definition
-scripts/        Icon generator
-```
-
 ## Roadmap
 
-- [x] Local library with JSON persistence
-- [x] Import from Files, metadata and artwork extraction
-- [x] Playback, queue, shuffle, repeat, lock-screen controls
-- [x] Playlists and favourites
-- [ ] Drag-to-reorder queue
-- [ ] Sleep timer and equaliser
-- [ ] Optional lossless / FLAC artwork cache improvements
+| Status | Item |
+| :---: | --- |
+| ✅ | Local library with JSON persistence |
+| ✅ | Files import, metadata and artwork extraction |
+| ✅ | Playback queue, shuffle, repeat, background audio, lock-screen controls |
+| ✅ | Playlists, favourites, albums, artists and local search |
+| ✅ | Demo mode and automated screenshot capture |
+| ✅ | GitHub Actions tests and unsigned IPA |
+| 🔜 | Drag-to-reorder queue |
+| 🔜 | Sleep timer and equaliser |
+| 🔜 | English/Turkish UI localisation |
+| 🔜 | Optional import from the Files folder without the sheet |
+| 💡 | Lossless artwork cache and smarter compilation grouping |
 
-## Licence
+## FAQ
+
+<details>
+<summary><strong>Is Corew a YouTube Music client?</strong></summary>
+
+No. Corew has no YouTube integration and no networking code. It only plays files you
+export yourself from YouTube Studio or already own.
+</details>
+
+<details>
+<summary><strong>Can I import Spotify or Apple Music downloads?</strong></summary>
+
+No. Those files are DRM-protected and cannot be played outside their apps. Corew supports
+DRM-free files that you own.
+</details>
+
+<details>
+<summary><strong>Why does the app stop opening after 7 days?</strong></summary>
+
+A free Apple ID signs apps for 7 days. Re-sign with AltStore or Sideloadly; your library
+and files stay intact.
+</details>
+
+<details>
+<summary><strong>Does it work without internet?</strong></summary>
+
+Yes, permanently. After import, no network connection is needed at all.
+</details>
+
+<details>
+<summary><strong>Where are my files stored?</strong></summary>
+
+Inside the app's Documents folder (`Music/`, `Artwork/`, `library.json`). You can see it in
+**Files → On My iPhone → Corew**.
+</details>
+
+<details>
+<summary><strong>Does it support FLAC?</strong></summary>
+
+Yes, through AVFoundation on iOS 11+. OGG/Vorbis and WebM/Opus are not supported; convert
+them to M4A or MP3 first.
+</details>
+
+<details>
+<summary><strong>Why is the UI in Turkish?</strong></summary>
+
+The first release was built for a Turkish-speaking listener. The strings are plain SwiftUI
+texts and can be localised without touching the architecture.
+</details>
+
+<details>
+<summary><strong>Can I use it on iOS 16, 17 or 18?</strong></summary>
+
+Yes. The deployment target is iOS 15, and newer versions simply run the same app.
+</details>
+
+## Legal
+
+Corew is a **player**, not a downloader or a stream ripper.
+
+- ✅ Your own YouTube uploads, exported from YouTube Studio.
+- ✅ Music you purchased and own.
+- ✅ Creative Commons, public-domain or otherwise licensed audio.
+- ❌ Ripping commercial streams from YouTube Music, Spotify or similar services.
+- ❌ In-app search-and-download of copyrighted music.
+- ❌ Circumventing DRM.
+
+The app contains no networking code. If you do not own a file, do not import it. You are
+responsible for the content you add.
+
+## Contributing
+
+Issues and pull requests are welcome. Please keep the project:
+
+- **iOS 15 compatible** — check availability before using newer APIs.
+- **Dependency-free** — standard Apple frameworks only.
+- **Local-first** — no networking, analytics or account features.
+- **Tested** — run the XCTest suite before opening a PR.
+- **Consistent** — follow the existing SwiftUI structure, naming and metallic theme.
+
+For visual changes, run the **Screenshot** workflow and compare all six screens.
+
+## License
 
 MIT — see [`LICENSE`](LICENSE).
 
 ---
 
-🇹🇷 Türkçe dokümantasyon: [`README.tr.md`](README.tr.md)
+<p align="center">
+  <sub>Built for people who still own their music.</sub><br/>
+  <sub>🇹🇷 Türkçe dokümantasyon: <a href="README.tr.md">README.tr.md</a></sub>
+</p>

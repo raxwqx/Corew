@@ -1,60 +1,386 @@
-# Corew
+<p align="center">
+  <img src="docs/assets/banner.png" alt="Corew — yerel müzik çalar" width="100%">
+</p>
 
-iPhone için yerel, reklamsız, siyah / gümüş metalik görünümlü müzik çalar.
+<h3 align="center">Müziğin senin. Çevrimdışı. Yanında.</h3>
 
-Corew **kendi ses dosyalarını** çalar — YouTube'a yüklediğin şarkılar, satın aldığın
-parçalar veya ücretsiz lisanslı müzikler. YouTube'dan akış yapmaz, reklam göstermez,
-hesap istemez.
+<p align="center">
+  Kendi dosyalarını çalan, siyah–gümüş, Spotify benzeri bir iPhone müzik çaları —
+  reklamsız, hesapsız, takipsiz ve ağ kodu olmadan.
+</p>
+
+<p align="center">
+  <a href="#ekran-görüntüleri">Ekran görüntüleri</a> ·
+  <a href="#özellikler">Özellikler</a> ·
+  <a href="#tasarım-dili">Tasarım</a> ·
+  <a href="#hızlı-başlangıç">Hızlı başlangıç</a> ·
+  <a href="#iphonea-kurulum">Kurulum</a> ·
+  <a href="#kendi-müziğini-içe-aktar">İçe aktarma</a> ·
+  <a href="README.md">English</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/raxwqx/Corew/actions/workflows/ios.yml">
+    <img src="https://github.com/raxwqx/Corew/actions/workflows/ios.yml/badge.svg" alt="iOS derleme">
+  </a>
+  <a href="https://github.com/raxwqx/Corew/actions/workflows/screenshot.yml">
+    <img src="https://github.com/raxwqx/Corew/actions/workflows/screenshot.yml/badge.svg" alt="Ekran görüntüleri">
+  </a>
+  <img src="https://img.shields.io/badge/iOS-15.0%2B-000000?logo=apple&logoColor=white" alt="iOS 15+">
+  <img src="https://img.shields.io/badge/Swift-5.0-F05138?logo=swift&logoColor=white" alt="Swift 5">
+  <img src="https://img.shields.io/badge/UI-SwiftUI-1575F9?logo=swift&logoColor=white" alt="SwiftUI">
+  <img src="https://img.shields.io/badge/Lisans-MIT-3DA639" alt="MIT">
+</p>
 
 ---
 
-## Öne çıkanlar
+Corew, iPhone 7 ve iOS 15 veya üstünü çalıştıran tüm iPhone'lar için **yerel öncelikli bir
+müzik çalar**. Sahip olduğun ses dosyalarını — kendi YouTube yüklemelerini, satın aldığın
+parçaları veya Creative Commons müzikleri — içe aktarır ve hızlı, dokunmatik, Spotify'dan
+ilham alan bir arayüzle çevrimdışı çalar.
 
-- **Tasarımı gereği çevrimdışı** — dosyalar uygulamanın Belgeler klasörüne kopyalanır.
-- **Reklam yok, takip yok, hesap yok** — hiçbir veri cihazdan çıkmaz.
-- **Spotify benzeri düzen** — ana sayfa, arama, kitaplık, mini çalar ve tam ekran çalar.
-- **Siyah / gümüş metalik tema** — cam paneller, metalik geçişler, koyu arayüz.
-- **Arka plan sesi ve kilit ekranı kontrolleri** — çal, duraklat, ileri, geri, sarma.
-- **Çalma listeleri ve favoriler** — oluştur, yeniden adlandır, sil, şarkı ekle/çıkar.
-- **Yerel arama** — şarkı, sanatçı ve albüm.
-- **Dosyalar'dan içe aktarma** — sistem dosya seçiciyle çoklu ses dosyası seçimi.
+Katalog yok, giriş ekranı yok, öneri motoru yok, analiz yok. Uygulamada **hiç ağ kodu
+bulunmaz**. Kitaplığın uygulamanın Belgeler klasöründeki bir JSON dosyasında yaşar ve
+cihazdan hiç ayrılmaz.
+
+> **Durum:** `0.1.0` — günlük çevrimdışı dinleme için özellikleri tamam; her push'ta
+> derleniyor ve test ediliyor. Ücretsiz Apple ID ile yükleme, imzanın **7 günde bir**
+> yenilenmesi gerektiği anlamına gelir.
+
+## İçindekiler
+
+- [Neden Corew?](#neden-corew)
+- [Ekran görüntüleri](#ekran-görüntüleri)
+- [Özellikler](#özellikler)
+- [Tasarım dili](#tasarım-dili)
+- [Nasıl çalışır?](#nasıl-çalışır)
+- [Gereksinimler](#gereksinimler)
+- [Hızlı başlangıç](#hızlı-başlangıç)
+- [Derleme ve test](#derleme-ve-test)
+- [CI/CD ve imzasız IPA](#cicd-ve-imzasız-ipa)
+- [iPhone'a kurulum](#iphonea-kurulum)
+- [Kendi müziğini içe aktar](#kendi-müziğini-içe-aktar)
+- [Desteklenen dosyalar](#desteklenen-dosyalar)
+- [Veriler ve gizlilik](#veriler-ve-gizlilik)
+- [Proje yapısı](#proje-yapısı)
+- [Testler](#testler)
+- [Yol haritası](#yol-haritası)
+- [SSS](#sss)
+- [Yasal not](#yasal-not)
+- [Katkı](#katkı)
+- [Lisans](#lisans)
+
+## Neden Corew?
+
+Çoğu müzik uygulaması, çalar kılığına girmiş birer akış servisidir. Corew tam tersini
+yapar: **kitaplık senin, çalar yerel, hiçbir şey kiralık değil**.
+
+- **Dosyalar senin.** Bir albümü bir kez içe aktar; uçakta, tünelde veya SIM kartı
+  çıkarılmışken çalsın.
+- **Bilgiler senin.** Başlık, sanatçı, albüm ve kapak sunucudan değil, doğrudan dosyanın
+  içinden okunur.
+- **Deneyim senin.** Şarkı arasında reklam yok, otomatik yükseltme yok, hesap silinme
+  riski yok, "bu şarkı artık kullanılamıyor" yok.
+- **Gizlilik senin.** Analiz SDK'sı, çökme raporlayıcı, hesap veya ağ izni yok.
+
+Corew bilinçli olarak küçüktür. Uygulamanın tamamı birkaç SwiftUI ekranı, tek bir JSON
+deposu, tek bir AVPlayer sarmalayıcısı ve tek bir içe aktarma hattından oluşur.
+
+## Ekran görüntüleri
+
+> iPhone SE (3. nesil) simülatöründe yakalandı — iPhone 7 ile aynı 750 × 1334 tuvali —
+> Corew'un yerleşik demo modu kullanılarak.
+
+| Ana Sayfa | Arama | Şimdi Çalıyor |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/home.png" width="230" alt="Ana sayfa"> | <img src="docs/screenshots/search.png" width="230" alt="Arama ekranı"> | <img src="docs/screenshots/player.png" width="230" alt="Şimdi çalıyor ekranı"> |
+| Selamlama, hızlı erişim, son eklenenler, çalma listeleri ve albümler. | Yerel arama ve kitaplığa açılan kısayollar. | Bulanık kapak ışıması, metalik kontroller ve sarma. |
+
+| Kitaplık | İçe Aktarma | Arama Sonuçları |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/library.png" width="230" alt="Kitaplık ekranı"> | <img src="docs/screenshots/import.png" width="230" alt="İçe aktarma ekranı"> | <img src="docs/screenshots/results.png" width="230" alt="Arama sonuçları"> |
+| Şarkılar, albümler, sanatçılar ve çalma listeleri tek ekranda. | YouTube Studio'dan cihaza üç adımlı rehber. | Başlık, sanatçı veya albüme göre anında sonuç. |
+
+## Özellikler
+
+### Dinleme
+
+- **AVPlayer tabanlı motor** — gerçek kuyruk, ileri/geri, sarma, karıştır ve tekrar
+  (kapalı / tümü / tek şarkı).
+- **Arka plan sesi** — uygulama arka plana alınsa da ekran kilitlense de çalmaya devam eder.
+- **Kilit ekranı ve Kontrol Merkezi** — kapak, başlık, sanatçı, süre ve uzaktan komutlar
+  `MPNowPlayingInfoCenter` üzerinden yayınlanır.
+- **Mini çalar** — her sekmede seninle gelir; dokununca tam ekran çalara açılır.
+- **Sarma** — canlı gümüş topuz ve eş aralıklı (monospaced) süre etiketleri.
+- **Videoyu tanıyan oynatma** — indirilen MP4/MOV dosyasının sesi içe aktarma sırasında
+  `.m4a` olarak çıkarılır ve çalınır.
+
+### Kitaplık
+
+- **Dosyalar'dan içe aktarma** — sistem dosya seçiciyle çoklu seçim.
+- **Metadata ve kapak çıkarma** — AVFoundation ile ID3/iTunes etiketlerinden.
+- **Zarif yedek plan** — eksik etiketler dosya adına, eksik kapak metalik yer tutucuya
+  dönüşür.
+- **Şarkılar, albümler, sanatçılar ve çalma listeleri** otomatik gruplanır.
+- **Favoriler** — uygulama kapanıp açılsa da kalıcı.
+- **Çalma listeleri** — oluştur, yeniden adlandır, sil, şarkı ekle ve çıkar.
+- **Yerel arama** — başlık, sanatçı ve albümde büyük/küçük harf duyarsız.
+- **Depolama paneli** — Ayarlar'da şarkı sayısı, liste sayısı, toplam süre ve disk kullanımı.
+- **Kitaplığı sıfırla** — kopyalanan dosyaları, kapakları ve JSON anlık görüntüsünü siler.
+
+### Mühendislik
+
+- **Tasarımı gereği iOS 15 uyumlu** — `NavigationStack` yok, SwiftData yok,
+  `ContentUnavailableView` yok, `ShareLink` yok, `Grid` yok.
+- **XcodeGen** — `.xcodeproj` dosyası `project.yml`'den üretilir; birleştirmelerde
+  `project.pbxproj` kavgası yaşanmaz.
+- **GitHub Actions CI** — her push'ta iPhone 16 simülatöründe testler ve imzasız IPA.
+- **Ekran görüntüsü otomasyonu** — demo modu kurgusal şarkılar ekler ve Mac olmadan altı
+  ekranı yakalar.
+- **11 birim testi** — kalıcılık, arama, albümler, favoriler ve çalma listeleri.
+- **Üçüncü taraf bağımlılık yok** — yalnızca SwiftUI, AVFoundation, MediaPlayer ve UIKit.
+
+## Tasarım dili
+
+<img src="docs/assets/icon.png" align="right" width="150" alt="Corew uygulama simgesi">
+
+**Siyah metal, gümüş ışık.** Corew'un arayüzü katmanlı siyaha yakın yüzeyler, fırçalanmış
+gümüş geçişler, ince çizgiler ve tek bir parlak vurgudan oluşur: müziğin kendisi.
+
+Uygulama simgesi, fırçalanmış metalden kesilmiş gümüş bir **C**; plak benzeri halkalar ve
+ince çapraz bir damarla çevrili. [`scripts/make_icon.py`](scripts/make_icon.py) tarafından
+kodla üretilir, böylece 1024 × 1024 ana dosya her zaman yeniden oluşturulabilir.
+
+| Belirteç | Hex | Görev |
+| --- | --- | --- |
+| `background` | `#050506` | Uygulama tuvali, derin siyah |
+| `surface` | `#111114` | Kartlar, haplar, mini çalar |
+| `surfaceElevated` | `#1A1A1F` | Aktif satırlar ve menüler |
+| `silver` | `#C9CDD4` | Varsayılan simge ve kontrol tonu |
+| `silverBright` | `#F2F4F7` | Aktif durum, vurgular |
+| `silverDim` | `#7A7F88` | İkincil metin, pasif kontroller |
+| `stroke` | `#FFFFFF14` | 1 px cam kenarlıklar |
+| `danger` | `#FF5A5A` | Yalnızca yıkıcı işlemler |
+
+**Tipografi.** Arayüz Apple'ın sistem yazı tipini (SF Pro) kullanır; her iPhone'da yerel
+hisseder. Büyük başlıklar kalın ve sıkı, metadata küçük ve sakin, tüm süreler eş aralıklı
+rakamlarla yazılır — böylece oynatma sırasında sayılar titremez. `ŞİMDİ ÇALIYOR` gibi
+büyük harfli mikro etiketler hassas bir cihaz hissi için geniş harf aralığı kullanır.
+
+**Hareket.** Düğmeler basıldığında `0.96` ölçeğine küçülür ve hafifçe solar, taşıma
+kontrollerine hafif dokunsal geri bildirim eşlik eder, kapak görseli tam ekran çalarda
+arkasına renk uyumlu bulanık bir ışıma bırakır. Metalik geçiş dört gümüş duraktan
+katmanlanır; asla düz gri değildir.
+
+## Nasıl çalışır?
+
+```mermaid
+flowchart LR
+    A[Dosyalar / iCloud Drive] --> B[ImportService]
+    B --> C{Video parçası var mı?}
+    C -- evet --> D[AVAssetExportSession<br/>yalnızca ses .m4a]
+    C -- hayır --> E[Ses dosyasını kopyala]
+    D --> F[MetadataReader<br/>başlık · sanatçı · albüm · kapak]
+    E --> F
+    F --> G[LibraryStore<br/>library.json]
+    G --> H[SwiftUI ekranları]
+    H --> I[PlayerEngine<br/>AVPlayer + kuyruk]
+    I --> J[Kilit ekranı<br/>Kontrol Merkezi]
+```
+
+| Katman | Sorumluluk |
+| --- | --- |
+| `ImportService` | Güvenlik kapsamlı dosya erişimi, video → ses çıkarma, kopyalama, hata raporu |
+| `MetadataReader` | Eşzamansız AVAsset metadata ve gömülü kapak yükleme |
+| `LibraryStore` | Bellekteki kitaplık, arama, gruplama, çalma listeleri, JSON kalıcılığı |
+| `PlayerEngine` | Kuyruk, oynatma durumu, karıştır/tekrarla, uzaktan komutlar, şimdi çalıyor bilgisi |
+| `ArtworkCache` | Satırlar, kartlar ve çalar arasında paylaşılan çözülmüş kapak önbelleği |
+| `Theme` | Renkler, metalik geçişler, düğme stili, süre biçimlendirme |
+
+Kitaplık anlık görüntüsü ISO-8601 tarihli ve sıralı anahtarlı düz JSON'dur; incelemesi,
+yedeklemesi ve taşınması kolaydır.
 
 ## Gereksinimler
 
 | Öğe | Değer |
 | --- | --- |
-| Cihaz | iPhone 7 (veya iOS 15+ herhangi bir iPhone) |
-| iOS | 15.0 – 15.8.8 desteklenir |
+| Cihaz | iPhone 7 veya herhangi bir iPhone |
+| iOS | **15.0 – 15.8.8** desteklenir (daha yeni iOS da çalışır) |
 | Derleme makinesi | Xcode yüklü macOS **veya** GitHub Actions (Mac gerekmez) |
-| İmzalama | AltStore / Sideloadly ile ücretsiz Apple ID |
+| Proje üretici | [XcodeGen](https://github.com/yonaskolb/XcodeGen) |
+| Dil | Swift 5 / SwiftUI |
+| İmzalama | AltStore veya Sideloadly ile ücretsiz Apple ID |
+| Bağımlılıklar | Yok |
 
-Proje bilinçli olarak iOS 16+ API'lerinden kaçınır: `NavigationStack` yok, SwiftData yok,
-`ContentUnavailableView` yok, `ShareLink` yok, `Grid` yok.
-
-## Yasal not
-
-Corew bir **çalardır**, indirici değildir.
-
-- ✅ Kendi YouTube yüklemelerin (YouTube Studio'dan orijinal olarak indirilmiş)
-- ✅ Satın aldığın ve sahip olduğun müzikler
-- ✅ Creative Commons / kamu malı sesler
-- ❌ YouTube Music, Spotify benzeri servislerden ticari akış ripleme
-- ❌ Uygulama içinde telifli şarkı arayıp indirme
-
-Uygulamada hiç ağ kodu yoktur. Sahibi olmadığın bir dosyayı içe aktarma.
-
-## Derleme
-
-Xcode projesi üretilir, depoya eklenmez.
+## Hızlı başlangıç
 
 ```bash
+git clone https://github.com/raxwqx/Corew.git
+cd Corew
+
 brew install xcodegen
 xcodegen generate
+
 open Corew.xcodeproj
 ```
 
-Ya da GitHub Actions halletsin: `main` dalına her push'ta testler iOS simülatöründe
-çalışır ve **imzasız IPA** iş akışı çıktısı olarak yüklenir.
+Xcode'da **Corew** şemasını seç, bir iPhone simülatörü belirle ve **Run**'a bas.
+
+> Üretilen `Corew.xcodeproj` bilinçli olarak git'e eklenmez. `project.yml` değiştikten veya
+> yeni dosya eklendikten sonra `xcodegen generate` çalıştır.
+
+## Derleme ve test
+
+```bash
+# Projeyi üret
+xcodegen generate
+
+# Birim testlerini simülatörde çalıştır
+xcodebuild \
+  -project Corew.xcodeproj \
+  -scheme Corew \
+  -destination 'platform=iOS Simulator,name=iPhone 16' \
+  CODE_SIGNING_ALLOWED=NO \
+  test
+
+# Gerçek cihaz için derle (imzasız)
+xcodebuild \
+  -project Corew.xcodeproj \
+  -scheme Corew \
+  -configuration Release \
+  -sdk iphoneos \
+  -derivedDataPath build \
+  CODE_SIGNING_ALLOWED=NO \
+  CODE_SIGNING_REQUIRED=NO \
+  build
+```
+
+## CI/CD ve imzasız IPA
+
+İki GitHub Actions iş akışı, yerel Mac olmadan projeyi sağlıklı tutar:
+
+| İş akışı | Tetikleyici | Çıktı |
+| --- | --- | --- |
+| [`ios.yml`](.github/workflows/ios.yml) | push, pull request, manuel | iPhone 16 simülatöründe 11 test, imzasız IPA derlemesi, `Corew-unsigned-ipa` yüklemesi |
+| [`screenshot.yml`](.github/workflows/screenshot.yml) | manuel | Uygulamayı derler, demo kitaplığını açar ve altı ekranı `corew-screenshots` olarak yakalar |
+
+Son IPA'yı indirmek için:
+
+1. **Actions → iOS → son çalışma** sayfasını aç.
+2. **Artifacts** bölümüne in ve **Corew-unsigned-ipa** dosyasını indir.
+3. Arşivi aç; `Corew-unsigned.ipa` hazır.
+
+Artifact bilinçli olarak imzasızdır: imzalama kendi Apple ID'nle kendi bilgisayarında
+yapılır. Depoda sertifika veya gizli anahtar tutulmaz.
+
+## iPhone'a kurulum
+
+Linux, Windows veya macOS bilgisayar, USB kablosu ve ücretsiz bir Apple ID gerekir.
+AltServer-Linux ve Sideloadly dahil ayrıntılı adımlar
+[`docs/INSTALL.md`](docs/INSTALL.md) içinde.
+
+**Kısa yol:**
+
+1. Son CI çalışmasından `Corew-unsigned.ipa` dosyasını indir.
+2. Bilgisayarına **AltStore** (AltServer-Linux ile) veya **Sideloadly** kur.
+3. iPhone'u bağla, bilgisayara güven, IPA'yı Apple ID'nle imzala.
+4. iPhone'da **Ayarlar → Genel → VPN ve Cihaz Yönetimi** bölümünden geliştirici
+   sertifikasına güven.
+5. Corew'u aç ve dosyalarını içe aktar.
+6. Her **7 günde bir** yeniden imzala — bu uygulamanın değil, ücretsiz Apple ID'nin sınırı.
+
+Uygulama ayrıca **Dosyalar → iPhone'umda → Corew** altında görünür; müzikleri içe aktarma
+ekranını kullanmadan doğrudan bu klasöre de atabilirsin.
+
+## Kendi müziğini içe aktar
+
+Corew hiçbir şey indirmez. Kendi yüklemelerini YouTube Studio'dan dışa aktar, ardından
+orijinal dosyayı içe aktar.
+
+1. <https://studio.youtube.com> adresini aç ve giriş yap.
+2. **İçerikler** sayfasına git.
+3. **Kendi** yüklemelerinden birinin üzerine gel → **⋮ → İndir**.
+4. Orijinal kaliteyi seç ve dosyayı **Dosyalar** veya **iCloud Drive**'a kaydet
+   (AirDrop, iCloud, USB veya tarayıcı indirmesi hepsi çalışır).
+5. Corew'da **+** (veya **Müzik ekle**) → **Dosya seç**.
+6. Bir veya birden fazla dosya seç ve ilerleme çubuğunu bekle.
+7. Şarkı **Kitaplık → Şarkılar** altında görünür ve hemen çevrimdışı çalar.
+
+İndirme seçeneği yoksa **Google Takeout → YouTube ve YouTube Music** ile veri talep et;
+kendi yüklemelerin arşive dahil edilir.
+
+Yalnızca **kendi yüklediğin veya sahip olduğun** içeriği aktar. Bkz.
+[Yasal not](#yasal-not).
+
+## Desteklenen dosyalar
+
+| Tür | Biçimler | Corew ne yapar? |
+| --- | --- | --- |
+| Ses | MP3, M4A/AAC, ALAC, WAV, AIFF, FLAC, CAF | Dosyayı uygulamaya kopyalar ve AVPlayer ile çalar |
+| Video | MP4, MOV, M4V | Ses parçasını küçük bir `.m4a` dosyasına çıkarır; başarısız olursa orijinali kopyalar |
+| Desteklenmez | WebM/Opus, OGG/Vorbis, DRM korumalı dosyalar | İçe aktarmadan önce M4A veya MP3'e dönüştür |
+
+Gömülü metadata varsa okunur. Dosyada başlık, sanatçı, albüm veya kapak yoksa Corew dosya
+adına ve metalik bir yer tutucuya geri döner.
+
+## Veriler ve gizlilik
+
+Her şey cihazda kalır:
+
+```
+Documents/
+  Music/           kopyalanan ses dosyaları
+  Artwork/         çıkarılan kapak görselleri
+  library.json     şarkılar, çalma listeleri, favoriler, tarihler
+```
+
+- **Ağ kodu yok** — uygulama hiçbir URL oturumu oluşturmaz.
+- **Analiz, reklam, hesap veya üçüncü taraf SDK yok.**
+- **Bulut eşitlemesi yok** — yedekleme Finder, iCloud Yedekleme veya Dosyalar uygulaması
+  aracılığıyla senin tercihine bağlı.
+- **Bir şarkıyı silmek** kopyalanan ses dosyasını, kapağını ve çalma listesi bağlantılarını
+  kaldırır.
+- **Kitaplığı sıfırlamak** yukarıdakilerin tümünü ve JSON anlık görüntüsünü siler.
+
+`UIFileSharingEnabled` açık olduğu için klasörü Finder veya Dosyalar uygulamasından
+inceleyip yedekleyebilirsin.
+
+## Proje yapısı
+
+```
+Corew/
+  App/            Giriş noktası, kök sekmeler, yönlendirici, mini çalar
+  Models/         Track, Playlist, AlbumGroup, ArtistGroup, anlık görüntü
+  Services/       LibraryStore, ImportService, MetadataReader, PlayerEngine,
+                  ArtworkCache, LibraryPaths, DemoMode
+  Theme/          Renkler, metalik geçişler, ortak düğme stili, biçimlendirme
+  Views/          Ana sayfa, arama, kitaplık, koleksiyon ve detay ekranları,
+                  çalar, içe aktarma sayfası, ayarlar
+  Resources/      Info.plist, varlık kataloğu, uygulama simgesi
+CorewTests/       Kitaplık deposu için XCTest paketi
+docs/
+  INSTALL.md      Adım adım yükleme ve YouTube dışa aktarma rehberi
+  assets/         README banner'ı ve simge görseli
+  screenshots/    README'de kullanılan demo ekran görüntüleri
+scripts/
+  make_icon.py    1024 × 1024 uygulama simgesini üretir
+  make_banner.py  README banner'ını üretir
+.github/
+  workflows/      Derleme, test, IPA ve ekran görüntüsü otomasyonu
+project.yml       XcodeGen proje tanımı
+```
+
+## Testler
+
+`CorewTests/LibraryStoreTests.swift` her push'ta çalışan 11 test içerir:
+
+- şarkı ekleme, kalıcılaştırma ve yeniden yükleme;
+- favori açma/kapatma ve sıralama;
+- çalma listesi oluşturma, doğrulama, yinelenen engelleme, yeniden adlandırma, silme ve çıkarma;
+- albüm gruplama;
+- başlık, sanatçı ve albümde büyük/küçük harf duyarsız arama;
+- şarkı silmenin çalma listesi bağlantılarını temizlemesi;
+- boş kitaplık davranışı ve süre biçimlendirme.
 
 ```bash
 xcodebuild \
@@ -65,53 +391,104 @@ xcodebuild \
   test
 ```
 
-## iPhone'a kurulum (Mac gerekmez)
-
-1. Son GitHub Actions çalışmasından `Corew-unsigned.ipa` dosyasını indir.
-2. Bilgisayarına **AltStore** (AltServer-Linux) veya **Sideloadly** kur.
-3. iPhone'u bağla, IPA'yı ücretsiz Apple ID'nle imzala.
-4. iOS 15.8.8'de **Ayarlar → Genel → VPN ve Cihaz Yönetimi → Güven**.
-5. Ücretsiz Apple ID sınırı yüzünden her 7 günde bir yeniden imzala.
-
-Ayrıntılı adımlar: [`docs/INSTALL.md`](docs/INSTALL.md).
-
-## Kendi yüklemelerini içe aktar
-
-1. Tarayıcıda **YouTube Studio → İçerikler** sayfasını aç.
-2. Kendi videolarından birini seç → **⋮ → İndir** ile orijinal dosyayı al.
-3. Dosyayı **Files** veya **iCloud Drive**'a kaydet.
-4. Corew'de **+ → Dosya seç** ile ses dosyasını seç.
-5. Dosya uygulamaya kopyalanır ve sonsuza kadar çevrimdışı çalar.
-
-Video dosyaları da kabul edilir: Corew ses parçasını küçük bir `.m4a` dosyasına
-çıkarır, böylece indirilen video depolamayı boşa harcamaz.
-
-Dosyada varsa başlık, sanatçı, albüm ve kapak görseli okunur; yoksa dosya adı kullanılır.
-
-## Proje yapısı
-
-```
-Corew/
-  App/          Uygulama girişi ve kök gezinme
-  Models/       Track, Playlist, AlbumGroup, snapshot
-  Services/     Kitaplık deposu, içe aktarma, metadata, çalar motoru
-  Theme/        Renkler, metalik geçişler, ortak stiller
-  Views/        Ana sayfa, arama, kitaplık, çalar, içe aktarma, ayarlar
-  Resources/    Info.plist, varlık kataloğu, uygulama simgesi
-CorewTests/  Kitaplık deposu birim testleri
-project.yml     XcodeGen tanımı
-scripts/        Simge üretici
-```
-
 ## Yol haritası
 
-- [x] JSON kalıcılığıyla yerel kitaplık
-- [x] Dosyalar'dan içe aktarma, metadata ve kapak çıkarma
-- [x] Oynatma, kuyruk, karıştır, tekrarla, kilit ekranı kontrolleri
-- [x] Çalma listeleri ve favoriler
-- [ ] Kuyruğu sürükleyerek sıralama
-- [ ] Uyku zamanlayıcısı ve ekolayzer
-- [ ] Kayıpsız / FLAC kapak önbelleği iyileştirmeleri
+| Durum | Öğe |
+| :---: | --- |
+| ✅ | JSON kalıcılığıyla yerel kitaplık |
+| ✅ | Dosyalar'dan içe aktarma, metadata ve kapak çıkarma |
+| ✅ | Oynatma kuyruğu, karıştır, tekrarla, arka plan sesi, kilit ekranı kontrolleri |
+| ✅ | Çalma listeleri, favoriler, albümler, sanatçılar ve yerel arama |
+| ✅ | Demo modu ve otomatik ekran görüntüsü yakalama |
+| ✅ | GitHub Actions testleri ve imzasız IPA |
+| 🔜 | Kuyruğu sürükleyerek sıralama |
+| 🔜 | Uyku zamanlayıcısı ve ekolayzer |
+| 🔜 | İngilizce/Türkçe arayüz yerelleştirmesi |
+| 🔜 | Dosyalar klasöründen içe aktarma sayfası olmadan aktarım |
+| 💡 | Kayıpsız kapak önbelleği ve daha akıllı derleme gruplama |
+
+## SSS
+
+<details>
+<summary><strong>Corew bir YouTube Music istemcisi mi?</strong></summary>
+
+Hayır. Corew'un YouTube entegrasyonu ve ağ kodu yoktur. Yalnızca YouTube Studio'dan kendin
+dışa aktardığın veya zaten sahip olduğun dosyaları çalar.
+</details>
+
+<details>
+<summary><strong>Spotify veya Apple Music indirmelerini içe aktarabilir miyim?</strong></summary>
+
+Hayır. Bu dosyalar DRM korumalıdır ve kendi uygulamaları dışında çalınamaz. Corew sahip
+olduğun DRM'siz dosyaları destekler.
+</details>
+
+<details>
+<summary><strong>Uygulama neden 7 gün sonra açılmıyor?</strong></summary>
+
+Ücretsiz Apple ID uygulamaları 7 gün imzalar. AltStore veya Sideloadly ile yeniden imzala;
+kitaplığın ve dosyaların olduğu gibi kalır.
+</details>
+
+<details>
+<summary><strong>İnternet olmadan çalışır mı?</strong></summary>
+
+Evet, kalıcı olarak. İçe aktarma sonrasında hiçbir ağ bağlantısı gerekmez.
+</details>
+
+<details>
+<summary><strong>Dosyalarım nerede saklanıyor?</strong></summary>
+
+Uygulamanın Belgeler klasöründe (`Music/`, `Artwork/`, `library.json`). **Dosyalar →
+iPhone'umda → Corew** altından görebilirsin.
+</details>
+
+<details>
+<summary><strong>FLAC destekliyor mu?</strong></summary>
+
+Evet, iOS 11+ üzerinde AVFoundation aracılığıyla. OGG/Vorbis ve WebM/Opus desteklenmez;
+önce M4A veya MP3'e dönüştür.
+</details>
+
+<details>
+<summary><strong>Arayüz neden Türkçe?</strong></summary>
+
+İlk sürüm Türkçe konuşan bir dinleyici için hazırlandı. Metinler düz SwiftUI yazılarıdır ve
+mimariye dokunmadan yerelleştirilebilir.
+</details>
+
+<details>
+<summary><strong>iOS 16, 17 veya 18'de kullanabilir miyim?</strong></summary>
+
+Evet. Hedef iOS 15'tir; daha yeni sürümler aynı uygulamayı çalıştırır.
+</details>
+
+## Yasal not
+
+Corew bir **çalardır**, indirici veya akış ripleyici değildir.
+
+- ✅ Kendi YouTube yüklemelerin, YouTube Studio'dan dışa aktarılmış.
+- ✅ Satın aldığın ve sahip olduğun müzikler.
+- ✅ Creative Commons, kamu malı veya lisanslı sesler.
+- ❌ YouTube Music, Spotify benzeri servislerden ticari akış ripleme.
+- ❌ Uygulama içinde telifli şarkı arayıp indirme.
+- ❌ DRM atlatma.
+
+Uygulamada ağ kodu yoktur. Sahibi olmadığın bir dosyayı içe aktarma. Eklediğin içerikten
+sen sorumlusun.
+
+## Katkı
+
+Hata bildirimleri ve pull request'ler memnuniyetle karşılanır. Lütfen projeyi şu kurallarla
+koru:
+
+- **iOS 15 uyumlu** — yeni API kullanmadan önce kullanılabilirliği kontrol et.
+- **Bağımlılıksız** — yalnızca standart Apple çatıları.
+- **Yerel öncelikli** — ağ, analiz veya hesap özelliği ekleme.
+- **Testli** — PR açmadan önce XCTest paketini çalıştır.
+- **Tutarlı** — mevcut SwiftUI yapısını, adlandırmayı ve metalik temayı izle.
+
+Görsel değişikliklerde **Screenshot** iş akışını çalıştır ve altı ekranı karşılaştır.
 
 ## Lisans
 
@@ -119,4 +496,7 @@ MIT — bkz. [`LICENSE`](LICENSE).
 
 ---
 
-🇬🇧 English documentation: [`README.md`](README.md)
+<p align="center">
+  <sub>Müziğini hâlâ kendi elinde tutanlar için.</sub><br/>
+  <sub>🇬🇧 English documentation: <a href="README.md">README.md</a></sub>
+</p>
