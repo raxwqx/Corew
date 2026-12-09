@@ -46,14 +46,19 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/Corew.app
 
-          for screen in home library search results player import settings; do
-            xcrun simctl terminate "$UDID" app.styx.corew || true
-            xcrun simctl launch "$UDID" app.styx.corew -CorewDemo -CorewScreen "$screen"
-            sleep 6
-            xcrun simctl io "$UDID" screenshot "$screen.png"
+          mkdir -p en tr
+
+          for locale in en tr; do
+            for screen in home library search results player import settings; do
+              xcrun simctl terminate "$UDID" app.styx.corew || true
+              xcrun simctl launch "$UDID" app.styx.corew \
+                -CorewDemo -CorewScreen "$screen" -corew.language "$locale"
+              sleep 6
+              xcrun simctl io "$UDID" screenshot "$locale/$screen.png"
+            done
           done
 
-          ls -lh *.png
+          ls -lh en tr
 
       - name: Upload screenshots
         uses: actions/upload-artifact@v4

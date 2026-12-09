@@ -111,16 +111,16 @@ one AVPlayer wrapper and one import pipeline.
 
 | Home | Search | Now Playing |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/home.png" width="230" alt="Home screen"> | <img src="docs/screenshots/search.png" width="230" alt="Search screen"> | <img src="docs/screenshots/player.png" width="230" alt="Now playing screen"> |
-| Greeting, quick access, recent tracks, playlists and albums. | Local search plus genre-style shortcuts into the library. | Blurred artwork glow, metallic controls and scrubbing. |
+| <img src="docs/screenshots/en/home.png" width="230" alt="Home screen"> | <img src="docs/screenshots/en/search.png" width="230" alt="Search screen"> | <img src="docs/screenshots/en/player.png" width="230" alt="Now playing screen"> |
+| Greeting, quick access, recent and most-played tracks, playlists and albums. | Local search plus genre-style shortcuts into the library. | Blurred artwork glow, metallic controls and scrubbing. |
 
 | Library | Import | Search results |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/library.png" width="230" alt="Library screen"> | <img src="docs/screenshots/import.png" width="230" alt="Import screen"> | <img src="docs/screenshots/results.png" width="230" alt="Search results"> |
+| <img src="docs/screenshots/en/library.png" width="230" alt="Library screen"> | <img src="docs/screenshots/en/import.png" width="230" alt="Import screen"> | <img src="docs/screenshots/en/results.png" width="230" alt="Search results"> |
 | Songs, albums, artists and playlists in one segmented view. | Three-step guide from YouTube Studio to the device. | Instant results by title, artist or album. |
 
 <p align="center">
-  <img src="docs/screenshots/settings.png" width="230" alt="Settings screen with language picker">
+  <img src="docs/screenshots/en/settings.png" width="230" alt="Settings screen with language picker">
   <br/>
   <sub><b>Settings</b> — language, sleep timer, library stats and privacy in one place.</sub>
 </p>

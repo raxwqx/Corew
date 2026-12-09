@@ -111,16 +111,16 @@ deposu, tek bir AVPlayer sarmalayıcısı ve tek bir içe aktarma hattından olu
 
 | Ana Sayfa | Arama | Şimdi Çalıyor |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/home.png" width="230" alt="Ana sayfa"> | <img src="docs/screenshots/search.png" width="230" alt="Arama ekranı"> | <img src="docs/screenshots/player.png" width="230" alt="Şimdi çalıyor ekranı"> |
-| Selamlama, hızlı erişim, son eklenenler, çalma listeleri ve albümler. | Yerel arama ve kitaplığa açılan kısayollar. | Bulanık kapak ışıması, metalik kontroller ve sarma. |
+| <img src="docs/screenshots/tr/home.png" width="230" alt="Ana sayfa"> | <img src="docs/screenshots/tr/search.png" width="230" alt="Arama ekranı"> | <img src="docs/screenshots/tr/player.png" width="230" alt="Şimdi çalıyor ekranı"> |
+| Selamlama, hızlı erişim, son eklenenler, sık çalınanlar, çalma listeleri ve albümler. | Yerel arama ve kitaplığa açılan kısayollar. | Bulanık kapak ışıması, metalik kontroller ve sarma. |
 
 | Kitaplık | İçe Aktarma | Arama Sonuçları |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/library.png" width="230" alt="Kitaplık ekranı"> | <img src="docs/screenshots/import.png" width="230" alt="İçe aktarma ekranı"> | <img src="docs/screenshots/results.png" width="230" alt="Arama sonuçları"> |
+| <img src="docs/screenshots/tr/library.png" width="230" alt="Kitaplık ekranı"> | <img src="docs/screenshots/tr/import.png" width="230" alt="İçe aktarma ekranı"> | <img src="docs/screenshots/tr/results.png" width="230" alt="Arama sonuçları"> |
 | Şarkılar, albümler, sanatçılar ve çalma listeleri tek ekranda. | YouTube Studio'dan cihaza üç adımlı rehber. | Başlık, sanatçı veya albüme göre anında sonuç. |
 
 <p align="center">
-  <img src="docs/screenshots/settings.png" width="230" alt="Dil seçici içeren Ayarlar ekranı">
+  <img src="docs/screenshots/tr/settings.png" width="230" alt="Dil seçici içeren Ayarlar ekranı">
   <br/>
   <sub><b>Ayarlar</b> — dil, uyku zamanlayıcısı, kitaplık istatistikleri ve gizlilik bir arada.</sub>
 </p>
