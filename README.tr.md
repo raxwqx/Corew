@@ -162,7 +162,7 @@ deposu, tek bir AVPlayer sarmalayıcısı ve tek bir içe aktarma hattından olu
   `ContentUnavailableView` yok, `ShareLink` yok, `Grid` yok.
 - **XcodeGen** — `.xcodeproj` dosyası `project.yml`'den üretilir; birleştirmelerde
   `project.pbxproj` kavgası yaşanmaz.
-- **GitHub Actions CI** — her push'ta iPhone 16 simülatöründe testler ve imzasız IPA.
+- **GitHub Actions CI** — her push'ta bir iPhone simülatöründe testler ve imzasız IPA.
 - **Ekran görüntüsü otomasyonu** — demo modu kurgusal şarkılar ekler ve Mac olmadan
   ekranları yakalar.
 - **14 birim testi** — kalıcılık, arama, albümler, favoriler, çalma listeleri, dinleme
@@ -281,6 +281,7 @@ Xcode'da **Corew** şemasını seç, bir iPhone simülatörü belirle ve **Run**
 xcodegen generate
 
 # Birim testlerini simülatörde çalıştır
+# (`xcodebuild -showdestinations` ile kurulu bir iPhone simülatörü seç)
 xcodebuild \
   -project Corew.xcodeproj \
   -scheme Corew \
@@ -306,7 +307,7 @@ xcodebuild \
 
 | İş akışı | Tetikleyici | Çıktı |
 | --- | --- | --- |
-| [`ios.yml`](.github/workflows/ios.yml) | push, pull request, manuel | iPhone 16 simülatöründe 14 test, imzasız IPA derlemesi, `Corew-unsigned-ipa` yüklemesi |
+| [`ios.yml`](.github/workflows/ios.yml) | push, pull request, manuel | kullanılabilir bir iPhone simülatöründe 14 test, imzasız IPA derlemesi, `Corew-unsigned-ipa` yüklemesi |
 | [`screenshot.yml`](.github/workflows/screenshot.yml) | manuel | Uygulamayı derler, demo kitaplığını açar ve ekranları `corew-screenshots` olarak yakalar |
 
 Son IPA'yı indirmek için:

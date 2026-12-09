@@ -164,7 +164,7 @@ one AVPlayer wrapper and one import pipeline.
   `ContentUnavailableView`, no `ShareLink`, no `Grid`.
 - **XcodeGen** — the `.xcodeproj` is generated from `project.yml`, so merges never fight
   over `project.pbxproj`.
-- **GitHub Actions CI** — tests on an iPhone 16 simulator and an unsigned IPA on every
+- **GitHub Actions CI** — tests on an iPhone simulator and an unsigned IPA on every
   push.
 - **Screenshot automation** — a demo mode seeds fictional tracks and captures the app
   screens without a Mac.
@@ -284,6 +284,7 @@ In Xcode choose the **Corew** scheme, pick an iPhone simulator and press **Run**
 xcodegen generate
 
 # Run the unit tests on a simulator
+# (use any iPhone simulator from `xcodebuild -showdestinations`)
 xcodebuild \
   -project Corew.xcodeproj \
   -scheme Corew \
@@ -309,7 +310,7 @@ Two GitHub Actions workflows keep the project honest without a local Mac:
 
 | Workflow | Trigger | Output |
 | --- | --- | --- |
-| [`ios.yml`](.github/workflows/ios.yml) | push, pull request, manual | Runs 14 tests on an iPhone 16 simulator, builds an unsigned IPA, uploads `Corew-unsigned-ipa` |
+| [`ios.yml`](.github/workflows/ios.yml) | push, pull request, manual | Runs 14 tests on an available iPhone simulator, builds an unsigned IPA, uploads `Corew-unsigned-ipa` |
 | [`screenshot.yml`](.github/workflows/screenshot.yml) | manual | Builds the app, launches the demo library and captures the app screens as `corew-screenshots` |
 
 To download the latest IPA:
