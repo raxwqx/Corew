@@ -64,5 +64,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: corew-screenshots
-          path: "*.png"
+          path: |
+            en/*.png
+            tr/*.png
           if-no-files-found: error
