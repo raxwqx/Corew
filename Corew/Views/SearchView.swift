@@ -3,6 +3,7 @@ import SwiftUI
 struct SearchView: View {
     @EnvironmentObject private var store: LibraryStore
     @EnvironmentObject private var router: AppRouter
+    @ObservedObject private var loc = LocalizationManager.shared
     @State private var query = ""
     @State private var didApplyInitialQuery = false
     @FocusState private var focused: Bool
@@ -11,28 +12,41 @@ struct SearchView: View {
         store.search(query)
     }
 
+    private var mode: String {
+        if query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return "browse"
+        }
+        return results.isEmpty ? "empty" : "results"
+    }
+
     var body: some View {
         NavigationView {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 20) {
-                    Text("Ara")
+                    Text(loc.t("search.title"))
                         .font(.system(size: 30, weight: .bold))
                         .foregroundColor(.white)
 
                     searchBar
 
-                    if query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                        browse
-                    } else if results.isEmpty {
-                        emptyResults
-                    } else {
-                        resultsList
+                    Group {
+                        switch mode {
+                        case "browse":
+                            browse
+                        case "empty":
+                            emptyResults
+                        default:
+                            resultsList
+                        }
                     }
+                    .id(mode)
+                    .transition(.opacity.combined(with: .scale(scale: 0.99)))
                 }
                 .padding(.horizontal, 18)
                 .padding(.top, 12)
                 .padding(.bottom, 28)
             }
+            .animation(Motion.panel, value: mode)
             .background(MetallicBackground())
             .navigationBarHidden(true)
         }
@@ -50,7 +64,7 @@ struct SearchView: View {
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundColor(Theme.silverDim)
 
-            TextField("Şarkı, sanatçı veya albüm", text: $query)
+            TextField(loc.t("search.placeholder"), text: $query)
                 .font(.system(size: 14, weight: .medium))
                 .foregroundColor(.white)
                 .focused($focused)
@@ -85,7 +99,7 @@ struct SearchView: View {
 
     private var browse: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Kitaplığında keşfet")
+            Text(loc.t("search.browse"))
                 .font(.system(size: 17, weight: .bold))
                 .foregroundColor(.white)
 
@@ -98,13 +112,13 @@ struct SearchView: View {
             ) {
                 NavigationLink(
                     destination: TrackCollectionView(
-                        title: "Favoriler",
-                        subtitle: "\(store.favoriteTracks.count) şarkı",
+                        title: loc.t("home.favorites"),
+                        subtitle: loc.songs(store.favoriteTracks.count),
                         tracks: store.favoriteTracks
                     )
                 ) {
                     BrowseCard(
-                        title: "Favoriler",
+                        title: loc.t("home.favorites"),
                         icon: "heart.fill",
                         colors: [Color(hex: 0x2A2D33), Color(hex: 0x111114)]
                     )
@@ -113,13 +127,13 @@ struct SearchView: View {
 
                 NavigationLink(
                     destination: TrackCollectionView(
-                        title: "Son Eklenenler",
-                        subtitle: "\(store.recentlyAdded.count) şarkı",
+                        title: loc.t("home.section.recent"),
+                        subtitle: loc.songs(store.recentlyAdded.count),
                         tracks: store.recentlyAdded
                     )
                 ) {
                     BrowseCard(
-                        title: "Son eklenenler",
+                        title: loc.t("home.recent"),
                         icon: "clock.fill",
                         colors: [Color(hex: 0x252A31), Color(hex: 0x101013)]
                     )
@@ -131,7 +145,7 @@ struct SearchView: View {
                     router.selectedTab = .library
                 } label: {
                     BrowseCard(
-                        title: "Albümler",
+                        title: loc.t("home.albums"),
                         icon: "square.stack.3d.up.fill",
                         colors: [Color(hex: 0x30333A), Color(hex: 0x121215)]
                     )
@@ -143,7 +157,7 @@ struct SearchView: View {
                     router.selectedTab = .library
                 } label: {
                     BrowseCard(
-                        title: "Sanatçılar",
+                        title: loc.t("library.filter.artists"),
                         icon: "person.2.fill",
                         colors: [Color(hex: 0x282C33), Color(hex: 0x0E0E11)]
                     )
@@ -155,7 +169,7 @@ struct SearchView: View {
                     router.selectedTab = .library
                 } label: {
                     BrowseCard(
-                        title: "Çalma listeleri",
+                        title: loc.t("library.filter.playlists"),
                         icon: "music.note.list",
                         colors: [Color(hex: 0x2E3138), Color(hex: 0x101014)]
                     )
@@ -164,13 +178,13 @@ struct SearchView: View {
 
                 NavigationLink(
                     destination: TrackCollectionView(
-                        title: "Tüm Şarkılar",
-                        subtitle: "\(store.tracks.count) şarkı",
+                        title: loc.t("home.allSongs"),
+                        subtitle: loc.songs(store.tracks.count),
                         tracks: store.tracks
                     )
                 ) {
                     BrowseCard(
-                        title: "Tüm şarkılar",
+                        title: loc.t("home.allSongs"),
                         icon: "music.note",
                         colors: [Color(hex: 0x24272D), Color(hex: 0x0D0D10)]
                     )
@@ -182,7 +196,7 @@ struct SearchView: View {
 
     private var resultsList: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("\(results.count) sonuç")
+            Text(loc.results(results.count))
                 .font(.system(size: 12, weight: .medium))
                 .foregroundColor(Theme.silverDim)
 
@@ -199,10 +213,10 @@ struct SearchView: View {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 28, weight: .semibold))
                 .foregroundStyle(Theme.metallic)
-            Text("Sonuç bulunamadı")
+            Text(loc.t("search.noResults"))
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundColor(.white)
-            Text("Farklı bir şarkı, sanatçı veya albüm adı dene.")
+            Text(loc.t("search.noResultsHint"))
                 .font(.system(size: 12, weight: .medium))
                 .foregroundColor(Theme.silverDim)
                 .multilineTextAlignment(.center)

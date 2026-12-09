@@ -3,16 +3,17 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject private var store: LibraryStore
     @EnvironmentObject private var router: AppRouter
+    @ObservedObject private var loc = LocalizationManager.shared
 
     private var greeting: String {
         let hour = Calendar.current.component(.hour, from: Date())
         switch hour {
         case 5..<12:
-            return "Günaydın"
+            return loc.t("greeting.morning")
         case 12..<18:
-            return "İyi günler"
+            return loc.t("greeting.afternoon")
         default:
-            return "İyi akşamlar"
+            return loc.t("greeting.evening")
         }
     }
 
@@ -91,6 +92,10 @@ struct HomeView: View {
                 recentSection
             }
 
+            if !store.mostPlayed.isEmpty {
+                mostPlayedSection
+            }
+
             if !store.playlists.isEmpty {
                 playlistSection
             }
@@ -108,49 +113,49 @@ struct HomeView: View {
             spacing: 10
         ) {
             QuickAccessCard(
-                title: "Favoriler",
-                subtitle: "\(store.favoriteTracks.count) şarkı",
+                title: loc.t("home.favorites"),
+                subtitle: loc.songs(store.favoriteTracks.count),
                 icon: "heart.fill"
             ) {
                 TrackCollectionView(
-                    title: "Favoriler",
-                    subtitle: "\(store.favoriteTracks.count) şarkı",
+                    title: loc.t("home.favorites"),
+                    subtitle: loc.songs(store.favoriteTracks.count),
                     tracks: store.favoriteTracks
                 )
             }
 
             QuickAccessCard(
-                title: "Son eklenenler",
-                subtitle: "\(store.recentlyAdded.count) şarkı",
+                title: loc.t("home.recent"),
+                subtitle: loc.songs(store.recentlyAdded.count),
                 icon: "clock.fill"
             ) {
                 TrackCollectionView(
-                    title: "Son Eklenenler",
-                    subtitle: "\(store.recentlyAdded.count) şarkı",
+                    title: loc.t("home.section.recent"),
+                    subtitle: loc.songs(store.recentlyAdded.count),
                     tracks: store.recentlyAdded
                 )
             }
 
             QuickAccessCard(
-                title: "Tüm şarkılar",
-                subtitle: "\(store.tracks.count) şarkı",
+                title: loc.t("home.allSongs"),
+                subtitle: loc.songs(store.tracks.count),
                 icon: "music.note"
             ) {
                 TrackCollectionView(
-                    title: "Tüm Şarkılar",
-                    subtitle: "\(store.tracks.count) şarkı",
+                    title: loc.t("home.allSongs"),
+                    subtitle: loc.songs(store.tracks.count),
                     tracks: store.tracks
                 )
             }
 
             QuickAccessCard(
-                title: "Albümler",
-                subtitle: "\(store.albums.count) albüm",
+                title: loc.t("home.albums"),
+                subtitle: loc.albums(store.albums.count),
                 icon: "square.stack.3d.up.fill"
             ) {
                 TrackCollectionView(
-                    title: "Albümler",
-                    subtitle: "\(store.albums.count) albüm",
+                    title: loc.t("home.albums"),
+                    subtitle: loc.albums(store.albums.count),
                     tracks: store.albums.flatMap(\.tracks)
                 )
             }
@@ -159,7 +164,7 @@ struct HomeView: View {
 
     private var recentSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionTitle(title: "Son eklenenler")
+            SectionTitle(title: loc.t("home.section.recent"))
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(alignment: .top, spacing: 12) {
@@ -174,11 +179,28 @@ struct HomeView: View {
         }
     }
 
+    private var mostPlayedSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle(title: loc.t("home.mostPlayed"))
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .top, spacing: 12) {
+                    ForEach(store.mostPlayed.prefix(10)) { track in
+                        RecentTrackCard(
+                            track: track,
+                            context: store.mostPlayed
+                        )
+                    }
+                }
+            }
+        }
+    }
+
     private var playlistSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionTitle(
-                title: "Çalma listeleri",
-                actionTitle: "Tümü"
+                title: loc.t("home.section.playlists"),
+                actionTitle: loc.t("home.action.all")
             ) {
                 router.libraryFilter = .playlists
                 router.selectedTab = .library
@@ -201,8 +223,8 @@ struct HomeView: View {
     private var albumSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionTitle(
-                title: "Albümler",
-                actionTitle: "Tümü"
+                title: loc.t("home.section.albums"),
+                actionTitle: loc.t("home.action.all")
             ) {
                 router.libraryFilter = .albums
                 router.selectedTab = .library

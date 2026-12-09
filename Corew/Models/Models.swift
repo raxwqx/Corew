@@ -39,6 +39,30 @@ struct Track: Identifiable, Codable, Hashable, Sendable {
         self.lastPlayedAt = lastPlayedAt
     }
 
+    /// Custom decoding keeps libraries created by 0.1.0 readable: those
+    /// snapshots have no play history, so the new fields fall back to zero.
+    private enum CodingKeys: String, CodingKey {
+        case id, title, artist, album, duration, fileName, artworkFileName
+        case addedAt, isFavorite, playCount, lastPlayedAt
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(UUID.self, forKey: .id)
+        title = try container.decode(String.self, forKey: .title)
+        artist = try container.decodeIfPresent(String.self, forKey: .artist)
+            ?? LocalizationManager.shared.t("metadata.unknownArtist")
+        album = try container.decodeIfPresent(String.self, forKey: .album)
+            ?? LocalizationManager.shared.t("metadata.unknownAlbum")
+        duration = try container.decodeIfPresent(Double.self, forKey: .duration) ?? 0
+        fileName = try container.decode(String.self, forKey: .fileName)
+        artworkFileName = try container.decodeIfPresent(String.self, forKey: .artworkFileName)
+        addedAt = try container.decodeIfPresent(Date.self, forKey: .addedAt) ?? Date()
+        isFavorite = try container.decodeIfPresent(Bool.self, forKey: .isFavorite) ?? false
+        playCount = try container.decodeIfPresent(Int.self, forKey: .playCount) ?? 0
+        lastPlayedAt = try container.decodeIfPresent(Date.self, forKey: .lastPlayedAt)
+    }
+
     var fileURL: URL {
         LibraryPaths.musicDirectory.appendingPathComponent(fileName)
     }

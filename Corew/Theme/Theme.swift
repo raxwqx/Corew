@@ -111,6 +111,16 @@ struct SectionTitle: View {
     }
 }
 
+enum Motion {
+    static let page = Animation.easeInOut(duration: 0.24)
+    static let panel = Animation.easeInOut(duration: 0.2)
+    static let spring = Animation.interactiveSpring(
+        response: 0.42,
+        dampingFraction: 0.86,
+        blendDuration: 0.2
+    )
+}
+
 enum TimeFormat {
     static func clock(_ seconds: Double) -> String {
         guard seconds.isFinite, seconds > 0 else { return "0:00" }
@@ -123,13 +133,18 @@ enum TimeFormat {
         return String(format: "%d:%02d", minutes, remaining)
     }
 
-    static func total(_ seconds: Double) -> String {
-        guard seconds.isFinite, seconds > 0 else { return "0 dk" }
+    static func total(
+        _ seconds: Double,
+        _ localization: LocalizationManager = .shared
+    ) -> String {
+        guard seconds.isFinite, seconds > 0 else {
+            return localization.f("time.minutes", 0)
+        }
         let minutes = Int((seconds / 60).rounded())
         if minutes >= 60 {
-            return "\(minutes / 60) sa \(minutes % 60) dk"
+            return localization.f("time.hoursMinutes", minutes / 60, minutes % 60)
         }
-        return "\(minutes) dk"
+        return localization.f("time.minutes", minutes)
     }
 }
 

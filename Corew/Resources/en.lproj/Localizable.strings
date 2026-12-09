@@ -1,0 +1,165 @@
+/* Tabs */
+"tab.home" = "Home";
+"tab.search" = "Search";
+"tab.library" = "Library";
+"tab.settings" = "Settings";
+
+/* Library filters */
+"library.filter.songs" = "Songs";
+"library.filter.albums" = "Albums";
+"library.filter.artists" = "Artists";
+"library.filter.playlists" = "Playlists";
+
+/* Greetings */
+"greeting.morning" = "Good morning";
+"greeting.afternoon" = "Good afternoon";
+"greeting.evening" = "Good evening";
+
+/* Home */
+"home.favorites" = "Favourites";
+"home.recent" = "Recently added";
+"home.allSongs" = "All songs";
+"home.albums" = "Albums";
+"home.mostPlayed" = "Most played";
+"home.section.recent" = "Recently added";
+"home.section.playlists" = "Playlists";
+"home.section.albums" = "Albums";
+"home.action.all" = "See all";
+
+/* Common */
+"common.play" = "Play";
+"common.cancel" = "Cancel";
+"common.create" = "Create";
+"common.save" = "Save";
+"common.delete" = "Delete";
+"common.done" = "Done";
+"common.close" = "Close";
+
+/* Counts */
+"count.songs.one" = "%d song";
+"count.songs.few" = "%d songs";
+"count.songs.many" = "%d songs";
+"count.albums.one" = "%d album";
+"count.albums.few" = "%d albums";
+"count.albums.many" = "%d albums";
+"count.artists.one" = "%d artist";
+"count.artists.few" = "%d artists";
+"count.artists.many" = "%d artists";
+"count.playlists.one" = "%d playlist";
+"count.playlists.few" = "%d playlists";
+"count.playlists.many" = "%d playlists";
+"count.results.one" = "%d result";
+"count.results.few" = "%d results";
+"count.results.many" = "%d results";
+
+/* Duration */
+"time.minutes" = "%d min";
+"time.hoursMinutes" = "%d h %d min";
+
+/* Search */
+"search.title" = "Search";
+"search.placeholder" = "Song, artist or album";
+"search.browse" = "Explore your library";
+"search.noResults" = "No results";
+"search.noResultsHint" = "Try a different song, artist or album name.";
+
+/* Library */
+"library.title" = "Library";
+"library.empty.albums" = "No albums yet";
+"library.empty.artists" = "No artists yet";
+"library.empty.playlists" = "No playlists yet";
+"library.createPlaylist" = "Create playlist";
+
+/* New playlist */
+"newPlaylist.title" = "New playlist";
+"newPlaylist.hint" = "Create a new playlist.";
+"newPlaylist.placeholder" = "e.g. Night drive";
+
+/* Collection */
+"collection.empty" = "No songs here yet.";
+
+/* Empty library */
+"empty.title" = "Your library is empty";
+"empty.subtitle" = "Add your own music files and listen offline.";
+"empty.add" = "Add music";
+
+/* Playlist detail */
+"playlist.notFound" = "Playlist not found.";
+"playlist.defaultName" = "Playlist";
+"playlist.rename" = "Rename";
+"playlist.delete" = "Delete playlist";
+"playlist.deleteConfirm" = "Delete this playlist?";
+"playlist.empty" = "This playlist is empty.";
+"playlist.addHint" = "Add songs from your library.";
+"playlist.addSongs" = "Add songs";
+"playlist.removeFrom" = "Remove from playlist";
+"playlist.addTracks.title" = "Add songs";
+"playlist.addTracks.search" = "Search songs";
+"playlist.rename.title" = "Rename";
+"playlist.rename.placeholder" = "Playlist name";
+
+/* Track */
+"track.addFavorite" = "Add to favourites";
+"track.removeFavorite" = "Remove from favourites";
+
+/* Import */
+"import.title" = "Add music";
+"import.header" = "Import your own music";
+"import.subtitle" = "Audio files are copied into your library; video files are converted to audio only and play without internet.";
+"import.step1" = "YouTube Studio → Content → Download original.";
+"import.step2" = "Save the file to Files or iCloud Drive.";
+"import.step3" = "Pick it here and the app adds it to your library.";
+"import.choose" = "Choose file";
+"import.importing" = "Importing";
+"import.added" = "%d added";
+"import.failed" = "%d failed";
+
+/* Player */
+"player.nowPlaying" = "NOW PLAYING";
+"player.noTrack" = "No song selected";
+"player.addToPlaylist" = "Add to playlist";
+"player.queue" = "Up next";
+"player.sleep" = "Sleep timer";
+"player.sleep.off" = "Off";
+"player.sleep.15" = "15 minutes";
+"player.sleep.30" = "30 minutes";
+"player.sleep.45" = "45 minutes";
+"player.sleep.60" = "60 minutes";
+"player.sleep.endOfTrack" = "End of track";
+"player.sleep.cancel" = "Turn timer off";
+"player.sleep.remaining" = "%@ left";
+
+/* Queue */
+"queue.title" = "Up next";
+"queue.now" = "Now playing";
+"queue.empty" = "The queue is empty.";
+
+/* Settings */
+"settings.title" = "Settings";
+"settings.library" = "Library";
+"settings.songs" = "Songs";
+"settings.playlists" = "Playlists";
+"settings.totalDuration" = "Total duration";
+"settings.storage" = "Storage";
+"settings.import" = "Import";
+"settings.importBody" = "Download your own uploads from YouTube Studio as original files, save them to Files, then choose Add music in the app. Corew copies the file into its own library.";
+"settings.privacy" = "Privacy";
+"settings.privacyBody" = "Corew collects no data, requires no account and never sends your music to a server. Everything stays on your device.";
+"settings.playback" = "Playback";
+"settings.sleep" = "Sleep timer";
+"settings.sleepBody" = "Stop playback after a set amount of time.";
+"settings.language" = "Language";
+"settings.languageBody" = "Choose the interface language. System follows your iPhone language.";
+"settings.language.system" = "System";
+"settings.language.turkish" = "Türkçe";
+"settings.language.english" = "English";
+"settings.language.russian" = "Русский";
+"settings.about" = "About";
+"settings.version" = "Version";
+"settings.tagline" = "Corew · a local, ad-free, offline music player.";
+"settings.reset" = "Reset library";
+"settings.resetConfirm" = "Delete all songs and playlists?";
+
+/* Metadata */
+"metadata.unknownArtist" = "Unknown Artist";
+"metadata.unknownAlbum" = "Unknown Album";

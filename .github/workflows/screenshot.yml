@@ -41,7 +41,7 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/Corew.app
 
-          for screen in home library search results player import; do
+          for screen in home library search results player import settings; do
             xcrun simctl terminate "$UDID" app.styx.corew || true
             xcrun simctl launch "$UDID" app.styx.corew -CorewDemo -CorewScreen "$screen"
             sleep 6

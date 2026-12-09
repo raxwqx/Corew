@@ -3,21 +3,35 @@ import SwiftUI
 struct SettingsView: View {
     @EnvironmentObject private var store: LibraryStore
     @EnvironmentObject private var player: PlayerEngine
+    @ObservedObject private var loc = LocalizationManager.shared
     @State private var showReset = false
 
     private var version: String {
-        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.1.0"
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.2.0"
+    }
+
+    private var sleepStatus: String {
+        if let remaining = player.sleepTimerRemaining {
+            return loc.f("player.sleep.remaining", TimeFormat.clock(remaining))
+        }
+        if player.sleepAtEndOfTrack {
+            return loc.t("player.sleep.endOfTrack")
+        }
+        return loc.t("player.sleep.off")
     }
 
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 22) {
-                section("Kitaplık") {
-                    row("Şarkı", "\(store.tracks.count)")
-                    row("Çalma listesi", "\(store.playlists.count)")
-                    row("Toplam süre", TimeFormat.total(store.totalDuration))
+                languageSection
+                playbackSection
+
+                section(loc.t("settings.library")) {
+                    row(loc.t("settings.songs"), "\(store.tracks.count)")
+                    row(loc.t("settings.playlists"), "\(store.playlists.count)")
+                    row(loc.t("settings.totalDuration"), TimeFormat.total(store.totalDuration))
                     row(
-                        "Depolama",
+                        loc.t("settings.storage"),
                         ByteCountFormatter.string(
                             fromByteCount: store.storageBytes,
                             countStyle: .file
@@ -25,25 +39,26 @@ struct SettingsView: View {
                     )
                 }
 
-                section("İçe aktarma") {
-                    Text("Kendi yüklediğin şarkıları YouTube Studio'dan orijinal dosya olarak indir, Files'a kaydet ve uygulamada **Müzik ekle** ile seç. Uygulama dosyayı kendi kütüphanesine kopyalar.")
+                section(loc.t("settings.import")) {
+                    Text(loc.t("settings.importBody"))
                         .font(.system(size: 12, weight: .medium))
                         .foregroundColor(Theme.silverDim)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
-                section("Gizlilik") {
-                    Text("Corew hiçbir veri toplamaz, hesap istemez ve müziklerini hiçbir sunucuya göndermez. Her şey cihazında kalır.")
+                section(loc.t("settings.privacy")) {
+                    Text(loc.t("settings.privacyBody"))
                         .font(.system(size: 12, weight: .medium))
                         .foregroundColor(Theme.silverDim)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
-                section("Hakkında") {
-                    row("Sürüm", version)
-                    Text("Corew · yerel, reklamsız, çevrimdışı müzik çalar.")
+                section(loc.t("settings.about")) {
+                    row(loc.t("settings.version"), version)
+                    Text(loc.t("settings.tagline"))
                         .font(.system(size: 11, weight: .medium))
                         .foregroundColor(Theme.silverDim)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
 
                 Button {
@@ -51,7 +66,7 @@ struct SettingsView: View {
                 } label: {
                     HStack {
                         Image(systemName: "trash")
-                        Text("Kitaplığı sıfırla")
+                        Text(loc.t("settings.reset"))
                     }
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundColor(Theme.danger)
@@ -72,19 +87,117 @@ struct SettingsView: View {
             .padding(.bottom, 24)
         }
         .background(MetallicBackground())
-        .navigationTitle("Ayarlar")
+        .navigationTitle(loc.t("settings.title"))
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarHidden(false)
         .confirmationDialog(
-            "Tüm şarkılar ve çalma listeleri silinsin mi?",
+            loc.t("settings.resetConfirm"),
             isPresented: $showReset,
             titleVisibility: .visible
         ) {
-            Button("Sil", role: .destructive) {
+            Button(loc.t("common.delete"), role: .destructive) {
                 player.stop()
                 store.resetAll()
             }
-            Button("Vazgeç", role: .cancel) {}
+            Button(loc.t("common.cancel"), role: .cancel) {}
+        }
+    }
+
+    private var languageSection: some View {
+        section(loc.t("settings.language")) {
+            Text(loc.t("settings.languageBody"))
+                .font(.system(size: 12, weight: .medium))
+                .foregroundColor(Theme.silverDim)
+                .fixedSize(horizontal: false, vertical: true)
+
+            LazyVGrid(
+                columns: [
+                    GridItem(.flexible(), spacing: 8),
+                    GridItem(.flexible(), spacing: 8),
+                ],
+                spacing: 8
+            ) {
+                ForEach(AppLanguage.allCases) { language in
+                    languageChip(language)
+                }
+            }
+        }
+    }
+
+    private func languageChip(_ language: AppLanguage) -> some View {
+        let isSelected = loc.language == language
+
+        return Button {
+            withAnimation(Motion.panel) {
+                loc.language = language
+            }
+            Haptics.light()
+        } label: {
+            HStack(spacing: 7) {
+                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .font(.system(size: 13, weight: .semibold))
+                Text(loc.displayName(for: language))
+                    .font(.system(size: 12, weight: .semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                Spacer(minLength: 0)
+            }
+            .foregroundColor(isSelected ? Theme.background : Theme.silver)
+            .padding(.horizontal, 12)
+            .frame(height: 40)
+            .background(
+                ZStack {
+                    RoundedRectangle(cornerRadius: 11, style: .continuous)
+                        .fill(Theme.surfaceElevated)
+                    if isSelected {
+                        RoundedRectangle(cornerRadius: 11, style: .continuous)
+                            .fill(Theme.metallic)
+                    }
+                }
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 11, style: .continuous)
+                    .stroke(isSelected ? Color.clear : Theme.stroke, lineWidth: 1)
+            )
+        }
+        .buttonStyle(PressableButtonStyle())
+    }
+
+    private var playbackSection: some View {
+        section(loc.t("settings.playback")) {
+            Text(loc.t("settings.sleepBody"))
+                .font(.system(size: 12, weight: .medium))
+                .foregroundColor(Theme.silverDim)
+                .fixedSize(horizontal: false, vertical: true)
+
+            HStack {
+                Label(loc.t("settings.sleep"), systemImage: "moon.zzz.fill")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundColor(Theme.silver)
+
+                Spacer()
+
+                Menu {
+                    ForEach([15, 30, 45, 60], id: \.self) { minutes in
+                        Button(loc.f("time.minutes", minutes)) {
+                            player.startSleepTimer(minutes: minutes)
+                        }
+                    }
+                    Button(loc.t("player.sleep.endOfTrack")) {
+                        player.sleepAtEndOfCurrentTrack()
+                    }
+                    if player.sleepTimerRemaining != nil || player.sleepAtEndOfTrack {
+                        Divider()
+                        Button(loc.t("player.sleep.cancel"), role: .destructive) {
+                            player.cancelSleepTimer()
+                        }
+                    }
+                } label: {
+                    Text(sleepStatus)
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundColor(Theme.silverBright)
+                }
+            }
         }
     }
 

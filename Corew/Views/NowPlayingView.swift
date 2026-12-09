@@ -4,10 +4,12 @@ import UIKit
 struct NowPlayingView: View {
     @EnvironmentObject private var player: PlayerEngine
     @EnvironmentObject private var store: LibraryStore
+    @ObservedObject private var loc = LocalizationManager.shared
     @Environment(\.dismiss) private var dismiss
 
     @State private var dragging = false
     @State private var dragFraction: Double = 0
+    @State private var showQueue = false
 
     private var track: Track? {
         player.currentTrack
@@ -26,6 +28,20 @@ struct NowPlayingView: View {
         shownFraction * player.duration
     }
 
+    private var statusText: String {
+        if let remaining = player.sleepTimerRemaining {
+            return loc.f("player.sleep.remaining", TimeFormat.clock(remaining))
+        }
+        if player.sleepAtEndOfTrack {
+            return loc.t("player.sleep.endOfTrack")
+        }
+        return loc.t("player.nowPlaying")
+    }
+
+    private var sleepActive: Bool {
+        player.sleepTimerRemaining != nil || player.sleepAtEndOfTrack
+    }
+
     var body: some View {
         GeometryReader { geometry in
             ZStack {
@@ -35,7 +51,7 @@ struct NowPlayingView: View {
                 if let track {
                     content(track, size: geometry.size)
                 } else {
-                    Text("Şarkı seçilmedi")
+                    Text(loc.t("player.noTrack"))
                         .font(.system(size: 14, weight: .medium))
                         .foregroundColor(Theme.silverDim)
                 }
@@ -43,6 +59,10 @@ struct NowPlayingView: View {
             .frame(width: geometry.size.width, height: geometry.size.height)
         }
         .preferredColorScheme(.dark)
+        .sheet(isPresented: $showQueue) {
+            QueueView()
+                .environmentObject(player)
+        }
     }
 
     private func background(size: CGSize) -> some View {
@@ -113,9 +133,11 @@ struct NowPlayingView: View {
 
             Spacer()
 
-            Text("ŞİMDİ ÇALIYOR")
+            Text(statusText)
                 .font(.system(size: 9, weight: .bold))
-                .foregroundColor(Theme.silverDim)
+                .foregroundColor(sleepActive ? Theme.silverBright : Theme.silverDim)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
 
             Spacer()
 
@@ -124,7 +146,7 @@ struct NowPlayingView: View {
                     store.toggleFavorite(track)
                 } label: {
                     Label(
-                        track.isFavorite ? "Favorilerden çıkar" : "Favorilere ekle",
+                        track.isFavorite ? loc.t("track.removeFavorite") : loc.t("track.addFavorite"),
                         systemImage: track.isFavorite ? "heart.slash" : "heart"
                     )
                 }
@@ -139,8 +161,40 @@ struct NowPlayingView: View {
                             }
                         }
                     } label: {
-                        Label("Çalma listesine ekle", systemImage: "text.badge.plus")
+                        Label(loc.t("player.addToPlaylist"), systemImage: "text.badge.plus")
                     }
+                }
+
+                Button {
+                    showQueue = true
+                } label: {
+                    Label(loc.t("player.queue"), systemImage: "list.bullet")
+                }
+
+                Menu {
+                    Button(loc.t("player.sleep.15")) {
+                        player.startSleepTimer(minutes: 15)
+                    }
+                    Button(loc.t("player.sleep.30")) {
+                        player.startSleepTimer(minutes: 30)
+                    }
+                    Button(loc.t("player.sleep.45")) {
+                        player.startSleepTimer(minutes: 45)
+                    }
+                    Button(loc.t("player.sleep.60")) {
+                        player.startSleepTimer(minutes: 60)
+                    }
+                    Button(loc.t("player.sleep.endOfTrack")) {
+                        player.sleepAtEndOfCurrentTrack()
+                    }
+                    if sleepActive {
+                        Divider()
+                        Button(loc.t("player.sleep.cancel"), role: .destructive) {
+                            player.cancelSleepTimer()
+                        }
+                    }
+                } label: {
+                    Label(loc.t("player.sleep"), systemImage: "moon.zzz")
                 }
             } label: {
                 Image(systemName: "ellipsis")

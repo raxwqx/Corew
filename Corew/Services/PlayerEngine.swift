@@ -26,10 +26,18 @@ final class PlayerEngine: NSObject, ObservableObject {
     @Published private(set) var queueIndex: Int = 0
     @Published var isShuffle = false
     @Published var repeatMode: RepeatMode = .off
+    @Published private(set) var sleepTimerRemaining: TimeInterval?
+    @Published private(set) var sleepAtEndOfTrack = false
+
+    /// Called whenever a new track starts loading. The root view uses this to
+    /// keep play counts and “Most played” up to date.
+    var onTrackStarted: ((Track) -> Void)?
 
     private var player: AVPlayer?
     private var timeObserver: Any?
     private var endObserver: NSObjectProtocol?
+    private var sleepTimer: Timer?
+    private var sleepEndDate: Date?
 
     override init() {
         super.init()
@@ -50,6 +58,7 @@ final class PlayerEngine: NSObject, ObservableObject {
     }
 
     deinit {
+        sleepTimer?.invalidate()
         removeObservers()
         NotificationCenter.default.removeObserver(self)
     }
@@ -66,6 +75,12 @@ final class PlayerEngine: NSObject, ObservableObject {
         queue = tracks.isEmpty ? [track] : tracks
         queueIndex = queue.firstIndex(where: { $0.id == track.id }) ?? 0
         load(track: track, autoplay: true)
+    }
+
+    func play(at index: Int) {
+        guard queue.indices.contains(index) else { return }
+        queueIndex = index
+        load(track: queue[index], autoplay: true)
     }
 
     func togglePlayPause() {
@@ -146,7 +161,50 @@ final class PlayerEngine: NSObject, ObservableObject {
         Haptics.light()
     }
 
+    // MARK: - Sleep timer
+
+    func startSleepTimer(minutes: Int) {
+        cancelSleepTimer()
+        let total = TimeInterval(max(minutes, 1) * 60)
+        sleepTimerRemaining = total
+        sleepEndDate = Date().addingTimeInterval(total)
+
+        // Track the target date instead of counting ticks so the timer stays
+        // accurate even if the app is briefly throttled in the background.
+        let timer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in
+            guard let self, let endDate = self.sleepEndDate else { return }
+            let left = endDate.timeIntervalSinceNow
+            if left <= 0 {
+                self.sleepTimer?.invalidate()
+                self.sleepTimer = nil
+                self.sleepEndDate = nil
+                self.sleepTimerRemaining = nil
+                self.pause()
+            } else {
+                self.sleepTimerRemaining = left.rounded(.up)
+            }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        sleepTimer = timer
+        Haptics.light()
+    }
+
+    func sleepAtEndOfCurrentTrack() {
+        cancelSleepTimer()
+        sleepAtEndOfTrack = true
+        Haptics.light()
+    }
+
+    func cancelSleepTimer() {
+        sleepTimer?.invalidate()
+        sleepTimer = nil
+        sleepEndDate = nil
+        sleepTimerRemaining = nil
+        sleepAtEndOfTrack = false
+    }
+
     func stop() {
+        cancelSleepTimer()
         removeObservers()
         player?.pause()
         player = nil
@@ -179,6 +237,7 @@ final class PlayerEngine: NSObject, ObservableObject {
         }
 
         updateNowPlaying()
+        onTrackStarted?(track)
     }
 
     private func installObservers(for item: AVPlayerItem) {
@@ -223,6 +282,15 @@ final class PlayerEngine: NSObject, ObservableObject {
     }
 
     private func handleTrackEnd() {
+        if sleepAtEndOfTrack {
+            sleepAtEndOfTrack = false
+            player?.pause()
+            isPlaying = false
+            currentTime = 0
+            updateNowPlaying()
+            return
+        }
+
         if repeatMode == .one {
             seek(to: 0)
             player?.play()

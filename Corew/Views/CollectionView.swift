@@ -15,11 +15,12 @@ struct AlbumDetailView: View {
 
 struct ArtistDetailView: View {
     let artist: ArtistGroup
+    @ObservedObject private var loc = LocalizationManager.shared
 
     var body: some View {
         TrackCollectionView(
             title: artist.name,
-            subtitle: "\(artist.tracks.count) şarkı",
+            subtitle: loc.songs(artist.tracks.count),
             tracks: artist.tracks,
             artworkURL: artist.artworkURL
         )
@@ -33,6 +34,7 @@ struct TrackCollectionView: View {
     var artworkURL: URL? = nil
 
     @EnvironmentObject private var player: PlayerEngine
+    @ObservedObject private var loc = LocalizationManager.shared
 
     var body: some View {
         ScrollView(showsIndicators: false) {
@@ -40,7 +42,7 @@ struct TrackCollectionView: View {
                 header
 
                 if tracks.isEmpty {
-                    Text("Burada henüz şarkı yok.")
+                    Text(loc.t("collection.empty"))
                         .font(.system(size: 13, weight: .medium))
                         .foregroundColor(Theme.silverDim)
                         .frame(maxWidth: .infinity)
@@ -79,7 +81,7 @@ struct TrackCollectionView: View {
                     .lineLimit(1)
 
                 Text(
-                    "\(tracks.count) şarkı · \(TimeFormat.total(tracks.reduce(0) { $0 + $1.duration }))"
+                    "\(loc.songs(tracks.count)) · \(TimeFormat.total(tracks.reduce(0) { $0 + $1.duration }))"
                 )
                 .font(.system(size: 10, weight: .medium))
                 .foregroundColor(Theme.silverDim)
@@ -93,7 +95,7 @@ struct TrackCollectionView: View {
                     } label: {
                         HStack(spacing: 6) {
                             Image(systemName: "play.fill")
-                            Text("Çal")
+                            Text(loc.t("common.play"))
                         }
                         .font(.system(size: 12, weight: .bold))
                         .foregroundColor(Theme.background)

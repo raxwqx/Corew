@@ -8,16 +8,16 @@ enum LibraryFilter: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var title: String {
+    var titleKey: String {
         switch self {
         case .songs:
-            return "Şarkılar"
+            return "library.filter.songs"
         case .albums:
-            return "Albümler"
+            return "library.filter.albums"
         case .artists:
-            return "Sanatçılar"
+            return "library.filter.artists"
         case .playlists:
-            return "Listeler"
+            return "library.filter.playlists"
         }
     }
 }
@@ -25,7 +25,9 @@ enum LibraryFilter: String, CaseIterable, Identifiable {
 struct LibraryView: View {
     @EnvironmentObject private var store: LibraryStore
     @EnvironmentObject private var router: AppRouter
+    @ObservedObject private var loc = LocalizationManager.shared
     @State private var showNewPlaylist = false
+    @Namespace private var filterNamespace
 
     var body: some View {
         NavigationView {
@@ -38,6 +40,7 @@ struct LibraryView: View {
                 .padding(.horizontal, 18)
                 .padding(.top, 12)
                 .padding(.bottom, 28)
+                .animation(Motion.panel, value: router.libraryFilter)
             }
             .background(MetallicBackground())
             .navigationBarHidden(true)
@@ -51,7 +54,7 @@ struct LibraryView: View {
 
     private var header: some View {
         HStack {
-            Text("Kitaplık")
+            Text(loc.t("library.title"))
                 .font(.system(size: 30, weight: .bold))
                 .foregroundColor(.white)
 
@@ -75,23 +78,28 @@ struct LibraryView: View {
         HStack(spacing: 4) {
             ForEach(LibraryFilter.allCases) { filter in
                 Button {
-                    withAnimation(.easeInOut(duration: 0.18)) {
+                    withAnimation(Motion.spring) {
                         router.libraryFilter = filter
                     }
+                    Haptics.light()
                 } label: {
-                    Text(filter.title)
+                    Text(loc.t(filter.titleKey))
                         .font(.system(size: 11, weight: .semibold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                         .foregroundColor(
                             router.libraryFilter == filter ? Theme.background : Theme.silverDim
                         )
                         .frame(maxWidth: .infinity)
                         .frame(height: 34)
                         .background(
-                            Capsule().fill(
-                                router.libraryFilter == filter
-                                    ? AnyShapeStyle(Theme.metallic)
-                                    : AnyShapeStyle(Color.clear)
-                            )
+                            ZStack {
+                                if router.libraryFilter == filter {
+                                    Capsule()
+                                        .fill(Theme.metallic)
+                                        .matchedGeometryEffect(id: "filter", in: filterNamespace)
+                                }
+                            }
                         )
                 }
                 .buttonStyle(.plain)
@@ -107,16 +115,20 @@ struct LibraryView: View {
 
     @ViewBuilder
     private var section: some View {
-        switch router.libraryFilter {
-        case .songs:
-            songsSection
-        case .albums:
-            albumsSection
-        case .artists:
-            artistsSection
-        case .playlists:
-            playlistsSection
+        Group {
+            switch router.libraryFilter {
+            case .songs:
+                songsSection
+            case .albums:
+                albumsSection
+            case .artists:
+                artistsSection
+            case .playlists:
+                playlistsSection
+            }
         }
+        .id(router.libraryFilter)
+        .transition(.opacity.combined(with: .scale(scale: 0.99)))
     }
 
     private var songsSection: some View {
@@ -138,7 +150,7 @@ struct LibraryView: View {
     private var albumsSection: some View {
         Group {
             if store.albums.isEmpty {
-                emptyMessage("Henüz albüm yok")
+                emptyMessage(loc.t("library.empty.albums"))
             } else {
                 LazyVGrid(
                     columns: [
@@ -158,7 +170,7 @@ struct LibraryView: View {
     private var artistsSection: some View {
         Group {
             if store.artists.isEmpty {
-                emptyMessage("Henüz sanatçı yok")
+                emptyMessage(loc.t("library.empty.artists"))
             } else {
                 LazyVStack(spacing: 2) {
                     ForEach(store.artists) { artist in
@@ -173,11 +185,11 @@ struct LibraryView: View {
         Group {
             if store.playlists.isEmpty {
                 VStack(spacing: 14) {
-                    emptyMessage("Henüz çalma listesi yok")
+                    emptyMessage(loc.t("library.empty.playlists"))
                     Button {
                         showNewPlaylist = true
                     } label: {
-                        Label("Çalma listesi oluştur", systemImage: "plus")
+                        Label(loc.t("library.createPlaylist"), systemImage: "plus")
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundColor(Theme.background)
                             .padding(.horizontal, 18)
@@ -218,17 +230,18 @@ struct LibraryView: View {
 
 struct NewPlaylistSheet: View {
     @EnvironmentObject private var store: LibraryStore
+    @ObservedObject private var loc = LocalizationManager.shared
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
 
     var body: some View {
         NavigationView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Yeni bir çalma listesi oluştur.")
+                Text(loc.t("newPlaylist.hint"))
                     .font(.system(size: 13, weight: .medium))
                     .foregroundColor(Theme.silverDim)
 
-                TextField("Örn. Gece sürüşü", text: $name)
+                TextField(loc.t("newPlaylist.placeholder"), text: $name)
                     .font(.system(size: 15, weight: .medium))
                     .foregroundColor(.white)
                     .padding(14)
@@ -245,14 +258,14 @@ struct NewPlaylistSheet: View {
             }
             .padding(20)
             .background(MetallicBackground())
-            .navigationTitle("Yeni çalma listesi")
+            .navigationTitle(loc.t("newPlaylist.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Vazgeç") { dismiss() }
+                    Button(loc.t("common.cancel")) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Oluştur") {
+                    Button(loc.t("common.create")) {
                         store.createPlaylist(name: name)
                         dismiss()
                     }

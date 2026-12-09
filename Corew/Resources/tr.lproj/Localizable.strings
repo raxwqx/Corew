@@ -1,0 +1,165 @@
+/* Sekmeler */
+"tab.home" = "Ana Sayfa";
+"tab.search" = "Ara";
+"tab.library" = "Kitaplık";
+"tab.settings" = "Ayarlar";
+
+/* Kitaplık filtreleri */
+"library.filter.songs" = "Şarkılar";
+"library.filter.albums" = "Albümler";
+"library.filter.artists" = "Sanatçılar";
+"library.filter.playlists" = "Listeler";
+
+/* Selamlama */
+"greeting.morning" = "Günaydın";
+"greeting.afternoon" = "İyi günler";
+"greeting.evening" = "İyi akşamlar";
+
+/* Ana sayfa */
+"home.favorites" = "Favoriler";
+"home.recent" = "Son eklenenler";
+"home.allSongs" = "Tüm şarkılar";
+"home.albums" = "Albümler";
+"home.mostPlayed" = "Sık çalınanlar";
+"home.section.recent" = "Son eklenenler";
+"home.section.playlists" = "Çalma listeleri";
+"home.section.albums" = "Albümler";
+"home.action.all" = "Tümü";
+
+/* Ortak */
+"common.play" = "Çal";
+"common.cancel" = "Vazgeç";
+"common.create" = "Oluştur";
+"common.save" = "Kaydet";
+"common.delete" = "Sil";
+"common.done" = "Bitti";
+"common.close" = "Kapat";
+
+/* Sayılar */
+"count.songs.one" = "%d şarkı";
+"count.songs.few" = "%d şarkı";
+"count.songs.many" = "%d şarkı";
+"count.albums.one" = "%d albüm";
+"count.albums.few" = "%d albüm";
+"count.albums.many" = "%d albüm";
+"count.artists.one" = "%d sanatçı";
+"count.artists.few" = "%d sanatçı";
+"count.artists.many" = "%d sanatçı";
+"count.playlists.one" = "%d liste";
+"count.playlists.few" = "%d liste";
+"count.playlists.many" = "%d liste";
+"count.results.one" = "%d sonuç";
+"count.results.few" = "%d sonuç";
+"count.results.many" = "%d sonuç";
+
+/* Süre */
+"time.minutes" = "%d dk";
+"time.hoursMinutes" = "%d sa %d dk";
+
+/* Arama */
+"search.title" = "Ara";
+"search.placeholder" = "Şarkı, sanatçı veya albüm";
+"search.browse" = "Kitaplığında keşfet";
+"search.noResults" = "Sonuç bulunamadı";
+"search.noResultsHint" = "Farklı bir şarkı, sanatçı veya albüm adı dene.";
+
+/* Kitaplık */
+"library.title" = "Kitaplık";
+"library.empty.albums" = "Henüz albüm yok";
+"library.empty.artists" = "Henüz sanatçı yok";
+"library.empty.playlists" = "Henüz çalma listesi yok";
+"library.createPlaylist" = "Çalma listesi oluştur";
+
+/* Yeni çalma listesi */
+"newPlaylist.title" = "Yeni çalma listesi";
+"newPlaylist.hint" = "Yeni bir çalma listesi oluştur.";
+"newPlaylist.placeholder" = "Örn. Gece sürüşü";
+
+/* Koleksiyon */
+"collection.empty" = "Burada henüz şarkı yok.";
+
+/* Boş kitaplık */
+"empty.title" = "Kitaplığın boş";
+"empty.subtitle" = "Kendi müzik dosyalarını ekle, çevrimdışı dinle.";
+"empty.add" = "Müzik ekle";
+
+/* Çalma listesi detayı */
+"playlist.notFound" = "Çalma listesi bulunamadı.";
+"playlist.defaultName" = "Çalma Listesi";
+"playlist.rename" = "Yeniden adlandır";
+"playlist.delete" = "Çalma listesini sil";
+"playlist.deleteConfirm" = "Çalma listesi silinsin mi?";
+"playlist.empty" = "Bu liste boş.";
+"playlist.addHint" = "Kitaplığından şarkı ekle.";
+"playlist.addSongs" = "Şarkı ekle";
+"playlist.removeFrom" = "Listeden çıkar";
+"playlist.addTracks.title" = "Şarkı ekle";
+"playlist.addTracks.search" = "Şarkı ara";
+"playlist.rename.title" = "Yeniden adlandır";
+"playlist.rename.placeholder" = "Çalma listesi adı";
+
+/* Şarkı */
+"track.addFavorite" = "Favorilere ekle";
+"track.removeFavorite" = "Favorilerden çıkar";
+
+/* İçe aktarma */
+"import.title" = "Müzik ekle";
+"import.header" = "Kendi müziğini içe aktar";
+"import.subtitle" = "Ses dosyaları kütüphaneye kopyalanır; video dosyalarından yalnızca ses çıkarılır ve internet olmadan çalar.";
+"import.step1" = "YouTube Studio → İçerikler → Orijinali indir.";
+"import.step2" = "Dosyayı Files uygulamasına veya iCloud Drive'a kaydet.";
+"import.step3" = "Buradan seç; uygulama kütüphanene eklesin.";
+"import.choose" = "Dosya seç";
+"import.importing" = "İçe aktarılıyor";
+"import.added" = "%d eklendi";
+"import.failed" = "%d hata";
+
+/* Çalar */
+"player.nowPlaying" = "ŞİMDİ ÇALIYOR";
+"player.noTrack" = "Şarkı seçilmedi";
+"player.addToPlaylist" = "Çalma listesine ekle";
+"player.queue" = "Sıradaki";
+"player.sleep" = "Uyku zamanlayıcısı";
+"player.sleep.off" = "Kapalı";
+"player.sleep.15" = "15 dakika";
+"player.sleep.30" = "30 dakika";
+"player.sleep.45" = "45 dakika";
+"player.sleep.60" = "60 dakika";
+"player.sleep.endOfTrack" = "Şarkı sonunda";
+"player.sleep.cancel" = "Zamanlayıcıyı kapat";
+"player.sleep.remaining" = "%@ kaldı";
+
+/* Kuyruk */
+"queue.title" = "Sıradaki";
+"queue.now" = "Şimdi çalıyor";
+"queue.empty" = "Kuyruk boş.";
+
+/* Ayarlar */
+"settings.title" = "Ayarlar";
+"settings.library" = "Kitaplık";
+"settings.songs" = "Şarkı";
+"settings.playlists" = "Çalma listesi";
+"settings.totalDuration" = "Toplam süre";
+"settings.storage" = "Depolama";
+"settings.import" = "İçe aktarma";
+"settings.importBody" = "Kendi yüklediğin şarkıları YouTube Studio'dan orijinal dosya olarak indir, Files'a kaydet ve uygulamada Müzik ekle ile seç. Uygulama dosyayı kendi kütüphanesine kopyalar.";
+"settings.privacy" = "Gizlilik";
+"settings.privacyBody" = "Corew hiçbir veri toplamaz, hesap istemez ve müziklerini hiçbir sunucuya göndermez. Her şey cihazında kalır.";
+"settings.playback" = "Oynatma";
+"settings.sleep" = "Uyku zamanlayıcısı";
+"settings.sleepBody" = "Belirli bir süre sonra çalmayı durdur.";
+"settings.language" = "Dil";
+"settings.languageBody" = "Arayüz dilini seç. Sistem seçeneği iPhone dilini takip eder.";
+"settings.language.system" = "Sistem";
+"settings.language.turkish" = "Türkçe";
+"settings.language.english" = "English";
+"settings.language.russian" = "Русский";
+"settings.about" = "Hakkında";
+"settings.version" = "Sürüm";
+"settings.tagline" = "Corew · yerel, reklamsız, çevrimdışı müzik çalar.";
+"settings.reset" = "Kitaplığı sıfırla";
+"settings.resetConfirm" = "Tüm şarkılar ve çalma listeleri silinsin mi?";
+
+/* Metadata */
+"metadata.unknownArtist" = "Bilinmeyen Sanatçı";
+"metadata.unknownAlbum" = "Bilinmeyen Albüm";

@@ -79,6 +79,8 @@ struct PlaylistCard: View {
     let playlist: Playlist
     let tracks: [Track]
 
+    @ObservedObject private var loc = LocalizationManager.shared
+
     var body: some View {
         NavigationLink(destination: PlaylistDetailView(playlistID: playlist.id)) {
             ZStack(alignment: .bottomLeading) {
@@ -104,7 +106,7 @@ struct PlaylistCard: View {
                         .font(.system(size: 14, weight: .bold))
                         .foregroundColor(.white)
                         .lineLimit(2)
-                    Text("\(tracks.count) şarkı")
+                    Text(loc.songs(tracks.count))
                         .font(.system(size: 10, weight: .medium))
                         .foregroundColor(Theme.silverDim)
                 }
@@ -124,6 +126,8 @@ struct PlaylistCard: View {
 struct ArtistRow: View {
     let artist: ArtistGroup
 
+    @ObservedObject private var loc = LocalizationManager.shared
+
     var body: some View {
         NavigationLink(destination: ArtistDetailView(artist: artist)) {
             HStack(spacing: 12) {
@@ -134,7 +138,7 @@ struct ArtistRow: View {
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundColor(.white)
                         .lineLimit(1)
-                    Text("\(artist.tracks.count) şarkı")
+                    Text(loc.songs(artist.tracks.count))
                         .font(.system(size: 11, weight: .medium))
                         .foregroundColor(Theme.silverDim)
                 }
@@ -215,6 +219,8 @@ struct BrowseCard: View {
 struct EmptyLibraryView: View {
     let action: () -> Void
 
+    @ObservedObject private var loc = LocalizationManager.shared
+
     var body: some View {
         VStack(spacing: 16) {
             ZStack {
@@ -227,10 +233,10 @@ struct EmptyLibraryView: View {
             }
 
             VStack(spacing: 6) {
-                Text("Kitaplığın boş")
+                Text(loc.t("empty.title"))
                     .font(.system(size: 20, weight: .bold))
                     .foregroundColor(.white)
-                Text("Kendi müzik dosyalarını ekle, çevrimdışı dinle.")
+                Text(loc.t("empty.subtitle"))
                     .font(.system(size: 13, weight: .medium))
                     .foregroundColor(Theme.silverDim)
                     .multilineTextAlignment(.center)
@@ -239,7 +245,7 @@ struct EmptyLibraryView: View {
             Button(action: action) {
                 HStack(spacing: 8) {
                     Image(systemName: "plus")
-                    Text("Müzik ekle")
+                    Text(loc.t("empty.add"))
                 }
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundColor(Theme.background)

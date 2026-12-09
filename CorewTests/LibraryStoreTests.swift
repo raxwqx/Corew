@@ -128,10 +128,75 @@ final class LibraryStoreTests: XCTestCase {
         XCTAssertEqual(neon?.tracks.count, 2)
     }
 
+    func testMostPlayedSortsByPlayCount() {
+        let first = makeTrack(title: "A")
+        let second = makeTrack(title: "B")
+        let third = makeTrack(title: "C")
+        store.addTrack(first)
+        store.addTrack(second)
+        store.addTrack(third)
+
+        store.markPlayed(first)
+        store.markPlayed(second)
+        store.markPlayed(second)
+        store.markPlayed(third)
+        store.markPlayed(third)
+        store.markPlayed(third)
+
+        XCTAssertEqual(store.mostPlayed.map(\.title), ["C", "B", "A"])
+        XCTAssertEqual(store.mostPlayed.first?.playCount, 3)
+        XCTAssertEqual(store.mostPlayed.count, 3)
+    }
+
+    func testMarkPlayedRecordsHistory() throws {
+        let track = makeTrack()
+        store.addTrack(track)
+        XCTAssertNil(store.tracks.first?.lastPlayedAt)
+
+        store.markPlayed(track)
+
+        XCTAssertEqual(store.tracks.first?.playCount, 1)
+        XCTAssertNotNil(store.tracks.first?.lastPlayedAt)
+    }
+
+    func testLoadsLegacySnapshotWithoutPlayHistory() throws {
+        let id = UUID().uuidString
+        let legacy = """
+        {
+          "version": 1,
+          "tracks": [
+            {
+              "id": "\(id)",
+              "title": "Eski",
+              "artist": "Sanatçı",
+              "album": "Albüm",
+              "duration": 120,
+              "fileName": "old.m4a",
+              "addedAt": "2024-01-01T00:00:00Z",
+              "isFavorite": true
+            }
+          ],
+          "playlists": []
+        }
+        """
+        try Data(legacy.utf8).write(to: snapshotURL)
+
+        let reloaded = LibraryStore(snapshotURL: snapshotURL)
+
+        XCTAssertEqual(reloaded.tracks.count, 1)
+        XCTAssertEqual(reloaded.tracks.first?.title, "Eski")
+        XCTAssertEqual(reloaded.tracks.first?.playCount, 0)
+        XCTAssertNil(reloaded.tracks.first?.lastPlayedAt)
+        XCTAssertTrue(reloaded.tracks.first?.isFavorite == true)
+    }
+
     func testTimeFormatting() {
         XCTAssertEqual(TimeFormat.clock(0), "0:00")
         XCTAssertEqual(TimeFormat.clock(65), "1:05")
         XCTAssertEqual(TimeFormat.clock(3725), "1:02:05")
-        XCTAssertEqual(TimeFormat.total(3600), "1 sa 0 dk")
+
+        let turkish = LocalizationManager(language: .turkish)
+        XCTAssertEqual(TimeFormat.total(3600, turkish), "1 sa 0 dk")
+        XCTAssertEqual(TimeFormat.total(120, turkish), "2 dk")
     }
 }

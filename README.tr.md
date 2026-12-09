@@ -43,15 +43,33 @@ Katalog yok, giriş ekranı yok, öneri motoru yok, analiz yok. Uygulamada **hi�
 bulunmaz**. Kitaplığın uygulamanın Belgeler klasöründeki bir JSON dosyasında yaşar ve
 cihazdan hiç ayrılmaz.
 
-> **Durum:** `0.1.0` — günlük çevrimdışı dinleme için özellikleri tamam; her push'ta
-> derleniyor ve test ediliyor. Ücretsiz Apple ID ile yükleme, imzanın **7 günde bir**
-> yenilenmesi gerektiği anlamına gelir.
+> **Durum:** `0.2.0` — günlük çevrimdışı dinleme için hazır; artık ayarlar sekmesi,
+> üç dilli arayüz (Türkçe · English · Русский), uyku zamanlayıcısı, kuyruk görünümü ve
+> sık çalınanlar rafı var. Her push'ta derleniyor ve test ediliyor. Ücretsiz Apple ID ile
+> yükleme, imzanın **7 günde bir** yenilenmesi gerektiği anlamına gelir.
+
+## 0.2.0'da yeni neler var?
+
+- **Ayarlar sekmesi** — dil, uyku zamanlayıcısı, kitaplık istatistikleri, içe aktarma
+  rehberi, gizlilik ve kitaplık sıfırlama tek yerde.
+- **Türkçe · English · Русский** — arayüzün tamamı yerelleştirildi; İngilizce ve Rusça
+  çoğul biçimler doğru. *Sistem* iPhone dilini takip eder, dil uygulama içinden anında
+  değişir.
+- **Uyku zamanlayıcısı** — 15, 30, 45 veya 60 dakika sonra ya da şarkı bitince çalmayı
+  durdurur. Hem çalar menüsünden hem Ayarlar'dan kullanılabilir.
+- **Kuyruk görünümü** — sıradaki şarkıları gör, herhangi birine dokunup ona geç.
+- **Sık çalınanlar** — Corew artık çalma sayılarını kaydeder ve Ana Sayfa'da bir
+  *Sık çalınanlar* rafı gösterir.
+- **Yağ gibi geçişler** — kayan metalik sekme hapı, eşleşen geometri filtre vurgusu;
+  sekmeler, arama durumları ve kitaplık filtreleri arasında yumuşak geçişler.
 
 ## İçindekiler
 
+- [0.2.0'da yeni neler var?](#020da-yeni-neler-var)
 - [Neden Corew?](#neden-corew)
 - [Ekran görüntüleri](#ekran-görüntüleri)
 - [Özellikler](#özellikler)
+- [Diller](#diller)
 - [Tasarım dili](#tasarım-dili)
 - [Nasıl çalışır?](#nasıl-çalışır)
 - [Gereksinimler](#gereksinimler)
@@ -101,6 +119,12 @@ deposu, tek bir AVPlayer sarmalayıcısı ve tek bir içe aktarma hattından olu
 | <img src="docs/screenshots/library.png" width="230" alt="Kitaplık ekranı"> | <img src="docs/screenshots/import.png" width="230" alt="İçe aktarma ekranı"> | <img src="docs/screenshots/results.png" width="230" alt="Arama sonuçları"> |
 | Şarkılar, albümler, sanatçılar ve çalma listeleri tek ekranda. | YouTube Studio'dan cihaza üç adımlı rehber. | Başlık, sanatçı veya albüme göre anında sonuç. |
 
+<p align="center">
+  <img src="docs/screenshots/settings.png" width="230" alt="Dil seçici içeren Ayarlar ekranı">
+  <br/>
+  <sub><b>Ayarlar</b> — dil, uyku zamanlayıcısı, kitaplık istatistikleri ve gizlilik bir arada.</sub>
+</p>
+
 ## Özellikler
 
 ### Dinleme
@@ -111,6 +135,8 @@ deposu, tek bir AVPlayer sarmalayıcısı ve tek bir içe aktarma hattından olu
 - **Kilit ekranı ve Kontrol Merkezi** — kapak, başlık, sanatçı, süre ve uzaktan komutlar
   `MPNowPlayingInfoCenter` üzerinden yayınlanır.
 - **Mini çalar** — her sekmede seninle gelir; dokununca tam ekran çalara açılır.
+- **Kuyruk görünümü** — sıradaki şarkıları gör ve herhangi birine atla.
+- **Uyku zamanlayıcısı** — 15/30/45/60 dakika sonra veya şarkı bitince duraklat.
 - **Sarma** — canlı gümüş topuz ve eş aralıklı (monospaced) süre etiketleri.
 - **Videoyu tanıyan oynatma** — indirilen MP4/MOV dosyasının sesi içe aktarma sırasında
   `.m4a` olarak çıkarılır ve çalınır.
@@ -124,8 +150,10 @@ deposu, tek bir AVPlayer sarmalayıcısı ve tek bir içe aktarma hattından olu
 - **Şarkılar, albümler, sanatçılar ve çalma listeleri** otomatik gruplanır.
 - **Favoriler** — uygulama kapanıp açılsa da kalıcı.
 - **Çalma listeleri** — oluştur, yeniden adlandır, sil, şarkı ekle ve çıkar.
+- **Sık çalınanlar** — çalma sayıları ve kendi dinleme geçmişinden Ana Sayfa rafı.
 - **Yerel arama** — başlık, sanatçı ve albümde büyük/küçük harf duyarsız.
-- **Depolama paneli** — Ayarlar'da şarkı sayısı, liste sayısı, toplam süre ve disk kullanımı.
+- **Ayarlar sekmesi** — dil, uyku zamanlayıcısı, şarkı/liste sayısı, toplam süre, disk
+  kullanımı, içe aktarma rehberi, gizlilik notları ve kitaplık sıfırlama.
 - **Kitaplığı sıfırla** — kopyalanan dosyaları, kapakları ve JSON anlık görüntüsünü siler.
 
 ### Mühendislik
@@ -135,10 +163,25 @@ deposu, tek bir AVPlayer sarmalayıcısı ve tek bir içe aktarma hattından olu
 - **XcodeGen** — `.xcodeproj` dosyası `project.yml`'den üretilir; birleştirmelerde
   `project.pbxproj` kavgası yaşanmaz.
 - **GitHub Actions CI** — her push'ta iPhone 16 simülatöründe testler ve imzasız IPA.
-- **Ekran görüntüsü otomasyonu** — demo modu kurgusal şarkılar ekler ve Mac olmadan altı
-  ekranı yakalar.
-- **11 birim testi** — kalıcılık, arama, albümler, favoriler ve çalma listeleri.
+- **Ekran görüntüsü otomasyonu** — demo modu kurgusal şarkılar ekler ve Mac olmadan
+  ekranları yakalar.
+- **14 birim testi** — kalıcılık, arama, albümler, favoriler, çalma listeleri, dinleme
+  geçmişi ve biçimlendirme.
 - **Üçüncü taraf bağımlılık yok** — yalnızca SwiftUI, AVFoundation, MediaPlayer ve UIKit.
+
+## Diller
+
+Arayüz üç dilde gelir ve iPhone'u otomatik takip edebilir:
+
+| Dil | Kod | Notlar |
+| --- | :---: | --- |
+| Türkçe | `tr` | Varsayılan geliştirme dili; sayılardan sonra çoğul eki yok |
+| English | `en` | Tekil/çoğul biçimler (“1 song”, “12 songs”) |
+| Русский | `ru` | Tam Rusça çoğul kuralları (трек · трека · треков) |
+| Sistem | — | iPhone dilini takip eder, bulunamazsa İngilizceye düşer |
+
+**Ayarlar → Dil / Language** bölümünden değiştir. Değişiklik anında uygulanır — yeniden
+başlatma, yeniden yükleme veya oynatmanın kesilmesi yok.
 
 ## Tasarım dili
 
@@ -169,8 +212,10 @@ büyük harfli mikro etiketler hassas bir cihaz hissi için geniş harf aralığ
 
 **Hareket.** Düğmeler basıldığında `0.96` ölçeğine küçülür ve hafifçe solar, taşıma
 kontrollerine hafif dokunsal geri bildirim eşlik eder, kapak görseli tam ekran çalarda
-arkasına renk uyumlu bulanık bir ışıma bırakır. Metalik geçiş dört gümüş duraktan
-katmanlanır; asla düz gri değildir.
+arkasına renk uyumlu bulanık bir ışıma bırakır. Sekmeler ve kitaplık filtreleri seçimler
+arasında kayan eşleşen geometrili metalik bir hap kullanır; sayfa, arama ve filtre
+geçişleri hafif bir ölçekle birlikte yumuşakça çapraz solar. Metalik geçiş dört gümüş
+duraktan katmanlanır; asla düz gri değildir.
 
 ## Nasıl çalışır?
 
@@ -261,8 +306,8 @@ xcodebuild \
 
 | İş akışı | Tetikleyici | Çıktı |
 | --- | --- | --- |
-| [`ios.yml`](.github/workflows/ios.yml) | push, pull request, manuel | iPhone 16 simülatöründe 11 test, imzasız IPA derlemesi, `Corew-unsigned-ipa` yüklemesi |
-| [`screenshot.yml`](.github/workflows/screenshot.yml) | manuel | Uygulamayı derler, demo kitaplığını açar ve altı ekranı `corew-screenshots` olarak yakalar |
+| [`ios.yml`](.github/workflows/ios.yml) | push, pull request, manuel | iPhone 16 simülatöründe 14 test, imzasız IPA derlemesi, `Corew-unsigned-ipa` yüklemesi |
+| [`screenshot.yml`](.github/workflows/screenshot.yml) | manuel | Uygulamayı derler, demo kitaplığını açar ve ekranları `corew-screenshots` olarak yakalar |
 
 Son IPA'yı indirmek için:
 
@@ -352,11 +397,12 @@ Corew/
   App/            Giriş noktası, kök sekmeler, yönlendirici, mini çalar
   Models/         Track, Playlist, AlbumGroup, ArtistGroup, anlık görüntü
   Services/       LibraryStore, ImportService, MetadataReader, PlayerEngine,
-                  ArtworkCache, LibraryPaths, DemoMode
-  Theme/          Renkler, metalik geçişler, ortak düğme stili, biçimlendirme
+                  ArtworkCache, LibraryPaths, LocalizationManager, DemoMode
+  Theme/          Renkler, metalik geçişler, hareket, ortak düğme stili, biçimlendirme
   Views/          Ana sayfa, arama, kitaplık, koleksiyon ve detay ekranları,
-                  çalar, içe aktarma sayfası, ayarlar
-  Resources/      Info.plist, varlık kataloğu, uygulama simgesi
+                  çalar, kuyruk, içe aktarma sayfası, ayarlar
+  Resources/      Info.plist, varlık kataloğu, uygulama simgesi,
+                  tr/en/ru Localizable.strings
 CorewTests/       Kitaplık deposu için XCTest paketi
 docs/
   INSTALL.md      Adım adım yükleme ve YouTube dışa aktarma rehberi
@@ -372,7 +418,7 @@ project.yml       XcodeGen proje tanımı
 
 ## Testler
 
-`CorewTests/LibraryStoreTests.swift` her push'ta çalışan 11 test içerir:
+`CorewTests/LibraryStoreTests.swift` her push'ta çalışan 14 test içerir:
 
 - şarkı ekleme, kalıcılaştırma ve yeniden yükleme;
 - favori açma/kapatma ve sıralama;
@@ -380,7 +426,9 @@ project.yml       XcodeGen proje tanımı
 - albüm gruplama;
 - başlık, sanatçı ve albümde büyük/küçük harf duyarsız arama;
 - şarkı silmenin çalma listesi bağlantılarını temizlemesi;
-- boş kitaplık davranışı ve süre biçimlendirme.
+- sık çalınanlar sıralaması ve dinleme geçmişi zaman damgaları;
+- çalma geçmişi olmayan 0.1.0 anlık görüntüsünün yükseltilmesi;
+- boş kitaplık davranışı ve yerelleştirilmiş süre biçimlendirme.
 
 ```bash
 xcodebuild \
@@ -399,11 +447,13 @@ xcodebuild \
 | ✅ | Dosyalar'dan içe aktarma, metadata ve kapak çıkarma |
 | ✅ | Oynatma kuyruğu, karıştır, tekrarla, arka plan sesi, kilit ekranı kontrolleri |
 | ✅ | Çalma listeleri, favoriler, albümler, sanatçılar ve yerel arama |
+| ✅ | Türkçe / English / Русский arayüz ve anında dil değişimi |
+| ✅ | Uyku zamanlayıcısı ve kitaplık paneliyle ayarlar sekmesi |
+| ✅ | Kuyruk görünümü ve sık çalınanlar rafı |
 | ✅ | Demo modu ve otomatik ekran görüntüsü yakalama |
 | ✅ | GitHub Actions testleri ve imzasız IPA |
 | 🔜 | Kuyruğu sürükleyerek sıralama |
-| 🔜 | Uyku zamanlayıcısı ve ekolayzer |
-| 🔜 | İngilizce/Türkçe arayüz yerelleştirmesi |
+| 🔜 | Ekolayzer ve oynatma hızı |
 | 🔜 | Dosyalar klasöründen içe aktarma sayfası olmadan aktarım |
 | 💡 | Kayıpsız kapak önbelleği ve daha akıllı derleme gruplama |
 
@@ -451,10 +501,18 @@ Evet, iOS 11+ üzerinde AVFoundation aracılığıyla. OGG/Vorbis ve WebM/Opus d
 </details>
 
 <details>
-<summary><strong>Arayüz neden Türkçe?</strong></summary>
+<summary><strong>Uygulama dilini değiştirebilir miyim?</strong></summary>
 
-İlk sürüm Türkçe konuşan bir dinleyici için hazırlandı. Metinler düz SwiftUI yazılarıdır ve
-mimariye dokunmadan yerelleştirilebilir.
+Evet. **Ayarlar → Dil / Language** bölümünden *Sistem*, *Türkçe*, *English* veya *Русский*
+seç. *Sistem* iPhone dilini takip eder; açık seçimler uygulamayı yeniden başlatmadan ve
+oynatmayı kesmeden anında uygulanır.
+</details>
+
+<details>
+<summary><strong>Uyku zamanlayıcısı arka planda çalışır mı?</strong></summary>
+
+Evet. Uygulama arka plandayken veya ekran kilitliyken hem oynatma hem zamanlayıcı çalışmaya
+devam eder; süre bitince oynatma duraklar.
 </details>
 
 <details>
@@ -488,7 +546,8 @@ koru:
 - **Testli** — PR açmadan önce XCTest paketini çalıştır.
 - **Tutarlı** — mevcut SwiftUI yapısını, adlandırmayı ve metalik temayı izle.
 
-Görsel değişikliklerde **Screenshot** iş akışını çalıştır ve altı ekranı karşılaştır.
+Görsel değişikliklerde **Screenshot** iş akışını çalıştır ve yakalanan tüm ekranları
+karşılaştır.
 
 ## Lisans
 

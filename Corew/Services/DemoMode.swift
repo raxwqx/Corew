@@ -69,6 +69,15 @@ enum DemoMode {
             guard store.tracks.indices.contains(index) else { return }
             store.toggleFavorite(store.tracks[index])
         }
+
+        // Give the demo library a believable listening history so the
+        // “Most played” shelf is not empty on the marketing screenshots.
+        let plays = [5, 3, 7, 1, 4, 2, 6, 2]
+        for (index, count) in plays.enumerated() where added.indices.contains(index) {
+            for _ in 0..<count {
+                store.markPlayed(added[index])
+            }
+        }
     }
 
     static func preparePlayerIfNeeded(

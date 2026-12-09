@@ -1,0 +1,165 @@
+/* Вкладки */
+"tab.home" = "Главная";
+"tab.search" = "Поиск";
+"tab.library" = "Медиа";
+"tab.settings" = "Настройки";
+
+/* Фильтры медиатеки */
+"library.filter.songs" = "Треки";
+"library.filter.albums" = "Альбомы";
+"library.filter.artists" = "Исполнители";
+"library.filter.playlists" = "Плейлисты";
+
+/* Приветствие */
+"greeting.morning" = "Доброе утро";
+"greeting.afternoon" = "Добрый день";
+"greeting.evening" = "Добрый вечер";
+
+/* Главная */
+"home.favorites" = "Избранное";
+"home.recent" = "Недавно добавленные";
+"home.allSongs" = "Все треки";
+"home.albums" = "Альбомы";
+"home.mostPlayed" = "Часто играет";
+"home.section.recent" = "Недавно добавленные";
+"home.section.playlists" = "Плейлисты";
+"home.section.albums" = "Альбомы";
+"home.action.all" = "Все";
+
+/* Общее */
+"common.play" = "Играть";
+"common.cancel" = "Отмена";
+"common.create" = "Создать";
+"common.save" = "Сохранить";
+"common.delete" = "Удалить";
+"common.done" = "Готово";
+"common.close" = "Закрыть";
+
+/* Количество */
+"count.songs.one" = "%d трек";
+"count.songs.few" = "%d трека";
+"count.songs.many" = "%d треков";
+"count.albums.one" = "%d альбом";
+"count.albums.few" = "%d альбома";
+"count.albums.many" = "%d альбомов";
+"count.artists.one" = "%d исполнитель";
+"count.artists.few" = "%d исполнителя";
+"count.artists.many" = "%d исполнителей";
+"count.playlists.one" = "%d плейлист";
+"count.playlists.few" = "%d плейлиста";
+"count.playlists.many" = "%d плейлистов";
+"count.results.one" = "%d результат";
+"count.results.few" = "%d результата";
+"count.results.many" = "%d результатов";
+
+/* Длительность */
+"time.minutes" = "%d мин";
+"time.hoursMinutes" = "%d ч %d мин";
+
+/* Поиск */
+"search.title" = "Поиск";
+"search.placeholder" = "Трек, исполнитель или альбом";
+"search.browse" = "Откройте для себя";
+"search.noResults" = "Ничего не найдено";
+"search.noResultsHint" = "Попробуйте другое название, исполнителя или альбом.";
+
+/* Медиатека */
+"library.title" = "Медиатека";
+"library.empty.albums" = "Пока нет альбомов";
+"library.empty.artists" = "Пока нет исполнителей";
+"library.empty.playlists" = "Пока нет плейлистов";
+"library.createPlaylist" = "Создать плейлист";
+
+/* Новый плейлист */
+"newPlaylist.title" = "Новый плейлист";
+"newPlaylist.hint" = "Создайте новый плейлист.";
+"newPlaylist.placeholder" = "Например, Ночная поездка";
+
+/* Коллекция */
+"collection.empty" = "Здесь пока нет треков.";
+
+/* Пустая медиатека */
+"empty.title" = "Медиатека пуста";
+"empty.subtitle" = "Добавьте свои файлы и слушайте офлайн.";
+"empty.add" = "Добавить музыку";
+
+/* Плейлист */
+"playlist.notFound" = "Плейлист не найден.";
+"playlist.defaultName" = "Плейлист";
+"playlist.rename" = "Переименовать";
+"playlist.delete" = "Удалить плейлист";
+"playlist.deleteConfirm" = "Удалить плейлист?";
+"playlist.empty" = "Этот плейлист пуст.";
+"playlist.addHint" = "Добавьте треки из медиатеки.";
+"playlist.addSongs" = "Добавить треки";
+"playlist.removeFrom" = "Убрать из плейлиста";
+"playlist.addTracks.title" = "Добавить треки";
+"playlist.addTracks.search" = "Поиск треков";
+"playlist.rename.title" = "Переименовать";
+"playlist.rename.placeholder" = "Название плейлиста";
+
+/* Трек */
+"track.addFavorite" = "В избранное";
+"track.removeFavorite" = "Убрать из избранного";
+
+/* Импорт */
+"import.title" = "Добавить музыку";
+"import.header" = "Импортируйте свою музыку";
+"import.subtitle" = "Аудиофайлы копируются в медиатеку; из видео извлекается только звук, воспроизведение работает без интернета.";
+"import.step1" = "YouTube Studio → Контент → Скачать оригинал.";
+"import.step2" = "Сохраните файл в Файлы или iCloud Drive.";
+"import.step3" = "Выберите его здесь — и он появится в медиатеке.";
+"import.choose" = "Выбрать файл";
+"import.importing" = "Импорт";
+"import.added" = "Добавлено: %d";
+"import.failed" = "Ошибок: %d";
+
+/* Плеер */
+"player.nowPlaying" = "СЕЙЧАС ИГРАЕТ";
+"player.noTrack" = "Трек не выбран";
+"player.addToPlaylist" = "Добавить в плейлист";
+"player.queue" = "Очередь";
+"player.sleep" = "Таймер сна";
+"player.sleep.off" = "Выкл.";
+"player.sleep.15" = "15 минут";
+"player.sleep.30" = "30 минут";
+"player.sleep.45" = "45 минут";
+"player.sleep.60" = "60 минут";
+"player.sleep.endOfTrack" = "После трека";
+"player.sleep.cancel" = "Отключить таймер";
+"player.sleep.remaining" = "Осталось %@";
+
+/* Очередь */
+"queue.title" = "Очередь";
+"queue.now" = "Сейчас играет";
+"queue.empty" = "Очередь пуста.";
+
+/* Настройки */
+"settings.title" = "Настройки";
+"settings.library" = "Медиатека";
+"settings.songs" = "Треки";
+"settings.playlists" = "Плейлисты";
+"settings.totalDuration" = "Общая длительность";
+"settings.storage" = "Хранилище";
+"settings.import" = "Импорт";
+"settings.importBody" = "Скачайте свои загрузки из YouTube Studio как оригинальные файлы, сохраните в Файлы и выберите «Добавить музыку». Приложение скопирует файл в свою медиатеку.";
+"settings.privacy" = "Конфиденциальность";
+"settings.privacyBody" = "Corew не собирает данные, не требует аккаунт и не отправляет музыку на серверы. Всё остаётся на устройстве.";
+"settings.playback" = "Воспроизведение";
+"settings.sleep" = "Таймер сна";
+"settings.sleepBody" = "Остановить воспроизведение через заданное время.";
+"settings.language" = "Язык";
+"settings.languageBody" = "Выберите язык интерфейса. «Система» следует языку iPhone.";
+"settings.language.system" = "Система";
+"settings.language.turkish" = "Türkçe";
+"settings.language.english" = "English";
+"settings.language.russian" = "Русский";
+"settings.about" = "О приложении";
+"settings.version" = "Версия";
+"settings.tagline" = "Corew · локальный музыкальный плеер без рекламы и интернета.";
+"settings.reset" = "Сбросить медиатеку";
+"settings.resetConfirm" = "Удалить все треки и плейлисты?";
+
+/* Метаданные */
+"metadata.unknownArtist" = "Неизвестный исполнитель";
+"metadata.unknownAlbum" = "Неизвестный альбом";

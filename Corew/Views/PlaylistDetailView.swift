@@ -5,6 +5,7 @@ struct PlaylistDetailView: View {
 
     @EnvironmentObject private var store: LibraryStore
     @EnvironmentObject private var player: PlayerEngine
+    @ObservedObject private var loc = LocalizationManager.shared
     @Environment(\.dismiss) private var dismiss
 
     @State private var showAddTracks = false
@@ -24,14 +25,14 @@ struct PlaylistDetailView: View {
             if let playlist {
                 content(playlist)
             } else {
-                Text("Çalma listesi bulunamadı.")
+                Text(loc.t("playlist.notFound"))
                     .font(.system(size: 13, weight: .medium))
                     .foregroundColor(Theme.silverDim)
                     .onAppear { dismiss() }
             }
         }
         .background(MetallicBackground())
-        .navigationTitle(playlist?.name ?? "Çalma Listesi")
+        .navigationTitle(playlist?.name ?? loc.t("playlist.defaultName"))
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarHidden(false)
         .toolbar {
@@ -40,13 +41,13 @@ struct PlaylistDetailView: View {
                     Button {
                         showRename = true
                     } label: {
-                        Label("Yeniden adlandır", systemImage: "pencil")
+                        Label(loc.t("playlist.rename"), systemImage: "pencil")
                     }
 
                     Button(role: .destructive) {
                         showDeleteConfirm = true
                     } label: {
-                        Label("Çalma listesini sil", systemImage: "trash")
+                        Label(loc.t("playlist.delete"), systemImage: "trash")
                     }
                 } label: {
                     Image(systemName: "ellipsis.circle")
@@ -63,17 +64,17 @@ struct PlaylistDetailView: View {
                 .environmentObject(store)
         }
         .confirmationDialog(
-            "Çalma listesi silinsin mi?",
+            loc.t("playlist.deleteConfirm"),
             isPresented: $showDeleteConfirm,
             titleVisibility: .visible
         ) {
-            Button("Sil", role: .destructive) {
+            Button(loc.t("common.delete"), role: .destructive) {
                 if let playlist {
                     store.deletePlaylist(playlist)
                     dismiss()
                 }
             }
-            Button("Vazgeç", role: .cancel) {}
+            Button(loc.t("common.cancel"), role: .cancel) {}
         }
     }
 
@@ -84,16 +85,16 @@ struct PlaylistDetailView: View {
 
                 if tracks.isEmpty {
                     VStack(spacing: 12) {
-                        Text("Bu liste boş.")
+                        Text(loc.t("playlist.empty"))
                             .font(.system(size: 15, weight: .semibold))
                             .foregroundColor(.white)
-                        Text("Kitaplığından şarkı ekle.")
+                        Text(loc.t("playlist.addHint"))
                             .font(.system(size: 12, weight: .medium))
                             .foregroundColor(Theme.silverDim)
                         Button {
                             showAddTracks = true
                         } label: {
-                            Label("Şarkı ekle", systemImage: "plus")
+                            Label(loc.t("playlist.addSongs"), systemImage: "plus")
                                 .font(.system(size: 12, weight: .semibold))
                                 .foregroundColor(Theme.background)
                                 .padding(.horizontal, 16)
@@ -112,7 +113,7 @@ struct PlaylistDetailView: View {
                                     Button(role: .destructive) {
                                         store.remove(track: track, from: playlist)
                                     } label: {
-                                        Label("Listeden çıkar", systemImage: "minus.circle")
+                                        Label(loc.t("playlist.removeFrom"), systemImage: "minus.circle")
                                     }
                                 }
                         }
@@ -135,7 +136,7 @@ struct PlaylistDetailView: View {
                     .foregroundColor(.white)
                     .lineLimit(2)
 
-                Text("\(tracks.count) şarkı · \(TimeFormat.total(tracks.reduce(0) { $0 + $1.duration }))")
+                Text("\(loc.songs(tracks.count)) · \(TimeFormat.total(tracks.reduce(0) { $0 + $1.duration }))")
                     .font(.system(size: 10, weight: .medium))
                     .foregroundColor(Theme.silverDim)
 
@@ -148,7 +149,7 @@ struct PlaylistDetailView: View {
                     } label: {
                         HStack(spacing: 6) {
                             Image(systemName: "play.fill")
-                            Text("Çal")
+                            Text(loc.t("common.play"))
                         }
                         .font(.system(size: 12, weight: .bold))
                         .foregroundColor(Theme.background)
@@ -183,6 +184,7 @@ struct AddTracksView: View {
     let playlistID: UUID
 
     @EnvironmentObject private var store: LibraryStore
+    @ObservedObject private var loc = LocalizationManager.shared
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
 
@@ -235,12 +237,12 @@ struct AddTracksView: View {
             }
             .listStyle(.plain)
             .scrollContentBackgroundHiddenCompat()
-            .searchable(text: $query, prompt: "Şarkı ara")
-            .navigationTitle("Şarkı ekle")
+            .searchable(text: $query, prompt: loc.t("playlist.addTracks.search"))
+            .navigationTitle(loc.t("playlist.addTracks.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Bitti") { dismiss() }
+                    Button(loc.t("common.done")) { dismiss() }
                 }
             }
         }
@@ -265,13 +267,14 @@ struct RenamePlaylistSheet: View {
     let playlistID: UUID
 
     @EnvironmentObject private var store: LibraryStore
+    @ObservedObject private var loc = LocalizationManager.shared
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
 
     var body: some View {
         NavigationView {
             VStack(alignment: .leading, spacing: 16) {
-                TextField("Çalma listesi adı", text: $name)
+                TextField(loc.t("playlist.rename.placeholder"), text: $name)
                     .font(.system(size: 15, weight: .medium))
                     .foregroundColor(.white)
                     .padding(14)
@@ -288,14 +291,14 @@ struct RenamePlaylistSheet: View {
             }
             .padding(20)
             .background(MetallicBackground())
-            .navigationTitle("Yeniden adlandır")
+            .navigationTitle(loc.t("playlist.rename.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Vazgeç") { dismiss() }
+                    Button(loc.t("common.cancel")) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Kaydet") {
+                    Button(loc.t("common.save")) {
                         if let playlist = store.playlist(with: playlistID) {
                             store.renamePlaylist(playlist, to: name)
                         }

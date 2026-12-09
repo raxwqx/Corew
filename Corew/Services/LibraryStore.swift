@@ -24,6 +24,17 @@ final class LibraryStore: ObservableObject {
         tracks.sorted { $0.addedAt > $1.addedAt }
     }
 
+    var mostPlayed: [Track] {
+        tracks
+            .filter { $0.playCount > 0 }
+            .sorted {
+                if $0.playCount == $1.playCount {
+                    return ($0.lastPlayedAt ?? .distantPast) > ($1.lastPlayedAt ?? .distantPast)
+                }
+                return $0.playCount > $1.playCount
+            }
+    }
+
     var recentAlbums: [AlbumGroup] {
         albums.sorted { $0.newest > $1.newest }
     }
@@ -36,8 +47,8 @@ final class LibraryStore: ObservableObject {
             }
             return AlbumGroup(
                 id: key,
-                title: sorted.first?.album ?? "Bilinmeyen Albüm",
-                artist: sorted.first?.artist ?? "Bilinmeyen Sanatçı",
+                title: sorted.first?.album ?? LocalizationManager.shared.t("metadata.unknownAlbum"),
+                artist: sorted.first?.artist ?? LocalizationManager.shared.t("metadata.unknownArtist"),
                 tracks: sorted
             )
         }

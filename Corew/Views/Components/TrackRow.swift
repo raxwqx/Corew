@@ -6,6 +6,7 @@ struct TrackRow: View {
 
     @EnvironmentObject private var store: LibraryStore
     @EnvironmentObject private var player: PlayerEngine
+    @ObservedObject private var loc = LocalizationManager.shared
 
     private var isCurrent: Bool {
         player.currentTrack?.id == track.id
@@ -73,7 +74,7 @@ struct TrackRow: View {
                 store.toggleFavorite(track)
             } label: {
                 Label(
-                    track.isFavorite ? "Favorilerden çıkar" : "Favorilere ekle",
+                    track.isFavorite ? loc.t("track.removeFavorite") : loc.t("track.addFavorite"),
                     systemImage: track.isFavorite ? "heart.slash" : "heart"
                 )
             }
@@ -81,7 +82,7 @@ struct TrackRow: View {
             Button(role: .destructive) {
                 store.removeTrack(track)
             } label: {
-                Label("Sil", systemImage: "trash")
+                Label(loc.t("common.delete"), systemImage: "trash")
             }
         }
     }

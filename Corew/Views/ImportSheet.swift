@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 struct ImportSheet: View {
     @EnvironmentObject private var store: LibraryStore
     @EnvironmentObject private var importer: ImportService
+    @ObservedObject private var loc = LocalizationManager.shared
     @Environment(\.dismiss) private var dismiss
 
     @State private var showPicker = false
@@ -39,11 +40,11 @@ struct ImportSheet: View {
                 .padding(20)
             }
             .background(MetallicBackground())
-            .navigationTitle("Müzik ekle")
+            .navigationTitle(loc.t("import.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Kapat") { dismiss() }
+                    Button(loc.t("common.close")) { dismiss() }
                         .disabled(importer.isImporting)
                 }
             }
@@ -77,21 +78,22 @@ struct ImportSheet: View {
                     .foregroundStyle(Theme.metallic)
             }
 
-            Text("Kendi müziğini içe aktar")
+            Text(loc.t("import.header"))
                 .font(.system(size: 21, weight: .bold))
                 .foregroundColor(.white)
 
-            Text("Ses dosyaları kütüphaneye kopyalanır; video dosyalarından yalnızca ses çıkarılır ve internet olmadan çalar.")
+            Text(loc.t("import.subtitle"))
                 .font(.system(size: 12, weight: .medium))
                 .foregroundColor(Theme.silverDim)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
     private var steps: some View {
         VStack(alignment: .leading, spacing: 12) {
-            step(1, "YouTube Studio → İçerikler → Orijinali indir.")
-            step(2, "Dosyayı Files uygulamasına veya iCloud Drive'a kaydet.")
-            step(3, "Buradan seç; uygulama kütüphanene eklesin.")
+            step(1, loc.t("import.step1"))
+            step(2, loc.t("import.step2"))
+            step(3, loc.t("import.step3"))
         }
         .padding(14)
         .background(
@@ -125,7 +127,7 @@ struct ImportSheet: View {
         } label: {
             HStack(spacing: 9) {
                 Image(systemName: "folder.badge.plus")
-                Text("Dosya seç")
+                Text(loc.t("import.choose"))
             }
             .font(.system(size: 14, weight: .bold))
             .foregroundColor(Theme.background)
@@ -143,7 +145,7 @@ struct ImportSheet: View {
     private var progress: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text(importer.currentFile.isEmpty ? "İçe aktarılıyor" : importer.currentFile)
+                Text(importer.currentFile.isEmpty ? loc.t("import.importing") : importer.currentFile)
                     .font(.system(size: 11, weight: .medium))
                     .foregroundColor(Theme.silverDim)
                     .lineLimit(1)
@@ -160,10 +162,10 @@ struct ImportSheet: View {
 
     private var summary: some View {
         HStack(spacing: 16) {
-            Label("\(importer.importedCount) eklendi", systemImage: "checkmark.circle.fill")
+            Label(loc.f("import.added", importer.importedCount), systemImage: "checkmark.circle.fill")
                 .foregroundColor(Theme.silver)
             if importer.failedCount > 0 {
-                Label("\(importer.failedCount) hata", systemImage: "exclamationmark.triangle.fill")
+                Label(loc.f("import.failed", importer.failedCount), systemImage: "exclamationmark.triangle.fill")
                     .foregroundColor(Theme.danger)
             }
         }

@@ -22,8 +22,8 @@ enum MetadataReader {
         let fallbackTitle = url.deletingPathExtension().lastPathComponent
 
         var title = fallbackTitle
-        var artist = "Bilinmeyen Sanatçı"
-        var album = "Bilinmeyen Albüm"
+        var artist = LocalizationManager.shared.t("metadata.unknownArtist")
+        var album = LocalizationManager.shared.t("metadata.unknownAlbum")
         var artworkData: Data?
 
         let seconds = CMTimeGetSeconds(asset.duration)

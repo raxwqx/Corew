@@ -4,17 +4,20 @@ enum AppTab: String, CaseIterable, Identifiable {
     case home
     case search
     case library
+    case settings
 
     var id: String { rawValue }
 
-    var title: String {
+    var titleKey: String {
         switch self {
         case .home:
-            return "Ana Sayfa"
+            return "tab.home"
         case .search:
-            return "Ara"
+            return "tab.search"
         case .library:
-            return "Kitaplık"
+            return "tab.library"
+        case .settings:
+            return "tab.settings"
         }
     }
 
@@ -26,6 +29,8 @@ enum AppTab: String, CaseIterable, Identifiable {
             return "magnifyingglass"
         case .library:
             return "square.stack.fill"
+        case .settings:
+            return "gearshape.fill"
         }
     }
 }
@@ -48,6 +53,8 @@ final class AppRouter: ObservableObject {
         case "results":
             selectedTab = .search
             initialSearch = "gece"
+        case "settings":
+            selectedTab = .settings
         case "import":
             showImport = true
         default:
@@ -101,6 +108,9 @@ struct RootView: View {
                 .environmentObject(player)
         }
         .onAppear {
+            player.onTrackStarted = { track in
+                store.markPlayed(track)
+            }
             DemoMode.preparePlayerIfNeeded(
                 player: player,
                 store: store,
@@ -111,49 +121,74 @@ struct RootView: View {
 
     @ViewBuilder
     private var content: some View {
-        switch router.selectedTab {
-        case .home:
-            HomeView()
-        case .search:
-            SearchView()
-        case .library:
-            LibraryView()
+        ZStack {
+            switch router.selectedTab {
+            case .home:
+                HomeView()
+                    .transition(pageTransition)
+            case .search:
+                SearchView()
+                    .transition(pageTransition)
+            case .library:
+                LibraryView()
+                    .transition(pageTransition)
+            case .settings:
+                NavigationView {
+                    SettingsView()
+                }
+                .navigationViewStyle(.stack)
+                .transition(pageTransition)
+            }
         }
+        .animation(Motion.page, value: router.selectedTab)
+    }
+
+    private var pageTransition: AnyTransition {
+        .asymmetric(
+            insertion: .opacity.combined(with: .scale(scale: 0.985, anchor: .center)),
+            removal: .opacity
+        )
     }
 }
 
 struct TabBarView: View {
     @EnvironmentObject private var router: AppRouter
+    @ObservedObject private var loc = LocalizationManager.shared
+    @Namespace private var namespace
 
     var body: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 5) {
             ForEach(AppTab.allCases) { tab in
                 Button {
-                    withAnimation(.easeInOut(duration: 0.2)) {
+                    guard router.selectedTab != tab else { return }
+                    withAnimation(Motion.spring) {
                         router.selectedTab = tab
                     }
                     Haptics.light()
                 } label: {
-                    HStack(spacing: 6) {
+                    HStack(spacing: 5) {
                         Image(systemName: tab.icon)
-                            .font(.system(size: 15, weight: .semibold))
+                            .font(.system(size: 14, weight: .semibold))
                         if router.selectedTab == tab {
-                            Text(tab.title)
-                                .font(.system(size: 11, weight: .semibold))
+                            Text(loc.t(tab.titleKey))
+                                .font(.system(size: 9.5, weight: .semibold))
                                 .lineLimit(1)
+                                .minimumScaleFactor(0.7)
                         }
                     }
                     .foregroundColor(
                         router.selectedTab == tab ? Theme.background : Theme.silverDim
                     )
-                    .padding(.horizontal, router.selectedTab == tab ? 13 : 11)
+                    .padding(.horizontal, router.selectedTab == tab ? 8 : 7)
                     .frame(height: 42)
                     .background(
-                        Capsule().fill(
-                            router.selectedTab == tab
-                                ? AnyShapeStyle(Theme.metallic)
-                                : AnyShapeStyle(Color.clear)
-                        )
+                        ZStack {
+                            if router.selectedTab == tab {
+                                Capsule()
+                                    .fill(Theme.metallic)
+                                    .matchedGeometryEffect(id: "selectedTab", in: namespace)
+                            }
+                        }
                     )
                 }
                 .buttonStyle(.plain)
