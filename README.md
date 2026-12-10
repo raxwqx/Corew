@@ -330,7 +330,8 @@ Detailed instructions, including AltServer-Linux and Sideloadly, are in
 
 **Short version:**
 
-1. Download `Corew-unsigned.ipa` from the latest CI run.
+1. Download `Corew-unsigned.ipa` from the
+   [latest release](https://github.com/raxwqx/Corew/releases/latest).
 2. Install **AltStore** (via AltServer-Linux) or **Sideloadly** on your computer.
 3. Connect the iPhone, trust the computer, sign the IPA with your Apple ID.
 4. On the iPhone open **Settings → General → VPN & Device Management** and trust the

@@ -17,6 +17,13 @@ yüklemelerini içe aktarmayı anlatır. GitHub Actions kullanırsan Mac gerekme
 3. Wait for the green check.
 4. Download the **Corew-unsigned-ipa** artifact and unzip it.
 
+Already built? Grab `Corew-unsigned.ipa` from the
+[latest release](https://github.com/raxwqx/Corew/releases/latest) instead.
+
+Zaten derlenmiş mi? Doğrudan
+[en son sürümden](https://github.com/raxwqx/Corew/releases/latest)
+`Corew-unsigned.ipa` dosyasını indirebilirsin.
+
 ### Local macOS / Yerel macOS
 
 ```bash

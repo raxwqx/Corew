@@ -327,7 +327,8 @@ AltServer-Linux ve Sideloadly dahil ayrıntılı adımlar
 
 **Kısa yol:**
 
-1. Son CI çalışmasından `Corew-unsigned.ipa` dosyasını indir.
+1. [En son sürümden](https://github.com/raxwqx/Corew/releases/latest)
+   `Corew-unsigned.ipa` dosyasını indir.
 2. Bilgisayarına **AltStore** (AltServer-Linux ile) veya **Sideloadly** kur.
 3. iPhone'u bağla, bilgisayara güven, IPA'yı Apple ID'nle imzala.
 4. iPhone'da **Ayarlar → Genel → VPN ve Cihaz Yönetimi** bölümünden geliştirici
