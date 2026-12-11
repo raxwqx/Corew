@@ -338,7 +338,9 @@ TrollStore 2 supports iOS **14.0 – 16.6.1 and 17.0** (a few 14.x builds need a
 Check <https://github.com/opa334/TrollStore> for your exact iOS version.
 
 1. Download `Corew-unsigned.ipa` from the
-   [latest release](https://github.com/raxwqx/Corew/releases/latest).
+   [latest release](https://github.com/raxwqx/Corew/releases/latest), or open the direct
+   link on the iPhone:
+   <https://github.com/raxwqx/Corew/releases/latest/download/Corew-unsigned.ipa>
 2. Open **TrollStore** and tap **+** (*Install IPA File*), then pick the downloaded file.
    Or: **Files → On My iPhone → Downloads → `Corew-unsigned.ipa` → Share → TrollStore**.
 3. Tap **Install** / **Install Permanently**. The app appears on the home screen.

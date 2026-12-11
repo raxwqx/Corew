@@ -335,7 +335,8 @@ TrollStore 2, iOS **14.0 – 16.6.1 ve 17.0** sürümlerini destekler (birkaç 1
 yama gerektirir). Kendi iOS sürümün için <https://github.com/opa334/TrollStore> sayfasına bak.
 
 1. [En son sürümden](https://github.com/raxwqx/Corew/releases/latest)
-   `Corew-unsigned.ipa` dosyasını indir.
+   `Corew-unsigned.ipa` dosyasını indir; ya da doğrudan bağlantıyı telefonda aç:
+   <https://github.com/raxwqx/Corew/releases/latest/download/Corew-unsigned.ipa>
 2. **TrollStore**'u aç, sağ üstteki **+** (*Install IPA File*) düğmesine bas ve indirdiğin
    dosyayı seç. Ya da: **Dosyalar → iPhone'um → İndirilenler → `Corew-unsigned.ipa` →
    Paylaş → TrollStore**.

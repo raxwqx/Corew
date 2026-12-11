@@ -59,8 +59,10 @@ TrollStore signs the app on the device itself, so the installation **never expir
 TrollStore 2 supports iOS **14.0 – 16.6.1 and 17.0** (a few 14.x builds need a patcher);
 see <https://github.com/opa334/TrollStore> for your device and iOS version.
 
-1. Get `Corew-unsigned.ipa` onto the iPhone — AirDrop, iCloud Drive, Safari download, or a
-   USB tool such as `afcclient` (any installed app with file sharing enabled works):
+1. Get `Corew-unsigned.ipa` onto the iPhone — direct link
+   <https://github.com/raxwqx/Corew/releases/latest/download/Corew-unsigned.ipa>, AirDrop,
+   iCloud Drive, Safari download, or a USB tool such as `afcclient` (any installed app with
+   file sharing enabled works):
 
    ```bash
    idevicepair pair
