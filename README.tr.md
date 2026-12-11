@@ -14,7 +14,7 @@
   <a href="#özellikler">Özellikler</a> ·
   <a href="#tasarım-dili">Tasarım</a> ·
   <a href="#hızlı-başlangıç">Hızlı başlangıç</a> ·
-  <a href="#iphonea-kurulum">Kurulum</a> ·
+  <a href="#trollstore-ile-kurulum">Kurulum</a> ·
   <a href="#kendi-müziğini-içe-aktar">İçe aktarma</a> ·
   <a href="README.md">English</a>
 </p>
@@ -27,6 +27,8 @@
     <img src="https://img.shields.io/badge/ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC-otomatik-AEB4BD?style=flat-square&labelColor=111114&logo=github&logoColor=050506" alt="Otomatik ekran görüntüleri">
   </a>
   <img src="https://img.shields.io/badge/iOS-15.0%2B-F2F4F7?style=flat-square&labelColor=111114&logo=apple&logoColor=050506" alt="iOS 15+">
+  <img src="https://img.shields.io/badge/TrollStore-haz%C4%B1r-AEB4BD?style=flat-square&labelColor=111114" alt="TrollStore ile kurulabilir">
+  <img src="https://img.shields.io/badge/Apple%20ID-gerekmez-C9CDD4?style=flat-square&labelColor=111114" alt="TrollStore ile Apple ID gerekmez">
   <img src="https://img.shields.io/badge/Swift-5.0-C9CDD4?style=flat-square&labelColor=111114&logo=swift&logoColor=050506" alt="Swift 5">
   <img src="https://img.shields.io/badge/UI-SwiftUI-AEB4BD?style=flat-square&labelColor=111114&logo=swift&logoColor=050506" alt="SwiftUI">
   <img src="https://img.shields.io/badge/lisans-MIT-C9CDD4?style=flat-square&labelColor=111114" alt="MIT">
@@ -45,8 +47,10 @@ cihazdan hiç ayrılmaz.
 
 > **Durum:** `0.2.0` — günlük çevrimdışı dinleme için hazır; artık ayarlar sekmesi,
 > üç dilli arayüz (Türkçe · English · Русский), uyku zamanlayıcısı, kuyruk görünümü ve
-> sık çalınanlar rafı var. Her push'ta derleniyor ve test ediliyor. Ücretsiz Apple ID ile
-> yükleme, imzanın **7 günde bir** yenilenmesi gerektiği anlamına gelir.
+> sık çalınanlar rafı var. Her push'ta derleniyor ve test ediliyor.
+> **[TrollStore ile kalıcı olarak kurulur](#trollstore-ile-kurulum)** — Apple ID yok, 2FA
+> yok, 7 gün sınırı yok. Ücretsiz Apple ID ile AltStore/Sideloadly üzerinden de kurulabilir;
+> o yöntemde imza **7 günde bir** yenilenmelidir.
 
 ## 0.2.0'da yeni neler var?
 
@@ -76,7 +80,8 @@ cihazdan hiç ayrılmaz.
 - [Hızlı başlangıç](#hızlı-başlangıç)
 - [Derleme ve test](#derleme-ve-test)
 - [CI/CD ve imzasız IPA](#cicd-ve-imzasız-ipa)
-- [iPhone'a kurulum](#iphonea-kurulum)
+- [TrollStore ile kurulum](#trollstore-ile-kurulum)
+- [Ücretsiz Apple ID ile kurulum](#ücretsiz-apple-id-ile-kurulum)
 - [Kendi müziğini içe aktar](#kendi-müziğini-içe-aktar)
 - [Desteklenen dosyalar](#desteklenen-dosyalar)
 - [Veriler ve gizlilik](#veriler-ve-gizlilik)
@@ -254,7 +259,8 @@ yedeklemesi ve taşınması kolaydır.
 | Derleme makinesi | Xcode yüklü macOS **veya** GitHub Actions (Mac gerekmez) |
 | Proje üretici | [XcodeGen](https://github.com/yonaskolb/XcodeGen) |
 | Dil | Swift 5 / SwiftUI |
-| İmzalama | AltStore veya Sideloadly ile ücretsiz Apple ID |
+| Kurulum | **TrollStore** — kalıcı, Apple ID yok, süre sınırı yok (iOS 14.0–16.6.1 / 17.0) |
+| Kurulum (alternatif) | AltStore veya Sideloadly ile ücretsiz Apple ID — 7 günlük imza |
 | Bağımlılıklar | Yok |
 
 ## Hızlı başlangıç
@@ -316,10 +322,36 @@ Son IPA'yı indirmek için:
 2. **Artifacts** bölümüne in ve **Corew-unsigned-ipa** dosyasını indir.
 3. Arşivi aç; `Corew-unsigned.ipa` hazır.
 
-Artifact bilinçli olarak imzasızdır: imzalama kendi Apple ID'nle kendi bilgisayarında
-yapılır. Depoda sertifika veya gizli anahtar tutulmaz.
+Artifact bilinçli olarak imzasızdır: TrollStore dosyayı olduğu gibi kurar, Apple ID
+kullanan yöntemler ise imzalamayı kendi bilgisayarında yapar. Depoda sertifika, sağlama
+profili veya gizli anahtar tutulmaz.
 
-## iPhone'a kurulum
+## TrollStore ile kurulum
+
+**Apple ID yok, 2FA yok, 7 gün sınırı yok.** TrollStore uygulamayı cihazın kendisinde
+kalıcı bir sertifikayla imzalar; Corew sen silene kadar çalışır.
+
+TrollStore 2, iOS **14.0 – 16.6.1 ve 17.0** sürümlerini destekler (birkaç 14.x sürümü
+yama gerektirir). Kendi iOS sürümün için <https://github.com/opa334/TrollStore> sayfasına bak.
+
+1. [En son sürümden](https://github.com/raxwqx/Corew/releases/latest)
+   `Corew-unsigned.ipa` dosyasını indir.
+2. **TrollStore**'u aç, sağ üstteki **+** (*Install IPA File*) düğmesine bas ve indirdiğin
+   dosyayı seç. Ya da: **Dosyalar → iPhone'um → İndirilenler → `Corew-unsigned.ipa` →
+   Paylaş → TrollStore**.
+3. **Install** / **Install Permanently** → **Install**. Uygulama ana ekranda görünür.
+4. Corew'u aç ve dosyalarını içe aktar.
+
+Notlar:
+
+- **IPA'yı önce imzalama.** TrollStore imzasız dosyayı olduğu gibi kurar ve kendi
+  yetkilerini uygular; **Ayarlar**'da güvenilmesi gereken bir geliştirici sertifikası yoktur.
+- **Güncelleme kitaplığını korur.** Yeni IPA'yı eski uygulamanın üzerine kur; paket
+  kimliği `app.styx.corew` olarak kaldığı için Belgeler klasörü silinmez.
+- Paylaş menüsünde TrollStore görünmüyorsa o cihazda TrollStore kurulu değildir; önce onu
+  kur (desteklenen açıklar için kendi deposuna bak).
+
+## Ücretsiz Apple ID ile kurulum
 
 Linux, Windows veya macOS bilgisayar, USB kablosu ve ücretsiz bir Apple ID gerekir.
 AltServer-Linux ve Sideloadly dahil ayrıntılı adımlar
@@ -335,9 +367,10 @@ AltServer-Linux ve Sideloadly dahil ayrıntılı adımlar
    sertifikasına güven.
 5. Corew'u aç ve dosyalarını içe aktar.
 6. Her **7 günde bir** yeniden imzala — bu uygulamanın değil, ücretsiz Apple ID'nin sınırı.
+   Bu sınırı hiç yaşamamak için TrollStore ile kur.
 
-Uygulama ayrıca **Dosyalar → iPhone'umda → Corew** altında görünür; müzikleri içe aktarma
-ekranını kullanmadan doğrudan bu klasöre de atabilirsin.
+Her iki yöntemde de uygulama **Dosyalar → iPhone'umda → Corew** altında görünür; müzikleri
+içe aktarma ekranını kullanmadan doğrudan bu klasöre de atabilirsin.
 
 ## Kendi müziğini içe aktar
 
@@ -407,7 +440,7 @@ Corew/
                   tr/en/ru Localizable.strings
 CorewTests/       Kitaplık deposu için XCTest paketi
 docs/
-  INSTALL.md      Adım adım yükleme ve YouTube dışa aktarma rehberi
+  INSTALL.md      TrollStore, yükleme ve YouTube dışa aktarma için adım adım rehber
   assets/         README banner'ı ve simge görseli
   screenshots/    README'de kullanılan demo ekran görüntüleri
 scripts/
@@ -476,10 +509,21 @@ olduğun DRM'siz dosyaları destekler.
 </details>
 
 <details>
+<summary><strong>Corew'u TrollStore ile kurabilir miyim?</strong></summary>
+
+Evet, iOS sürümün destekleniyorsa en iyi yöntem bu. En son sürümden
+`Corew-unsigned.ipa` dosyasını indir, TrollStore ile aç ve **Install**'a bas. TrollStore
+uygulamayı cihazda kalıcı olarak imzalar: **Apple ID yok, 2FA yok, 7 günde bir yenileme
+yok, 3 uygulama sınırı yok**. İmzasız IPA tam olarak TrollStore'un beklediği dosyadır —
+önceden imzalamana gerek yok.
+</details>
+
+<details>
 <summary><strong>Uygulama neden 7 gün sonra açılmıyor?</strong></summary>
 
-Ücretsiz Apple ID uygulamaları 7 gün imzalar. AltStore veya Sideloadly ile yeniden imzala;
-kitaplığın ve dosyaların olduğu gibi kalır.
+Yalnızca ücretsiz Apple ID ile yapılan kurulumlar süresi dolduğu için kapanır: Apple bu
+uygulamaları 7 gün imzalar, AltStore veya Sideloadly ile yeniden imzalarsın ve kitaplığın
+olduğu gibi kalır. **TrollStore** ile yapılan kurulum hiçbir zaman süresi dolmaz.
 </details>
 
 <details>

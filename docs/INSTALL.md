@@ -1,10 +1,10 @@
 # Corew — Install & Import Guide / Kurulum ve İçe Aktarma
 
-This guide covers building the unsigned IPA, signing it with a free Apple ID, and
-importing your own YouTube uploads. No Mac is required if you use GitHub Actions.
+This guide covers installing the unsigned IPA — permanently with TrollStore, or with a free
+Apple ID — and importing your own YouTube uploads. No Mac is required either way.
 
-Bu rehber imzasız IPA'yı üretmeyi, ücretsiz Apple ID ile imzalamayı ve kendi YouTube
-yüklemelerini içe aktarmayı anlatır. GitHub Actions kullanırsan Mac gerekmez.
+Bu rehber imzasız IPA'yı kurmayı — TrollStore ile kalıcı olarak veya ücretsiz Apple ID ile —
+ve kendi YouTube yüklemelerini içe aktarmayı anlatır. İki yöntemde de Mac gerekmez.
 
 ---
 
@@ -45,13 +45,49 @@ zip -qry Corew-unsigned.ipa Payload
 
 ---
 
-## 2. Sign & install / İmzala ve kur
+## 2. Install / Kur
 
-Free Apple ID limits: **3 apps**, **10 App IDs per week**, signature valid **7 days**.
+### Option A — TrollStore (recommended: permanent, no Apple ID)
 
-Ücretsiz Apple ID sınırları: **3 uygulama**, haftada **10 App ID**, imza **7 gün** geçerli.
+TrollStore signs the app on the device itself, so the installation **never expires**:
 
-### Option A — AltStore + AltServer-Linux
+- **no Apple ID**, no password, no 2FA;
+- **no 7-day refresh** and no 3-app limit;
+- the **unsigned** IPA is exactly what TrollStore expects — do not sign it beforehand;
+- no developer certificate to trust in **Settings**.
+
+TrollStore 2 supports iOS **14.0 – 16.6.1 and 17.0** (a few 14.x builds need a patcher);
+see <https://github.com/opa334/TrollStore> for your device and iOS version.
+
+1. Get `Corew-unsigned.ipa` onto the iPhone — AirDrop, iCloud Drive, Safari download, or a
+   USB tool such as `afcclient` (any installed app with file sharing enabled works):
+
+   ```bash
+   idevicepair pair
+   printf 'put Corew-unsigned.ipa Corew-unsigned.ipa\nexit\n' \
+     | afcclient --documents <app-id-with-file-sharing>
+   ```
+
+2. Open **TrollStore → + → Install IPA File** and pick the file. Or long-press the IPA in
+   **Files** and choose **Share → TrollStore**.
+3. Tap **Install** (or **Install Permanently**); the icon appears on the home screen.
+4. Launch Corew.
+
+**Updating keeps your library.** Install the new IPA over the old app: the bundle identifier
+stays `app.styx.corew`, so `Documents/` — music, artwork and `library.json` — is untouched.
+
+**Türkçe:** TrollStore uygulamayı cihazda kendisi imzalar; Apple ID, 2FA ve 7 gün sınırı
+yoktur. IPA'yı telefona at, **TrollStore → + → Install IPA File** ile seç, **Install**'a
+bas. Güncellemede yeni IPA'yı eskisinin üzerine kur; `app.styx.corew` kimliği değişmediği
+için müzikler ve `library.json` korunur.
+
+### Option B — AltStore + AltServer-Linux
+
+Without TrollStore, a free Apple ID limits you to **3 apps**, **10 App IDs per week** and a
+signature valid for **7 days**.
+
+TrollStore yoksa ücretsiz Apple ID sınırları geçerlidir: **3 uygulama**, haftada
+**10 App ID**, imza **7 gün**.
 
 1. Install dependencies:
 
@@ -81,7 +117,7 @@ Free Apple ID limits: **3 apps**, **10 App IDs per week**, signature valid **7 d
 7. Keep AltServer running on the same Wi-Fi so AltStore can refresh the signature
    before it expires.
 
-### Option B — Sideloadly (Windows / macOS)
+### Option C — Sideloadly (Windows / macOS)
 
 1. Install **Sideloadly** and iTunes (Windows) from <https://sideloadly.io>.
 2. Connect the iPhone, tap **Trust**.
@@ -139,8 +175,10 @@ ve metalik bir yer tutucu gösterilir.
 
 | Problem | Fix |
 | --- | --- |
-| “Unable to Install” | Free Apple ID already has 3 apps; delete one in AltStore. |
-| App stops opening after 7 days | Re-sign with AltStore/Sideloadly. |
+| “Unable to Install” | Free Apple ID already has 3 apps; delete one in AltStore, or switch to TrollStore. |
+| App stops opening after 7 days | Re-sign with AltStore/Sideloadly — or install once with TrollStore and it never expires. |
+| TrollStore is not offered in the share sheet | TrollStore is not installed on that iOS version; see its repository. |
+| TrollStore install fails | Make sure the file ends in `.ipa` and is the unsigned release file — TrollStore rejects IPAs already signed by another tool. |
 | File picker shows the file greyed out | Make sure it is an audio/video file, not a playlist or document. |
 | Song imports but does not play | The codec may be unsupported (e.g. Opus/WebM). Convert to M4A/MP3 first. |
 | Cover art missing | The file has no embedded artwork; add it with a tag editor. |

@@ -14,7 +14,7 @@
   <a href="#features">Features</a> ·
   <a href="#design-language">Design</a> ·
   <a href="#quick-start">Quick start</a> ·
-  <a href="#install-on-iphone">Install</a> ·
+  <a href="#install-with-trollstore">Install</a> ·
   <a href="#import-your-own-music">Import</a> ·
   <a href="README.tr.md">Türkçe</a>
 </p>
@@ -27,6 +27,8 @@
     <img src="https://img.shields.io/badge/screenshots-automated-AEB4BD?style=flat-square&labelColor=111114&logo=github&logoColor=050506" alt="Automated screenshots">
   </a>
   <img src="https://img.shields.io/badge/iOS-15.0%2B-F2F4F7?style=flat-square&labelColor=111114&logo=apple&logoColor=050506" alt="iOS 15+">
+  <img src="https://img.shields.io/badge/TrollStore-ready-AEB4BD?style=flat-square&labelColor=111114" alt="Installable with TrollStore">
+  <img src="https://img.shields.io/badge/Apple%20ID-not%20required-C9CDD4?style=flat-square&labelColor=111114" alt="No Apple ID required with TrollStore">
   <img src="https://img.shields.io/badge/Swift-5.0-C9CDD4?style=flat-square&labelColor=111114&logo=swift&logoColor=050506" alt="Swift 5">
   <img src="https://img.shields.io/badge/UI-SwiftUI-AEB4BD?style=flat-square&labelColor=111114&logo=swift&logoColor=050506" alt="SwiftUI">
   <img src="https://img.shields.io/badge/license-MIT-C9CDD4?style=flat-square&labelColor=111114" alt="MIT">
@@ -45,8 +47,10 @@ Documents folder and never leaves the device.
 
 > **Status:** `0.2.0` — daily-driver offline listening, now with a settings tab, a
 > three-language interface (Türkçe · English · Русский), a sleep timer, a queue view and a
-> most-played shelf. Built and tested on every push. Free-Apple-ID sideloading means the
-> signature must be refreshed every 7 days.
+> most-played shelf. Built and tested on every push. Installs **permanently with
+> [TrollStore](#install-with-trollstore)** — no Apple ID, no 2FA, no 7-day limit — or with a
+> free Apple ID through AltStore/Sideloadly, where the signature must be refreshed every
+> 7 days.
 
 ## What’s new in 0.2.0
 
@@ -75,7 +79,8 @@ Documents folder and never leaves the device.
 - [Quick start](#quick-start)
 - [Build & test](#build--test)
 - [CI/CD and the unsigned IPA](#cicd-and-the-unsigned-ipa)
-- [Install on iPhone](#install-on-iphone)
+- [Install with TrollStore](#install-with-trollstore)
+- [Install with a free Apple ID](#install-with-a-free-apple-id)
 - [Import your own music](#import-your-own-music)
 - [Supported files](#supported-files)
 - [Data & privacy](#data--privacy)
@@ -257,7 +262,8 @@ easy to inspect, back up or migrate.
 | Build machine | macOS + Xcode, **or** GitHub Actions (no Mac required) |
 | Project generator | [XcodeGen](https://github.com/yonaskolb/XcodeGen) |
 | Language | Swift 5 / SwiftUI |
-| Signing | Free Apple ID via AltStore or Sideloadly |
+| Installation | **TrollStore** — permanent, no Apple ID, no expiry (iOS 14.0–16.6.1 / 17.0) |
+| Installation (alternative) | Free Apple ID via AltStore or Sideloadly — 7-day signature |
 | Dependencies | None |
 
 ## Quick start
@@ -319,10 +325,36 @@ To download the latest IPA:
 2. Scroll to **Artifacts** and download **Corew-unsigned-ipa**.
 3. Unzip it to get `Corew-unsigned.ipa`.
 
-The artifact is unsigned on purpose: signing happens on your machine with your own Apple
-ID. No certificates or secrets are stored in the repository.
+The artifact is unsigned on purpose: TrollStore installs it exactly as-is, and Apple-ID
+setups sign it on your machine. No certificates, provisioning profiles or secrets are
+stored in the repository.
 
-## Install on iPhone
+## Install with TrollStore
+
+**No Apple ID, no 2FA, no 7-day limit.** TrollStore signs the app on the device itself with
+a permanent certificate, so Corew keeps working until you delete it.
+
+TrollStore 2 supports iOS **14.0 – 16.6.1 and 17.0** (a few 14.x builds need a patcher).
+Check <https://github.com/opa334/TrollStore> for your exact iOS version.
+
+1. Download `Corew-unsigned.ipa` from the
+   [latest release](https://github.com/raxwqx/Corew/releases/latest).
+2. Open **TrollStore** and tap **+** (*Install IPA File*), then pick the downloaded file.
+   Or: **Files → On My iPhone → Downloads → `Corew-unsigned.ipa` → Share → TrollStore**.
+3. Tap **Install** / **Install Permanently**. The app appears on the home screen.
+4. Launch Corew and import your files.
+
+Notes:
+
+- **Do not sign the IPA first.** TrollStore installs the unsigned file exactly as shipped
+  and applies its own entitlements; there is no developer certificate to trust in
+  **Settings**.
+- **Updating keeps your library.** Install the new IPA over the old app — the bundle
+  identifier stays `app.styx.corew`, so the Documents folder survives.
+- If the share sheet does not list TrollStore, TrollStore is not installed on that device
+  yet; install it first (see its repository for the supported exploits).
+
+## Install with a free Apple ID
 
 You need a Linux, Windows or macOS computer with a USB cable, plus a free Apple ID.
 Detailed instructions, including AltServer-Linux and Sideloadly, are in
@@ -338,8 +370,9 @@ Detailed instructions, including AltServer-Linux and Sideloadly, are in
    developer certificate.
 5. Launch Corew and import your files.
 6. Re-sign every **7 days** — this is a free-Apple-ID limitation, not an app limitation.
+   Install with TrollStore instead to avoid it.
 
-The app is also visible in **Files → On My iPhone → Corew**, so you can drop music
+Either way, the app is visible in **Files → On My iPhone → Corew**, so you can drop music
 directly into its folder without using the import sheet.
 
 ## Import your own music
@@ -407,7 +440,7 @@ Corew/
                   tr/en/ru Localizable.strings
 CorewTests/       XCTest suite for the library store
 docs/
-  INSTALL.md      Step-by-step sideloading and YouTube export guide
+  INSTALL.md      Step-by-step TrollStore, sideloading and YouTube export guide
   assets/         README banner and icon artwork
   screenshots/    Demo-mode screenshots used in this README
 scripts/
@@ -476,10 +509,21 @@ DRM-free files that you own.
 </details>
 
 <details>
+<summary><strong>Can I install Corew with TrollStore?</strong></summary>
+
+Yes, and it is the best option when your iOS version is supported. Download
+`Corew-unsigned.ipa` from the latest release, open it with TrollStore and tap **Install**.
+TrollStore signs the app permanently on the device: **no Apple ID, no 2FA, no 7-day
+refresh and no 3-app limit**. The unsigned IPA is exactly the file TrollStore expects — do
+not sign it beforehand.
+</details>
+
+<details>
 <summary><strong>Why does the app stop opening after 7 days?</strong></summary>
 
-A free Apple ID signs apps for 7 days. Re-sign with AltStore or Sideloadly; your library
-and files stay intact.
+Only free-Apple-ID installs expire: Apple signs them for 7 days, so you re-sign with
+AltStore or Sideloadly and your library stays intact. A **TrollStore** install never
+expires.
 </details>
 
 <details>
