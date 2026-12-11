@@ -45,12 +45,20 @@ There is no catalog, no login screen, no recommendation engine and no analytics.
 contains **zero networking code**. Your library lives in a JSON file inside the app's
 Documents folder and never leaves the device.
 
-> **Status:** `0.2.0` — daily-driver offline listening, now with a settings tab, a
-> three-language interface (Türkçe · English · Русский), a sleep timer, a queue view and a
-> most-played shelf. Built and tested on every push. Installs **permanently with
+> **Status:** `0.2.1` — daily-driver offline listening, now with a settings tab, a
+> three-language interface (Türkçe · English · Русский), a sleep timer, a queue view, a
+> most-played shelf and automatic pickup of music dropped into the app's folder. Built and
+> tested on every push. Installs **permanently with
 > [TrollStore](#install-with-trollstore)** — no Apple ID, no 2FA, no 7-day limit — or with a
 > free Apple ID through AltStore/Sideloadly, where the signature must be refreshed every
 > 7 days.
+
+## What’s new in 0.2.1
+
+- **Folder pickup** — copy audio files into **Files → On My iPhone → Corew → Music** (or
+  a subfolder) and they appear in the library on the next launch. No import sheet needed.
+- **One save per scan** — every discovered track is added to a single `library.json`
+  write, so a 60-song folder does not thrash the disk.
 
 ## What’s new in 0.2.0
 
@@ -68,6 +76,7 @@ Documents folder and never leaves the device.
 
 ## Contents
 
+- [What’s new in 0.2.1](#whats-new-in-021)
 - [What’s new in 0.2.0](#whats-new-in-020)
 - [Why Corew](#why-corew)
 - [Screenshots](#screenshots)
@@ -151,6 +160,8 @@ one AVPlayer wrapper and one import pipeline.
 ### Library
 
 - **Import from Files** with multi-select support through the system document picker.
+- **Folder pickup** — audio files copied into **Files → On My iPhone → Corew → Music**
+  (or a subfolder) show up on the next launch, so a whole folder can be dropped in at once.
 - **Metadata and artwork extraction** from ID3/iTunes atoms using AVFoundation.
 - **Graceful fallback** — missing tags become the filename, missing artwork becomes a
   generated metallic placeholder.
@@ -173,8 +184,8 @@ one AVPlayer wrapper and one import pipeline.
   push.
 - **Screenshot automation** — a demo mode seeds fictional tracks and captures the app
   screens without a Mac.
-- **14 unit tests** covering persistence, search, albums, favourites, playlists, play
-  history and formatting.
+- **18 unit tests** covering persistence, search, albums, favourites, playlists, play
+  history, folder scanning and formatting.
 - **No third-party dependencies** — SwiftUI, AVFoundation, MediaPlayer and UIKit only.
 
 ## Languages
@@ -316,7 +327,7 @@ Two GitHub Actions workflows keep the project honest without a local Mac:
 
 | Workflow | Trigger | Output |
 | --- | --- | --- |
-| [`ios.yml`](.github/workflows/ios.yml) | push, pull request, manual | Runs 14 tests on an available iPhone simulator, builds an unsigned IPA, uploads `Corew-unsigned-ipa` |
+| [`ios.yml`](.github/workflows/ios.yml) | push, pull request, manual | Runs 18 tests on an available iPhone simulator, builds an unsigned IPA, uploads `Corew-unsigned-ipa` |
 | [`screenshot.yml`](.github/workflows/screenshot.yml) | manual | Builds the app, launches the demo library and captures the app screens as `corew-screenshots` |
 
 To download the latest IPA:
@@ -455,7 +466,7 @@ project.yml       XcodeGen project definition
 
 ## Testing
 
-`CorewTests/LibraryStoreTests.swift` contains 14 tests that run on every push:
+`CorewTests/` contains 18 tests that run on every push:
 
 - adding, persisting and reloading tracks;
 - favourite toggling and sorting;
@@ -465,7 +476,9 @@ project.yml       XcodeGen project definition
 - track removal cleaning up playlist references;
 - most-played ordering and play-history timestamps;
 - upgrading a 0.1.0 snapshot that has no play history;
-- empty-library behaviour and localised time formatting.
+- empty-library behaviour and localised time formatting;
+- folder scanning: subfolders, supported extensions and already-imported files;
+- batch adding tracks with a single snapshot write.
 
 ```bash
 xcodebuild \
@@ -491,7 +504,7 @@ xcodebuild \
 | ✅ | GitHub Actions tests and unsigned IPA |
 | 🔜 | Drag-to-reorder queue |
 | 🔜 | Equaliser and playback speed |
-| 🔜 | Optional import from the Files folder without the sheet |
+| ✅ | Automatic pickup of files dropped into the Corew folder |
 | 💡 | Lossless artwork cache and smarter compilation grouping |
 
 ## FAQ

@@ -106,7 +106,12 @@ final class LibraryStore: ObservableObject {
     // MARK: - Mutations
 
     func addTrack(_ track: Track) {
-        tracks.append(track)
+        addTracks([track])
+    }
+
+    func addTracks(_ newTracks: [Track]) {
+        guard !newTracks.isEmpty else { return }
+        tracks.append(contentsOf: newTracks)
         save()
     }
 

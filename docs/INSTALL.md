@@ -165,6 +165,14 @@ Video dosyaları sorun değil: uygulama içe aktarma sırasında ses parçasın�
 4. Wait for the progress bar; the song appears in **Kitaplık → Şarkılar**.
 5. Play it with the mini player or open the full-screen player.
 
+**Faster for a whole folder:** copy the files into **Files → On My iPhone → Corew →
+Music** (or a subfolder) and reopen Corew. Since 0.2.1 the app picks up anything in that
+folder that is not in the library yet — no sheet, no multi-select.
+
+**Klasörün tamamı için daha hızlı:** dosyaları **Dosyalar → iPhone'um → Corew → Music**
+(veya bir alt klasör) içine kopyala ve Corew'u yeniden aç. 0.2.1'den itibaren uygulama, o
+klasördeki henüz kitaplıkta olmayan dosyaları kendisi ekler.
+
 Metadata is read from the file. If a title, artist, album or artwork is missing, the
 filename is used and a metallic placeholder is shown.
 

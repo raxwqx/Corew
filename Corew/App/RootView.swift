@@ -68,6 +68,8 @@ struct RootView: View {
     @StateObject private var player = PlayerEngine()
     @StateObject private var importer = ImportService()
     @StateObject private var router = AppRouter()
+    @StateObject private var scanner = LibraryScanner()
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         let store = LibraryStore(snapshotURL: DemoMode.snapshotURL)
@@ -116,6 +118,13 @@ struct RootView: View {
                 store: store,
                 router: router
             )
+        }
+        .task {
+            await scanner.scan(into: store)
+        }
+        .onChange(of: scenePhase) { phase in
+            guard phase == .active else { return }
+            Task { await scanner.scan(into: store) }
         }
     }
 

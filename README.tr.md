@@ -45,12 +45,21 @@ Katalog yok, giriş ekranı yok, öneri motoru yok, analiz yok. Uygulamada **hi�
 bulunmaz**. Kitaplığın uygulamanın Belgeler klasöründeki bir JSON dosyasında yaşar ve
 cihazdan hiç ayrılmaz.
 
-> **Durum:** `0.2.0` — günlük çevrimdışı dinleme için hazır; artık ayarlar sekmesi,
-> üç dilli arayüz (Türkçe · English · Русский), uyku zamanlayıcısı, kuyruk görünümü ve
-> sık çalınanlar rafı var. Her push'ta derleniyor ve test ediliyor.
+> **Durum:** `0.2.1` — günlük çevrimdışı dinleme için hazır; artık ayarlar sekmesi,
+> üç dilli arayüz (Türkçe · English · Русский), uyku zamanlayıcısı, kuyruk görünümü,
+> sık çalınanlar rafı ve uygulama klasörüne atılan müziklerin otomatik alınması var. Her
+> push'ta derleniyor ve test ediliyor.
 > **[TrollStore ile kalıcı olarak kurulur](#trollstore-ile-kurulum)** — Apple ID yok, 2FA
 > yok, 7 gün sınırı yok. Ücretsiz Apple ID ile AltStore/Sideloadly üzerinden de kurulabilir;
 > o yöntemde imza **7 günde bir** yenilenmelidir.
+
+## 0.2.1'de yeni neler var?
+
+- **Klasörden alma** — ses dosyalarını **Dosyalar → iPhone'um → Corew → Music** (veya bir
+  alt klasöre) kopyala; uygulama bir sonraki açılışta onları kitaplığa ekler. İçe aktarma
+  ekranını kullanmana gerek yok.
+- **Tek kayıt** — bulunan şarkıların tamamı `library.json`'a tek seferde yazılır; 60
+  şarkılık bir klasör diski yormaz.
 
 ## 0.2.0'da yeni neler var?
 
@@ -69,6 +78,7 @@ cihazdan hiç ayrılmaz.
 
 ## İçindekiler
 
+- [0.2.1'de yeni neler var?](#021de-yeni-neler-var)
 - [0.2.0'da yeni neler var?](#020da-yeni-neler-var)
 - [Neden Corew?](#neden-corew)
 - [Ekran görüntüleri](#ekran-görüntüleri)
@@ -149,6 +159,9 @@ deposu, tek bir AVPlayer sarmalayıcısı ve tek bir içe aktarma hattından olu
 ### Kitaplık
 
 - **Dosyalar'dan içe aktarma** — sistem dosya seçiciyle çoklu seçim.
+- **Klasörden alma** — **Dosyalar → iPhone'um → Corew → Music** (veya alt klasör) içine
+  kopyalanan ses dosyaları bir sonraki açılışta kitaplıkta görünür; böylece klasörün
+  tamamını tek seferde atabilirsin.
 - **Metadata ve kapak çıkarma** — AVFoundation ile ID3/iTunes etiketlerinden.
 - **Zarif yedek plan** — eksik etiketler dosya adına, eksik kapak metalik yer tutucuya
   dönüşür.
@@ -170,8 +183,8 @@ deposu, tek bir AVPlayer sarmalayıcısı ve tek bir içe aktarma hattından olu
 - **GitHub Actions CI** — her push'ta bir iPhone simülatöründe testler ve imzasız IPA.
 - **Ekran görüntüsü otomasyonu** — demo modu kurgusal şarkılar ekler ve Mac olmadan
   ekranları yakalar.
-- **14 birim testi** — kalıcılık, arama, albümler, favoriler, çalma listeleri, dinleme
-  geçmişi ve biçimlendirme.
+- **18 birim testi** — kalıcılık, arama, albümler, favoriler, çalma listeleri, dinleme
+  geçmişi, klasör tarama ve biçimlendirme.
 - **Üçüncü taraf bağımlılık yok** — yalnızca SwiftUI, AVFoundation, MediaPlayer ve UIKit.
 
 ## Diller
@@ -313,7 +326,7 @@ xcodebuild \
 
 | İş akışı | Tetikleyici | Çıktı |
 | --- | --- | --- |
-| [`ios.yml`](.github/workflows/ios.yml) | push, pull request, manuel | kullanılabilir bir iPhone simülatöründe 14 test, imzasız IPA derlemesi, `Corew-unsigned-ipa` yüklemesi |
+| [`ios.yml`](.github/workflows/ios.yml) | push, pull request, manuel | kullanılabilir bir iPhone simülatöründe 18 test, imzasız IPA derlemesi, `Corew-unsigned-ipa` yüklemesi |
 | [`screenshot.yml`](.github/workflows/screenshot.yml) | manuel | Uygulamayı derler, demo kitaplığını açar ve ekranları `corew-screenshots` olarak yakalar |
 
 Son IPA'yı indirmek için:
@@ -454,7 +467,7 @@ project.yml       XcodeGen proje tanımı
 
 ## Testler
 
-`CorewTests/LibraryStoreTests.swift` her push'ta çalışan 14 test içerir:
+`CorewTests/` her push'ta çalışan 18 test içerir:
 
 - şarkı ekleme, kalıcılaştırma ve yeniden yükleme;
 - favori açma/kapatma ve sıralama;
@@ -464,7 +477,9 @@ project.yml       XcodeGen proje tanımı
 - şarkı silmenin çalma listesi bağlantılarını temizlemesi;
 - sık çalınanlar sıralaması ve dinleme geçmişi zaman damgaları;
 - çalma geçmişi olmayan 0.1.0 anlık görüntüsünün yükseltilmesi;
-- boş kitaplık davranışı ve yerelleştirilmiş süre biçimlendirme.
+- boş kitaplık davranışı ve yerelleştirilmiş süre biçimlendirme;
+- klasör tarama: alt klasörler, desteklenen uzantılar ve zaten aktarılmış dosyalar;
+- şarkıları tek anlık görüntü yazımıyla toplu ekleme.
 
 ```bash
 xcodebuild \
@@ -490,7 +505,7 @@ xcodebuild \
 | ✅ | GitHub Actions testleri ve imzasız IPA |
 | 🔜 | Kuyruğu sürükleyerek sıralama |
 | 🔜 | Ekolayzer ve oynatma hızı |
-| 🔜 | Dosyalar klasöründen içe aktarma sayfası olmadan aktarım |
+| ✅ | Corew klasörüne atılan dosyaların otomatik alınması |
 | 💡 | Kayıpsız kapak önbelleği ve daha akıllı derleme gruplama |
 
 ## SSS
