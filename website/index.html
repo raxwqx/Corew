@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050506">
+  <title>Corew — Your music. Offline. Yours.</title>
+  <meta name="description" content="Corew is a black-and-silver, local-first music player for iPhone. No ads, no account, no tracking — just the music you own, on your device.">
+  <meta name="author" content="Corew">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Corew — Your music. Offline. Yours.">
+  <meta property="og:description" content="A black-and-silver, local-first music player for iPhone. No ads. No account. No tracking.">
+  <meta property="og:url" content="https://raxwqx.github.io/Corew/">
+  <meta property="og:image" content="https://raxwqx.github.io/Corew/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preload" as="image" href="assets/icon.png">
+  <link rel="preload" as="image" href="assets/screens/en/home.webp">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/sora-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>.preloader{display:none!important}body.is-intro{overflow:auto!important}.hero__copy>*,.hero__title .line>span{opacity:1!important;transform:none!important}body.is-intro .brand__logo{opacity:1!important}body.is-intro .brand__word{opacity:1!important}</style></noscript>
+</head>
+<body class="is-intro">
+
+  <!-- ============ INTRO ============ -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__glow" aria-hidden="true"></div>
+    <div class="preloader__grid" aria-hidden="true"></div>
+    <div class="preloader__inner">
+      <div class="intro-logo" id="introLogo">
+        <span class="intro-logo__ring" aria-hidden="true"></span>
+        <span class="intro-logo__ring intro-logo__ring--2" aria-hidden="true"></span>
+        <img src="assets/icon.png" alt="" width="148" height="148">
+      </div>
+      <div class="intro-word" id="introWord" aria-hidden="true">
+        <span>C</span><span>O</span><span>R</span><span>E</span><span>W</span>
+      </div>
+      <p class="intro-status">
+        <span class="intro-status__dot" aria-hidden="true"></span>
+        <span data-i18n="intro.status">Initialising local library</span>
+      </p>
+      <button class="intro-skip" id="introSkip" type="button" data-i18n="intro.skip">Skip intro</button>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="cursor-core" id="cursorCore" aria-hidden="true"></div>
+  <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="shell header__inner">
+      <a class="brand" href="#top" aria-label="Corew — home">
+        <span class="brand__logo" id="brandLogo">
+          <img src="assets/icon.png" alt="" width="40" height="40">
+        </span>
+        <span class="brand__word">COREW</span>
+      </a>
+
+      <nav class="nav" id="primaryNav" aria-label="Primary">
+        <a href="#why" data-i18n="nav.why">Why</a>
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#screens" data-i18n="nav.screens">Screens</a>
+        <a href="#design" data-i18n="nav.design">Design</a>
+        <a href="#install" data-i18n="nav.install">Install</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      </nav>
+
+      <div class="header__actions">
+        <div class="lang" id="langSwitch" role="group" aria-label="Language">
+          <span class="lang__indicator" aria-hidden="true"></span>
+          <button type="button" data-lang="tr" aria-label="Türkçe">TR</button>
+          <button type="button" data-lang="en" aria-label="English">EN</button>
+          <button type="button" data-lang="ru" aria-label="Русский">RU</button>
+        </div>
+
+        <a class="icon-btn" href="https://github.com/raxwqx/Corew" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
+
+        <a class="btn btn--metal btn--sm header__dl" href="https://github.com/raxwqx/Corew/releases/latest/download/Corew-unsigned.ipa" data-magnetic>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
+          <span data-i18n="nav.download">Download</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav aria-label="Mobile">
+        <a href="#why" data-i18n="nav.why">Why</a>
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#screens" data-i18n="nav.screens">Screens</a>
+        <a href="#design" data-i18n="nav.design">Design</a>
+        <a href="#install" data-i18n="nav.install">Install</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      </nav>
+      <a class="btn btn--metal btn--lg" href="https://github.com/raxwqx/Corew/releases/latest/download/Corew-unsigned.ipa">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
+        <span data-i18n="hero.cta">Download the IPA</span>
+      </a>
+      <div class="mobile-menu__lang">
+        <button type="button" data-lang="tr">Türkçe</button>
+        <button type="button" data-lang="en">English</button>
+        <button type="button" data-lang="ru">Русский</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__aurora" aria-hidden="true"></div>
+      <div class="hero__rings" aria-hidden="true">
+        <svg viewBox="0 0 800 800" fill="none">
+          <circle cx="400" cy="400" r="330" stroke="url(#ringGrad)" stroke-width="1"/>
+          <circle cx="400" cy="400" r="260" stroke="url(#ringGrad)" stroke-width=".7" stroke-dasharray="2 8"/>
+          <circle cx="400" cy="400" r="190" stroke="url(#ringGrad)" stroke-width=".7"/>
+          <defs>
+            <linearGradient id="ringGrad" x1="70" y1="70" x2="730" y2="730" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#F2F4F7" stop-opacity=".5"/>
+              <stop offset=".5" stop-color="#C9CDD4" stop-opacity=".08"/>
+              <stop offset="1" stop-color="#F2F4F7" stop-opacity=".35"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="shell hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow" data-hero="1">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">Local-first music player</span>
+          </p>
+
+          <h1 class="hero__title">
+            <span class="line"><span data-i18n="hero.t1">Your music.</span></span>
+            <span class="line"><span data-i18n="hero.t2">Offline.</span></span>
+            <span class="line line--accent"><span data-i18n="hero.t3">Yours.</span></span>
+          </h1>
+
+          <p class="typewriter" aria-live="polite">
+            <span id="typed"></span><span class="caret" aria-hidden="true"></span>
+          </p>
+
+          <p class="hero__sub" data-i18n="hero.sub">Corew is a black-and-silver player for iPhone that plays the music you already have. Zero networking code, zero tracking, one honest library.</p>
+
+          <div class="hero__cta">
+            <a class="btn btn--metal btn--lg" href="https://github.com/raxwqx/Corew/releases/latest/download/Corew-unsigned.ipa" data-magnetic>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
+              <span data-i18n="hero.cta">Download the IPA</span>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="https://github.com/raxwqx/Corew" target="_blank" rel="noopener" data-magnetic>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>
+              <span data-i18n="hero.github">View on GitHub</span>
+            </a>
+          </div>
+
+          <p class="hero__note" data-i18n="hero.note">Free · MIT · iOS 15+</p>
+
+          <div class="hero__badges">
+            <span class="chip"><span class="chip__dot" aria-hidden="true"></span><span data-i18n="hero.badge1">v0.2.1</span></span>
+            <span class="chip"><span data-i18n="hero.badge2">iOS 15+</span></span>
+            <span class="chip"><span data-i18n="hero.badge3">SwiftUI</span></span>
+            <span class="chip"><span data-i18n="hero.badge4">TrollStore ready</span></span>
+          </div>
+        </div>
+
+        <div class="hero__visual" id="heroVisual">
+          <div class="halo" aria-hidden="true"></div>
+          <div class="orbit orbit--a" aria-hidden="true"></div>
+          <div class="orbit orbit--b" aria-hidden="true"></div>
+
+          <div class="phone phone--hero" data-tilt>
+            <div class="phone__frame">
+              <div class="phone__screen" id="heroScreen">
+                <img class="is-active" data-hero-screen="home" src="assets/screens/en/home.webp" alt="" width="750" height="1334" fetchpriority="high">
+                <img data-hero-screen="player" src="assets/screens/en/player.webp" alt="" width="750" height="1334" loading="lazy">
+                <img data-hero-screen="search" src="assets/screens/en/search.webp" alt="" width="750" height="1334" loading="lazy">
+              </div>
+              <span class="phone__glare" aria-hidden="true"></span>
+              <span class="phone__btn phone__btn--a" aria-hidden="true"></span>
+              <span class="phone__btn phone__btn--b" aria-hidden="true"></span>
+              <span class="phone__btn phone__btn--c" aria-hidden="true"></span>
+            </div>
+            <div class="phone__reflection" aria-hidden="true"></div>
+          </div>
+
+          <div class="float-card float-card--a" aria-hidden="true">
+            <span class="float-card__icon"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg></span>
+            <span class="float-card__meta"><strong>library.json</strong><em data-i18n="hero.floatA">on-device only</em></span>
+          </div>
+          <div class="float-card float-card--b" aria-hidden="true">
+            <span class="float-card__icon"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>
+            <span class="float-card__meta"><strong>18/18</strong><em data-i18n="hero.floatB">tests passing</em></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="shell hero__stats" data-reveal>
+        <div class="stat"><strong data-count="0">0</strong><span data-i18n="stat.trackers">trackers</span></div>
+        <div class="stat"><strong data-count="100" data-suffix="%">100%</strong><span data-i18n="stat.offline">offline</span></div>
+        <div class="stat"><strong data-count="3">3</strong><span data-i18n="stat.languages">languages</span></div>
+        <div class="stat"><strong data-count="18">18</strong><span data-i18n="stat.tests">unit tests</span></div>
+      </div>
+
+      <a class="scroll-cue" href="#why">
+        <span data-i18n="hero.scroll">Scroll</span>
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ============ TICKER ============ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track" id="tickerTrack"></div>
+    </div>
+
+    <!-- ============ WHY ============ -->
+    <section class="section" id="why">
+      <div class="shell">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="why.eyebrow">Why Corew</span></p>
+          <h2 class="section__title chrome" data-i18n="why.title">A player, not a subscription.</h2>
+          <p class="section__sub" data-i18n="why.text">Most music apps are streaming services wearing a player costume. Corew takes the opposite approach: the library is yours, the player is local, and nothing is rented.</p>
+        </div>
+
+        <div class="why__grid">
+          <blockquote class="why__quote" data-reveal>
+            <span class="why__mark" aria-hidden="true">“</span>
+            <p data-i18n="why.quote">You bought it. You own it. You play it.</p>
+            <footer>— Corew</footer>
+            <div class="why__wave" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </blockquote>
+
+          <div class="why__cards">
+            <article class="why-card" data-reveal>
+              <span class="why-card__num">01</span>
+              <span class="why-card__icon"><svg viewBox="0 0 24 24"><use href="#i-database"/></svg></span>
+              <h3 data-i18n="why.p1.title">You own the files</h3>
+              <p data-i18n="why.p1.desc">Import an album once and it plays on a plane, in a tunnel, or with the SIM removed.</p>
+            </article>
+            <article class="why-card" data-reveal>
+              <span class="why-card__num">02</span>
+              <span class="why-card__icon"><svg viewBox="0 0 24 24"><use href="#i-tag"/></svg></span>
+              <h3 data-i18n="why.p2.title">You own the metadata</h3>
+              <p data-i18n="why.p2.desc">Title, artist, album and artwork are read from the file itself — not from a server.</p>
+            </article>
+            <article class="why-card" data-reveal>
+              <span class="why-card__num">03</span>
+              <span class="why-card__icon"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg></span>
+              <h3 data-i18n="why.p3.title">You own the privacy</h3>
+              <p data-i18n="why.p3.desc">No account, no analytics, no crash reporter. The app contains no networking code.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features">
+      <div class="shell">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="features.eyebrow">The instrument</span></p>
+          <h2 class="section__title chrome" data-i18n="features.title">Every detail is deliberate.</h2>
+          <p class="section__sub" data-i18n="features.sub">A small app with a serious finish. Built on SwiftUI, AVFoundation and nothing else.</p>
+        </div>
+
+        <div class="bento">
+          <article class="bento__card bento__card--wide" data-reveal data-tilt>
+            <span class="bento__num">01</span>
+            <span class="bento__icon"><svg viewBox="0 0 24 24"><use href="#i-database"/></svg></span>
+            <h3 data-i18n="f1.title">Truly local</h3>
+            <p data-i18n="f1.desc">Your library is one JSON file inside the app's Documents folder. It never leaves the device.</p>
+            <pre class="mini-json" aria-hidden="true"><span class="k">{</span>
+  <span class="p">"tracks"</span><span class="k">:</span> <span class="n">128</span><span class="k">,</span>
+  <span class="p">"playlists"</span><span class="k">:</span> <span class="n">6</span><span class="k">,</span>
+  <span class="p">"network"</span><span class="k">:</span> <span class="n">0</span><span class="k">,</span>
+  <span class="p">"owner"</span><span class="k">:</span> <span class="s">"you"</span>
+<span class="k">}</span></pre>
+          </article>
+
+          <article class="bento__card" data-reveal data-tilt>
+            <span class="bento__num">02</span>
+            <span class="bento__icon"><svg viewBox="0 0 24 24"><use href="#i-offline"/></svg></span>
+            <h3 data-i18n="f2.title">Zero network code</h3>
+            <p data-i18n="f2.desc">No URLSession, no analytics, no account. Airplane mode is the natural state.</p>
+            <div class="mini-monitor" aria-hidden="true">
+              <span class="mini-monitor__label">NETWORK</span>
+              <span class="mini-monitor__line"></span>
+              <span class="mini-monitor__value">0 b/s</span>
+            </div>
+          </article>
+
+          <article class="bento__card" data-reveal data-tilt>
+            <span class="bento__num">03</span>
+            <span class="bento__icon"><svg viewBox="0 0 24 24"><use href="#i-layers"/></svg></span>
+            <h3 data-i18n="f3.title">Black metal, silver light</h3>
+            <p data-i18n="f3.desc">Layered near-black surfaces, brushed-silver gradients and hairline glass strokes.</p>
+            <div class="mini-swatch" aria-hidden="true"><span></span></div>
+          </article>
+
+          <article class="bento__card" data-reveal data-tilt>
+            <span class="bento__num">04</span>
+            <span class="bento__icon"><svg viewBox="0 0 24 24"><use href="#i-globe"/></svg></span>
+            <h3 data-i18n="f4.title">Three languages</h3>
+            <p data-i18n="f4.desc">Türkçe, English and Русский — switch instantly, no restart, no lost playback.</p>
+            <div class="mini-langs" aria-hidden="true"><span>TR</span><span>EN</span><span>RU</span></div>
+          </article>
+
+          <article class="bento__card" data-reveal data-tilt>
+            <span class="bento__num">05</span>
+            <span class="bento__icon"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span>
+            <h3 data-i18n="f5.title">iOS 15, still fast</h3>
+            <p data-i18n="f5.desc">Runs on iPhone 7 and newer. No new-API gatekeeping, no compromise.</p>
+          </article>
+
+          <article class="bento__card bento__card--mid" data-reveal data-tilt>
+            <span class="bento__num">06</span>
+            <span class="bento__icon"><svg viewBox="0 0 24 24"><use href="#i-wave"/></svg></span>
+            <h3 data-i18n="f6.title">Your formats</h3>
+            <p data-i18n="f6.desc">MP3, M4A, ALAC, WAV, AIFF, FLAC, CAF — plus audio pulled from MP4 and MOV.</p>
+            <div class="mini-formats" aria-hidden="true"><span>FLAC</span><span>WAV</span><span>M4A</span><span>MP3</span><span>ALAC</span></div>
+          </article>
+
+          <article class="bento__card" data-reveal data-tilt>
+            <span class="bento__num">07</span>
+            <span class="bento__icon"><svg viewBox="0 0 24 24"><use href="#i-moon"/></svg></span>
+            <h3 data-i18n="f7.title">Queue &amp; sleep timer</h3>
+            <p data-i18n="f7.desc">Reorder the night, jump anywhere in the queue, stop after 15–60 minutes.</p>
+          </article>
+
+          <article class="bento__card" data-reveal data-tilt>
+            <span class="bento__num">08</span>
+            <span class="bento__icon"><svg viewBox="0 0 24 24"><use href="#i-folder"/></svg></span>
+            <h3 data-i18n="f8.title">Folder pickup</h3>
+            <p data-i18n="f8.desc">Drop files into Files → On My iPhone → Corew → Music and they appear on launch.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCREENS ============ -->
+    <section class="section" id="screens">
+      <div class="shell">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="screens.eyebrow">Screens</span></p>
+          <h2 class="section__title chrome" data-i18n="screens.title">Built like an instrument.</h2>
+          <p class="section__sub" data-i18n="screens.sub">Every screen is tuned: metallic pills, matched geometry, monospaced time, a single bright accent.</p>
+        </div>
+
+        <div class="screen-tabs" id="screenTabs" role="tablist" aria-label="Screenshots">
+          <span class="screen-tabs__pill" aria-hidden="true"></span>
+          <button type="button" role="tab" data-screen="home" class="is-active" aria-selected="true"><span data-i18n="tab.home">Home</span></button>
+          <button type="button" role="tab" data-screen="player" aria-selected="false"><span data-i18n="tab.player">Player</span></button>
+          <button type="button" role="tab" data-screen="search" aria-selected="false"><span data-i18n="tab.search">Search</span></button>
+          <button type="button" role="tab" data-screen="library" aria-selected="false"><span data-i18n="tab.library">Library</span></button>
+          <button type="button" role="tab" data-screen="settings" aria-selected="false"><span data-i18n="tab.settings">Settings</span></button>
+          <button type="button" role="tab" data-screen="import" aria-selected="false"><span data-i18n="tab.import">Import</span></button>
+        </div>
+
+        <div class="stage" id="stage" tabindex="0" aria-label="Corew screenshots">
+          <button class="stage__nav stage__nav--prev" type="button" data-screen-nav="-1" aria-label="Previous screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </button>
+
+          <div class="stage__phones">
+            <div class="phone phone--side phone--left" aria-hidden="true">
+              <div class="phone__frame">
+                <div class="phone__screen"><img data-side="left" alt="" width="750" height="1334" loading="lazy"></div>
+              </div>
+            </div>
+
+            <div class="phone phone--main" data-tilt>
+              <div class="phone__frame">
+                <div class="phone__screen" id="stageScreen">
+                  <img class="is-active" data-gallery="home" src="assets/screens/en/home.webp" alt="" width="750" height="1334">
+                  <img data-gallery="player" src="assets/screens/en/player.webp" alt="" width="750" height="1334" loading="lazy">
+                  <img data-gallery="search" src="assets/screens/en/search.webp" alt="" width="750" height="1334" loading="lazy">
+                  <img data-gallery="library" src="assets/screens/en/library.webp" alt="" width="750" height="1334" loading="lazy">
+                  <img data-gallery="settings" src="assets/screens/en/settings.webp" alt="" width="750" height="1334" loading="lazy">
+                  <img data-gallery="import" src="assets/screens/en/import.webp" alt="" width="750" height="1334" loading="lazy">
+                </div>
+                <span class="phone__glare" aria-hidden="true"></span>
+                <span class="phone__btn phone__btn--a" aria-hidden="true"></span>
+                <span class="phone__btn phone__btn--b" aria-hidden="true"></span>
+                <span class="phone__btn phone__btn--c" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="phone phone--side phone--right" aria-hidden="true">
+              <div class="phone__frame">
+                <div class="phone__screen"><img data-side="right" alt="" width="750" height="1334" loading="lazy"></div>
+              </div>
+            </div>
+          </div>
+
+          <button class="stage__nav stage__nav--next" type="button" data-screen-nav="1" aria-label="Next screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </button>
+        </div>
+
+        <div class="stage__meta" data-reveal>
+          <div class="stage__info">
+            <span class="stage__index" id="stageIndex">01</span>
+            <div>
+              <h3 id="stageTitle">Home</h3>
+              <p id="stageDesc"></p>
+            </div>
+          </div>
+          <div class="stage__dots" id="stageDots" role="tablist" aria-label="Choose screen"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DESIGN ============ -->
+    <section class="section" id="design">
+      <div class="shell">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="design.eyebrow">Design language</span></p>
+          <h2 class="section__title chrome" data-i18n="design.title">Black metal. Silver light.</h2>
+          <p class="section__sub" data-i18n="design.text">Corew is built from layered near-black surfaces, four-stop silver gradients and 1 px glass borders. One bright accent: the music.</p>
+        </div>
+
+        <div class="design__grid">
+          <div class="design__principles">
+            <article class="principle" data-reveal>
+              <span class="principle__num">A</span>
+              <div>
+                <h3 data-i18n="design.m1.title">Chrome, not grey</h3>
+                <p data-i18n="design.m1.desc">Every silver is layered from four stops, so the metal catches light as it moves.</p>
+              </div>
+            </article>
+            <article class="principle" data-reveal>
+              <span class="principle__num">B</span>
+              <div>
+                <h3 data-i18n="design.m2.title">Hairline precision</h3>
+                <p data-i18n="design.m2.desc">1 px strokes at 8% white. Enough structure to read, never enough to shout.</p>
+              </div>
+            </article>
+            <article class="principle" data-reveal>
+              <span class="principle__num">C</span>
+              <div>
+                <h3 data-i18n="design.m3.title">Motion with mass</h3>
+                <p data-i18n="design.m3.desc">Buttons scale to 0.96. Pills glide with matched geometry. Nothing bounces for attention.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="material" data-reveal>
+            <div class="material__slab">
+              <span class="material__rings" aria-hidden="true"></span>
+              <img src="assets/icon.png" alt="Corew app icon" width="180" height="180" loading="lazy">
+              <span class="material__caption">C / BRUSHED SILVER</span>
+              <span class="material__shine" aria-hidden="true"></span>
+            </div>
+
+            <div class="tokens" id="tokens">
+              <button type="button" class="token" data-hex="#050506" style="--c:#050506"><span class="token__chip"></span><span class="token__meta"><strong>#050506</strong><em data-i18n="token.background">Deep canvas</em></span></button>
+              <button type="button" class="token" data-hex="#111114" style="--c:#111114"><span class="token__chip"></span><span class="token__meta"><strong>#111114</strong><em data-i18n="token.surface">Cards &amp; pills</em></span></button>
+              <button type="button" class="token" data-hex="#1A1A1F" style="--c:#1A1A1F"><span class="token__chip"></span><span class="token__meta"><strong>#1A1A1F</strong><em data-i18n="token.elevated">Active rows</em></span></button>
+              <button type="button" class="token" data-hex="#C9CDD4" style="--c:#C9CDD4"><span class="token__chip"></span><span class="token__meta"><strong>#C9CDD4</strong><em data-i18n="token.silver">Control tint</em></span></button>
+              <button type="button" class="token" data-hex="#F2F4F7" style="--c:#F2F4F7"><span class="token__chip"></span><span class="token__meta"><strong>#F2F4F7</strong><em data-i18n="token.bright">Highlights</em></span></button>
+              <button type="button" class="token" data-hex="#7A7F88" style="--c:#7A7F88"><span class="token__chip"></span><span class="token__meta"><strong>#7A7F88</strong><em data-i18n="token.dim">Secondary text</em></span></button>
+            </div>
+
+            <div class="material__type">
+              <span class="material__aa">Aa</span>
+              <span data-i18n="design.type">SF Pro on device · Sora on the web</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INSTALL ============ -->
+    <section class="section" id="install">
+      <div class="shell">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="install.eyebrow">Install</span></p>
+          <h2 class="section__title chrome" data-i18n="install.title">Install once. Keep it forever.</h2>
+          <p class="section__sub" data-i18n="install.text">The IPA is unsigned on purpose. TrollStore signs it permanently on the device; a free Apple ID works too.</p>
+        </div>
+
+        <div class="install__grid">
+          <article class="install-card install-card--primary" data-reveal>
+            <div class="install-card__top">
+              <span class="badge badge--bright" data-i18n="ts.badge">Recommended</span>
+              <span class="install-card__icon"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg></span>
+            </div>
+            <h3>TrollStore</h3>
+            <p data-i18n="ts.desc">Permanent install. No Apple ID, no 2FA, no 7-day limit.</p>
+            <ol class="steps">
+              <li><span>1</span><p data-i18n="ts.s1">Download Corew-unsigned.ipa on your iPhone.</p></li>
+              <li><span>2</span><p data-i18n="ts.s2">Open TrollStore, tap + and pick the file.</p></li>
+              <li><span>3</span><p data-i18n="ts.s3">Tap Install Permanently. Import your music.</p></li>
+            </ol>
+            <p class="install-card__foot">iOS 14.0 – 16.6.1 / 17.0</p>
+          </article>
+
+          <article class="install-card" data-reveal>
+            <div class="install-card__top">
+              <span class="badge" data-i18n="alt.badge">Alternative</span>
+              <span class="install-card__icon"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span>
+            </div>
+            <h3>AltStore / Sideloadly</h3>
+            <p data-i18n="alt.desc">Free Apple ID. The signature must be refreshed every 7 days.</p>
+            <ol class="steps">
+              <li><span>1</span><p data-i18n="alt.s1">Install AltServer or Sideloadly on your computer.</p></li>
+              <li><span>2</span><p data-i18n="alt.s2">Connect the iPhone and sign the IPA with your Apple ID.</p></li>
+              <li><span>3</span><p data-i18n="alt.s3">Trust the developer in Settings, then launch Corew.</p></li>
+            </ol>
+            <p class="install-card__foot">7-day signature</p>
+          </article>
+        </div>
+
+        <div class="download-panel" data-reveal>
+          <div class="download-panel__copy">
+            <h3 data-i18n="install.download">Download Corew-unsigned.ipa</h3>
+            <p data-i18n="install.note">Do not sign the IPA before TrollStore — it installs the unsigned file exactly as shipped.</p>
+          </div>
+          <div class="download-panel__actions">
+            <a class="btn btn--metal btn--lg" href="https://github.com/raxwqx/Corew/releases/latest/download/Corew-unsigned.ipa" data-magnetic>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
+              <span data-i18n="install.download">Download Corew-unsigned.ipa</span>
+            </a>
+            <button class="copybox" type="button" data-copy="https://github.com/raxwqx/Corew/releases/latest/download/Corew-unsigned.ipa">
+              <code>releases/latest/download/Corew-unsigned.ipa</code>
+              <span class="copybox__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"/></svg></span>
+              <span class="copybox__label" data-i18n="install.copy">Copy direct link</span>
+            </button>
+          </div>
+        </div>
+
+        <a class="text-link" href="https://github.com/raxwqx/Corew/blob/main/docs/INSTALL.md" target="_blank" rel="noopener">
+          <span data-i18n="install.guide">Full installation &amp; import guide</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="shell faq__grid">
+        <div class="faq__head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="faq.eyebrow">FAQ</span></p>
+          <h2 class="section__title chrome" data-i18n="faq.title">Quiet answers.</h2>
+          <p class="section__sub" data-i18n="faq.sub">Everything you might ask before you press play.</p>
+        </div>
+
+        <div class="faq__list" data-reveal>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false"><span data-i18n="q1">Is Corew a YouTube Music client?</span><span class="faq__icon" aria-hidden="true"></span></button>
+            <div class="faq__a"><div><p data-i18n="a1">No. There is no YouTube integration and no networking code. Corew only plays files you export yourself or already own.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false"><span data-i18n="q2">Does it need an internet connection?</span><span class="faq__icon" aria-hidden="true"></span></button>
+            <div class="faq__a"><div><p data-i18n="a2">Never. After import, the app plays fully offline — forever.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false"><span data-i18n="q3">Can I install it with TrollStore?</span><span class="faq__icon" aria-hidden="true"></span></button>
+            <div class="faq__a"><div><p data-i18n="a3">Yes. Download the unsigned IPA, open it with TrollStore and install permanently. No Apple ID, no 7-day refresh.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false"><span data-i18n="q4">Why would it stop opening after 7 days?</span><span class="faq__icon" aria-hidden="true"></span></button>
+            <div class="faq__a"><div><p data-i18n="a4">Only free-Apple-ID installs expire — Apple signs them for 7 days. TrollStore installs never expire.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false"><span data-i18n="q5">Does it support FLAC?</span><span class="faq__icon" aria-hidden="true"></span></button>
+            <div class="faq__a"><div><p data-i18n="a5">Yes, through AVFoundation. OGG/Vorbis and WebM/Opus are not supported; convert them to M4A or MP3 first.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false"><span data-i18n="q6">Where are my files stored?</span><span class="faq__icon" aria-hidden="true"></span></button>
+            <div class="faq__a"><div><p data-i18n="a6">In the app's Documents folder: Music/, Artwork/ and library.json. Visible in Files → On My iPhone → Corew.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false"><span data-i18n="q7">Can I change the language?</span><span class="faq__icon" aria-hidden="true"></span></button>
+            <div class="faq__a"><div><p data-i18n="a7">Yes — Turkish, English and Russian, switchable instantly in Settings.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="footer">
+    <div class="shell">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="footer__mark">
+            <img src="assets/icon.png" alt="" width="52" height="52" loading="lazy">
+            <span>COREW</span>
+          </div>
+          <p data-i18n="footer.tagline">Your music. Offline. Yours.</p>
+          <div class="footer__lang" role="group" aria-label="Language">
+            <button type="button" data-lang="tr">Türkçe</button>
+            <button type="button" data-lang="en">English</button>
+            <button type="button" data-lang="ru">Русский</button>
+          </div>
+        </div>
+
+        <div class="footer__cols">
+          <div>
+            <h4 data-i18n="footer.product">Product</h4>
+            <a href="#why" data-i18n="nav.why">Why</a>
+            <a href="#features" data-i18n="nav.features">Features</a>
+            <a href="#screens" data-i18n="nav.screens">Screens</a>
+            <a href="#install" data-i18n="nav.install">Install</a>
+          </div>
+          <div>
+            <h4 data-i18n="footer.project">Project</h4>
+            <a href="https://github.com/raxwqx/Corew" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://github.com/raxwqx/Corew/releases/latest" target="_blank" rel="noopener" data-i18n="footer.releases">Releases</a>
+            <a href="https://github.com/raxwqx/Corew/blob/main/docs/INSTALL.md" target="_blank" rel="noopener" data-i18n="footer.guide">Install guide</a>
+            <a href="https://github.com/raxwqx/Corew/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footer.license">MIT License</a>
+          </div>
+          <div>
+            <h4 data-i18n="footer.language">Language</h4>
+            <button type="button" data-lang="tr">Türkçe</button>
+            <button type="button" data-lang="en">English</button>
+            <button type="button" data-lang="ru">Русский</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p data-i18n="footer.copy">© 2026 Corew. Built for people who still own their music.</p>
+        <p data-i18n="footer.privacy">Static site. No cookies, no analytics.</p>
+      </div>
+    </div>
+    <div class="footer__word" aria-hidden="true">COREW</div>
+  </footer>
+
+  <!-- ============ SIDE RAIL ============ -->
+  <nav class="rail" id="rail" aria-label="Sections">
+    <a href="#top" data-rail="top"><span class="rail__label" data-i18n="rail.top">Top</span><span class="rail__dot"></span></a>
+    <a href="#why" data-rail="why"><span class="rail__label" data-i18n="nav.why">Why</span><span class="rail__dot"></span></a>
+    <a href="#features" data-rail="features"><span class="rail__label" data-i18n="nav.features">Features</span><span class="rail__dot"></span></a>
+    <a href="#screens" data-rail="screens"><span class="rail__label" data-i18n="nav.screens">Screens</span><span class="rail__dot"></span></a>
+    <a href="#design" data-rail="design"><span class="rail__label" data-i18n="nav.design">Design</span><span class="rail__dot"></span></a>
+    <a href="#install" data-rail="install"><span class="rail__label" data-i18n="nav.install">Install</span><span class="rail__dot"></span></a>
+    <a href="#faq" data-rail="faq"><span class="rail__label" data-i18n="nav.faq">FAQ</span><span class="rail__dot"></span></a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ ICONS ============ -->
+  <svg class="sprite" aria-hidden="true" width="0" height="0">
+    <defs>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M4.5 17.5v1.2a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 1 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 11.2V5.5A1.5 1.5 0 0 1 5.5 4h5.7a2 2 0 0 1 1.4.6l7.3 7.3a2 2 0 0 1 0 2.8l-4.2 4.2a2 2 0 0 1-2.8 0l-7.3-7.3a2 2 0 0 1-.6-1.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.3" fill="currentColor"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.2 2.9 7.7 7 9.5 4.1-1.8 7-5.3 7-9.5V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-offline" viewBox="0 0 24 24"><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8.5 15.5a5 5 0 0 1 7 0M5.5 12a9.5 9.5 0 0 1 4-2.3M18.5 12a9.5 9.5 0 0 0-4-2.3M3 8.5A13 13 0 0 1 7 6.3M21 8.5a13 13 0 0 0-4-2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m4 12 8 4.5 8-4.5M4 16.5 12 21l8-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.7 5.3 3.7 8.5s-1.3 6.2-3.7 8.5c-2.4-2.3-3.7-5.3-3.7-8.5S9.6 5.8 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 5h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="12" cy="18.2" r=".9" fill="currentColor"/></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5v-11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
